@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Mạng máy tính CT112</title>
+<link rel="stylesheet" href="css/style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ct112-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Mở danh sách đề">☰</button>
+  <h1>CT112 · Ôn tập</h1>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Tìm câu hỏi / đáp án…" autocomplete="off">
+    <select id="searchScope" aria-label="Phạm vi tìm">
+      <option value="all">Tất cả đề</option>
+      <option value="current">Đề hiện tại</option>
+    </select>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">◐</button>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar">
+    <button class="deck special" data-deck="__wrong">
+      <span class="deck-title">Ôn lại câu sai</span>
+      <span class="badge danger" id="wrongCount">0</span>
+    </button>
+    <div id="deckList"></div>
+    <div class="side-actions">
+      <button id="resetAll" class="ghost danger-text">Xóa toàn bộ tiến độ</button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section id="searchResults" hidden></section>
+    <section id="quiz">
+      <div class="quiz-head">
+        <div>
+          <h2 id="deckTitle">Chọn một đề</h2>
+          <div class="muted" id="deckStats"></div>
+        </div>
+        <div class="head-actions">
+          <label class="toggle"><input type="checkbox" id="autoRemove" checked> Tự gỡ câu khi làm đúng</label>
+          <button id="resetDeck" class="ghost">Làm lại đề này</button>
+        </div>
+      </div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div id="qnav" class="qnav"></div>
+      <article id="card" class="card"></article>
+      <div class="nav-row">
+        <button id="prevBtn">← Câu trước</button>
+        <span id="pos" class="muted"></span>
+        <button id="nextBtn" class="primary">Câu sau →</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="lightbox" class="lightbox" hidden>
+  <div class="lb-tools">
+    <button id="zoomOut">−</button><button id="zoomReset">100%</button><button id="zoomIn">+</button><button id="lbClose">✕</button>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="Ảnh phóng to"></div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
