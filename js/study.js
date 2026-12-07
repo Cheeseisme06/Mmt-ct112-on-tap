@@ -1,0 +1,655 @@
+(() => {
+  'use strict';
+
+  const L = 'ABCDEF';
+  const $ = (s) => document.querySelector(s);
+
+  const state = {
+    mode: 'quiz', // 'quiz' | 'theory' | 'calc'
+    loaded: false,
+    loadingPromise: null,
+    loadError: null,
+    docs: { theory: null, calc: null },
+    tagsById: {},
+    topicByMode: { theory: null, calc: null },
+    showAllByMode: { theory: false, calc: false },
+    idxByKey: {},
+    list: [],
+    idx: 0,
+    pending: [],
+    practiceCollapsed: false,
+    mobileTab: 'doc',
+  };
+
+  let autoNextTimer = null;
+
+  function api() {
+    return window.CT112 || null;
+  }
+
+  function esc(s) {
+    const a = api();
+    if (a && typeof a.esc === 'function') return a.esc(s);
+    return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+
+  function getExams() {
+    const a = api();
+    const raw = a && typeof a.getData === 'function' ? a.getData() : null;
+    if (Array.isArray(raw)) return raw;
+    if (raw && Array.isArray(raw.exams)) return raw.exams;
+    return [];
+  }
+
+  function getProgressState() {
+    const a = api();
+    return a && typeof a.getState === 'function' ? a.getState() : { answers: {}, wrong: {} };
+  }
+
+  function getAutoNextDelay() {
+    const a = api();
+    return a && typeof a.AUTO_NEXT_DELAY === 'number' ? a.AUTO_NEXT_DELAY : 2000;
+  }
+
+  function clearAutoNext() {
+    if (autoNextTimer !== null) {
+      clearTimeout(autoNextTimer);
+      autoNextTimer = null;
+    }
+  }
+
+  function scheduleAutoNext() {
+    clearAutoNext();
+    if (state.mode === 'quiz') return;
+    if (state.idx >= state.list.length - 1) return;
+    const modeAtSchedule = state.mode;
+    const topicAtSchedule = state.topicByMode[modeAtSchedule];
+    const idxAtSchedule = state.idx;
+    const qIdAtSchedule = state.list[state.idx]?.id;
+    autoNextTimer = setTimeout(() => {
+      autoNextTimer = null;
+      if (state.mode !== modeAtSchedule) return;
+      if (state.topicByMode[modeAtSchedule] !== topicAtSchedule) return;
+      if (state.idx !== idxAtSchedule) return;
+      if (state.list[state.idx]?.id !== qIdAtSchedule) return;
+      const lb = $('#lightbox');
+      if (lb && !lb.hidden) return;
+      if (state.idx < state.list.length - 1) {
+        state.idx++;
+        saveIdx();
+        renderPractice();
+      }
+    }, getAutoNextDelay());
+  }
+
+  function currentListKey() {
+    const topicId = state.topicByMode[state.mode] || '';
+    const allFlag = state.showAllByMode[state.mode] ? 'all' : 'topic';
+    return `${state.mode}:${topicId}:${allFlag}`;
+  }
+
+  function saveIdx() {
+    state.idxByKey[currentListKey()] = state.idx;
+  }
+
+  function fetchStudyData() {
+    if (state.loaded) return Promise.resolve();
+    if (state.loadingPromise) return state.loadingPromise;
+    state.loadError = null;
+    state.loadingPromise = Promise.all([
+      fetch('data/study-theory.json').then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status} (study-theory.json)`);
+        return r.json();
+      }),
+      fetch('data/study-calc.json').then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status} (study-calc.json)`);
+        return r.json();
+      }),
+      fetch('data/question-tags.json').then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status} (question-tags.json)`);
+        return r.json();
+      }),
+    ])
+      .then(([theory, calc, tags]) => {
+        state.docs.theory = theory;
+        state.docs.calc = calc;
+        state.tagsById = (tags && tags.byId) || {};
+        if (!state.topicByMode.theory && theory?.topics?.length) {
+          state.topicByMode.theory = theory.topics[0].id;
+        }
+        if (!state.topicByMode.calc && calc?.topics?.length) {
+          state.topicByMode.calc = calc.topics[0].id;
+        }
+        state.loaded = true;
+        state.loadingPromise = null;
+      })
+      .catch((err) => {
+        state.loadError = err?.message || 'Không thể tải dữ liệu học tập.';
+        state.loadingPromise = null;
+        throw err;
+      });
+    return state.loadingPromise;
+  }
+
+  function parseHashMode() {
+    const h = (location.hash || '').replace(/^#/, '').trim().toLowerCase();
+    if (h === 'theory' || h === 'calc' || h === 'quiz') return h;
+    return 'quiz';
+  }
+
+  function syncNavButtons() {
+    document.querySelectorAll('#floatingNav .fnav-btn').forEach((btn) => {
+      const isActive = btn.dataset.mode === state.mode;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  function syncMobileTabs() {
+    const split = $('#studySplit');
+    if (split) {
+      split.classList.toggle('mobile-show-practice', state.mobileTab === 'practice');
+    }
+    document.querySelectorAll('.study-mobile-tabs [data-study-tab]').forEach((btn) => {
+      const isActive = btn.dataset.studyTab === state.mobileTab;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', String(isActive));
+    });
+  }
+
+  function syncPracticeCollapsed() {
+    const split = $('#studySplit');
+    const btn = $('#togglePracticeBtn');
+    if (split) split.classList.toggle('practice-collapsed', state.practiceCollapsed);
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(!state.practiceCollapsed));
+      btn.textContent = state.practiceCollapsed ? 'Hiện luyện nóng' : 'Ẩn luyện nóng';
+    }
+  }
+
+  function setMode(mode, opts = {}) {
+    const nextMode = mode === 'theory' || mode === 'calc' ? mode : 'quiz';
+    const prevMode = state.mode;
+    clearAutoNext();
+    state.mode = nextMode;
+
+    const isStudy = nextMode !== 'quiz';
+    document.body.classList.toggle('study-mode', isStudy);
+    const studyView = $('#studyView');
+    if (studyView) studyView.hidden = !isStudy;
+
+    syncNavButtons();
+
+    if (!opts.fromHash) {
+      const targetHash = `#${nextMode}`;
+      if (location.hash !== targetHash) {
+        try {
+          history.replaceState(null, '', targetHash);
+        } catch (e) {
+          location.hash = targetHash;
+        }
+      }
+    }
+
+    if (!isStudy) {
+      if (prevMode !== 'quiz') {
+        const a = api();
+        if (a) {
+          if (typeof a.renderDecks === 'function') a.renderDecks();
+          if (typeof a.render === 'function') a.render();
+        }
+      }
+      return;
+    }
+
+    syncMobileTabs();
+    syncPracticeCollapsed();
+
+    if (state.loaded) {
+      renderStudyView();
+      return;
+    }
+
+    renderLoadingState();
+    fetchStudyData()
+      .then(() => {
+        if (state.mode !== 'quiz') renderStudyView();
+      })
+      .catch(() => {
+        if (state.mode !== 'quiz') renderErrorState();
+      });
+  }
+
+  function renderLoadingState() {
+    const title = $('#studyTitle');
+    const content = $('#studyContent');
+    const toc = $('#studyToc');
+    const card = $('#studyCard');
+    const qnav = $('#studyQnav');
+    if (title) title.textContent = state.mode === 'theory' ? 'Lý Thuyết' : 'Tính Toán';
+    if (toc) toc.innerHTML = '';
+    if (content) content.innerHTML = '<div class="empty">Đang tải nội dung ôn tập…</div>';
+    if (qnav) qnav.innerHTML = '';
+    if (card) card.innerHTML = '<div class="empty">Đang tải câu hỏi luyện nóng…</div>';
+  }
+
+  function renderErrorState() {
+    const content = $('#studyContent');
+    const card = $('#studyCard');
+    const msg = esc(state.loadError || 'Không tải được dữ liệu.');
+    if (content) {
+      content.innerHTML = `<div class="empty">Lỗi tải tài liệu: ${msg} <div style="margin-top:12px"><button id="studyRetryBtn" class="primary">Thử lại</button></div></div>`;
+      $('#studyRetryBtn')?.addEventListener('click', () => {
+        renderLoadingState();
+        fetchStudyData()
+          .then(() => { if (state.mode !== 'quiz') renderStudyView(); })
+          .catch(() => { if (state.mode !== 'quiz') renderErrorState(); });
+      });
+    }
+    if (card) card.innerHTML = `<div class="empty">Không thể tải dữ liệu luyện nóng (${msg}).</div>`;
+  }
+
+  function renderStudyView() {
+    const doc = state.docs[state.mode];
+    if (!doc) return;
+
+    const titleEl = $('#studyTitle');
+    if (titleEl) titleEl.textContent = doc.title || (state.mode === 'theory' ? 'Lý Thuyết' : 'Tính Toán');
+
+    const pdfLink = $('#studyPdfLink');
+    if (pdfLink) {
+      if (doc.pdf) {
+        pdfLink.href = doc.pdf;
+        pdfLink.hidden = false;
+      } else {
+        pdfLink.hidden = true;
+      }
+    }
+
+    const topics = Array.isArray(doc.topics) ? doc.topics : [];
+    if (!state.topicByMode[state.mode] && topics.length) {
+      state.topicByMode[state.mode] = topics[0].id;
+    }
+    const curTopicId = state.topicByMode[state.mode];
+    const curTopic = topics.find((t) => t.id === curTopicId) || topics[0] || null;
+    if (curTopic) state.topicByMode[state.mode] = curTopic.id;
+
+    const tocEl = $('#studyToc');
+    if (tocEl) {
+      tocEl.innerHTML = topics
+        .map((t) => {
+          const isCur = curTopic && t.id === curTopic.id;
+          return `<button type="button" class="toc-btn${isCur ? ' active' : ''}" data-topic="${esc(t.id)}"${isCur ? ' aria-current="true"' : ''}>${esc(t.short || t.title)}</button>`;
+        })
+        .join('');
+    }
+
+    const contentEl = $('#studyContent');
+    if (contentEl) {
+      if (curTopic) {
+        contentEl.innerHTML = curTopic.html || '<div class="empty">Chưa có nội dung cho mục này.</div>';
+        contentEl.scrollTop = 0;
+        contentEl.querySelectorAll('img').forEach((img) => {
+          img.style.cursor = 'zoom-in';
+          img.addEventListener('click', () => {
+            clearAutoNext();
+            api()?.openLightbox?.(img.src);
+          });
+        });
+      } else {
+        contentEl.innerHTML = '<div class="empty">Chưa có nội dung.</div>';
+      }
+    }
+
+    rebuildPracticeList();
+    renderPractice();
+  }
+
+  function collectCategoryQuestions(mode) {
+    const exams = getExams();
+    const out = [];
+    exams.forEach((ex) => {
+      (ex.questions || []).forEach((q) => {
+        const tag = state.tagsById[q.id];
+        if (!tag) return;
+        if (tag.category !== mode) return;
+        if (tag.dedupSkip || tag.hasImageOptions) return;
+        out.push(q);
+      });
+    });
+    return out;
+  }
+
+  function rebuildPracticeList() {
+    const mode = state.mode;
+    const allForMode = collectCategoryQuestions(mode);
+    const topicId = state.topicByMode[mode];
+    const topicKey = mode === 'theory' ? 'theoryTopics' : 'calcTopics';
+    const topicMatches = topicId
+      ? allForMode.filter((q) => {
+          const arr = state.tagsById[q.id]?.[topicKey];
+          return Array.isArray(arr) && arr.includes(topicId);
+        })
+      : [];
+
+    const wantAll = Boolean(state.showAllByMode[mode]);
+    const useAll = wantAll || topicMatches.length === 0;
+    state.list = useAll ? allForMode : topicMatches;
+
+    const savedIdx = state.idxByKey[currentListKey()] || 0;
+    state.idx = Math.min(savedIdx, Math.max(state.list.length - 1, 0));
+
+    const doc = state.docs[mode];
+    const curTopic = doc?.topics?.find((t) => t.id === topicId);
+    const titleEl = $('#studyPracticeTitle');
+    if (titleEl) {
+      if (useAll) {
+        titleEl.textContent = mode === 'theory' ? 'Tất cả câu Lý thuyết' : 'Tất cả câu Tính toán';
+      } else {
+        titleEl.textContent = curTopic ? `Luyện nóng: ${curTopic.short || curTopic.title}` : 'Luyện nóng';
+      }
+    }
+
+    const allToggle = $('#studyAllToggle');
+    if (allToggle) {
+      allToggle.classList.toggle('active', wantAll);
+      allToggle.setAttribute('aria-pressed', String(wantAll));
+    }
+  }
+
+  function getAnswer(q) {
+    const st = getProgressState();
+    return st.answers ? st.answers[q.id] : null;
+  }
+
+  function recordAnswer(q, sel, correct, extra) {
+    const a = api();
+    if (a && typeof a.record === 'function') {
+      a.record(q, sel, correct, extra);
+      return;
+    }
+    const st = getProgressState();
+    const rec = Object.assign({ sel, correct, t: Date.now() }, extra || {});
+    st.answers[q.id] = rec;
+    if (!correct) st.wrong[q.id] = true;
+    else delete st.wrong[q.id];
+    a?.saveState?.();
+    a?.renderDecks?.();
+  }
+
+  function explainBox(q, ok) {
+    let h = `<div class="explain ${ok ? '' : 'bad'}"><strong>${ok ? 'Chính xác!' : 'Chưa đúng.'}</strong> Đáp án: <strong>${q.answer.map((i) => L[i]).join(', ')}</strong>`;
+    if (q.explanation) h += `<div>${esc(q.explanation)}</div>`;
+    if (q.originalAnswer) h += `<div class="fixnote">⚠ Đáp án trong tài liệu gốc là ${esc(q.originalAnswer.join(', '))} — đã được sửa lại.</div>`;
+    if (q.sourceNote) h += `<details><summary>Ghi chú trong tài liệu gốc</summary>${esc(q.sourceNote)}</details>`;
+    return h + '</div>';
+  }
+
+  function openAnswer(q, a) {
+    let h = `<div class="answer-box">${esc(q.answerText || '(Xem hình)')}</div>`;
+    if (q.explanation || q.originalAnswer) {
+      h += '<div class="explain">' + (q.explanation ? esc(q.explanation) : '');
+      if (q.originalAnswer) h += `<div class="fixnote">⚠ Tài liệu gốc ghi: ${esc(q.originalAnswer.join(', '))} — đã được sửa lại.</div>`;
+      h += '</div>';
+    }
+    if (a.self == null) {
+      h += '<div class="nav-row"><button id="studySelfBad">Chưa nhớ</button><button id="studySelfOk" class="primary">Mình nhớ đúng</button></div>';
+    } else {
+      h += `<p class="muted">Bạn tự đánh giá: ${a.correct ? 'nhớ đúng' : 'chưa nhớ'}.</p>`;
+    }
+    return h;
+  }
+
+  function renderPractice() {
+    clearAutoNext();
+    state.pending = [];
+
+    const card = $('#studyCard');
+    const qnav = $('#studyQnav');
+    const pos = $('#studyPos');
+    const countEl = $('#studyPracticeCount');
+    const prevBtn = $('#studyPrevBtn');
+    const nextBtn = $('#studyNextBtn');
+
+    if (!state.list.length) {
+      const exams = getExams();
+      const msg = exams.length
+        ? 'Chưa có câu hỏi luyện nóng phù hợp cho mục này.'
+        : 'Đang tải ngân hàng câu hỏi…';
+      if (card) card.innerHTML = `<div class="empty">${msg}</div>`;
+      if (qnav) qnav.innerHTML = '';
+      if (pos) pos.textContent = '';
+      if (countEl) countEl.textContent = '0 câu';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      return;
+    }
+
+    const q = state.list[state.idx];
+    const a = getAnswer(q);
+    const ex = api()?.getDeckOf?.(q.id);
+
+    const tags = [];
+    if (ex) tags.push(`<span class="tag">${esc(ex.title)} · Câu ${q.num}</span>`);
+    else tags.push(`<span class="tag">Câu ${q.num}</span>`);
+    if (q.multi) tags.push('<span class="tag multi">Chọn nhiều đáp án</span>');
+    if (q.type === 'open') tags.push('<span class="tag">Thẻ hỏi–đáp</span>');
+    if (q.ocr) tags.push('<span class="tag">Đề gốc dạng ảnh</span>');
+
+    let h = `<div class="q-meta">${tags.join('')}</div>`;
+    const qText = q.ocr && q.optionsInImage ? 'Đọc câu hỏi và các lựa chọn trong ảnh, rồi chọn đáp án:' : q.question;
+    h += `<p class="q-text">${esc(qText)}</p>`;
+
+    if (q.images && q.images.length) {
+      h += `<div class="q-imgs">${q.images
+        .map((s) => `<img src="${esc(s)}" alt="Hình minh họa câu ${q.num}" loading="lazy" tabindex="0" role="button">`)
+        .join('')}</div>`;
+    }
+
+    if (q.type === 'mcq') {
+      h +=
+        '<div class="opts">' +
+        q.options
+          .map((o, i) => {
+            let cls = '';
+            if (a) {
+              if (q.answer.includes(i)) cls = 'correct';
+              else if (a.sel && a.sel.includes(i)) cls = 'wrong';
+            }
+            const pressed = q.multi && !a ? ' aria-pressed="false"' : '';
+            return `<button class="opt ${cls}" data-i="${i}" ${a ? 'disabled' : ''}${pressed}><span class="letter">${L[i]}.</span><span>${esc(o)}</span></button>`;
+          })
+          .join('') +
+        '</div>';
+      if (q.multi && !a) {
+        h += '<div class="nav-row"><span class="muted">Chọn đủ các đáp án rồi bấm Kiểm tra</span><button id="studyCheckBtn" class="primary">Kiểm tra</button></div>';
+      }
+      if (a) h += explainBox(q, a.correct);
+    } else {
+      if (!a) h += '<button id="studyRevealBtn" class="primary">Xem đáp án</button>';
+      else h += openAnswer(q, a);
+    }
+
+    if (card) {
+      card.innerHTML = h;
+      bindPracticeCard(q, card);
+    }
+
+    const done = state.list.filter((item) => getAnswer(item)).length;
+    const ok = state.list.filter((item) => {
+      const ans = getAnswer(item);
+      return ans && ans.correct;
+    }).length;
+    if (countEl) countEl.textContent = `${state.list.length} câu · đã làm ${done} · đúng ${ok}`;
+    if (pos) pos.textContent = `${state.idx + 1} / ${state.list.length}`;
+
+    if (qnav) {
+      qnav.innerHTML = state.list
+        .map((item, i) => {
+          const ans = getAnswer(item);
+          const c = ans ? (ans.self === null ? '' : ans.correct ? 'ok' : 'bad') : '';
+          const isCur = i === state.idx;
+          return `<button class="${c}${isCur ? ' cur' : ''}" data-j="${i}" aria-label="Câu ${i + 1}"${isCur ? ' aria-current="true"' : ''}>${i + 1}</button>`;
+        })
+        .join('');
+      const curBtn = qnav.querySelector('button.cur');
+      if (curBtn) curBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+
+    if (prevBtn) prevBtn.disabled = state.idx === 0;
+    if (nextBtn) nextBtn.disabled = state.idx >= state.list.length - 1;
+  }
+
+  function bindPracticeCard(q, card) {
+    card.querySelectorAll('.q-imgs img').forEach((img) => {
+      const open = () => {
+        clearAutoNext();
+        api()?.openLightbox?.(img.src);
+      };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+
+    if (q.type === 'mcq' && !getAnswer(q)) {
+      card.querySelectorAll('.opt').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = +b.dataset.i;
+          if (q.multi) {
+            state.pending = state.pending.includes(i)
+              ? state.pending.filter((x) => x !== i)
+              : state.pending.concat(i);
+            const selected = b.classList.toggle('sel');
+            b.setAttribute('aria-pressed', String(selected));
+            return;
+          }
+          const ok = q.answer.length === 1 && q.answer[0] === i;
+          recordAnswer(q, [i], ok);
+          renderPractice();
+          if (ok) scheduleAutoNext();
+        });
+      });
+
+      const cb = $('#studyCheckBtn');
+      if (cb) {
+        cb.addEventListener('click', () => {
+          if (!state.pending.length) return;
+          const s = state.pending.slice().sort((a, b) => a - b);
+          const expected = q.answer.slice().sort((a, b) => a - b);
+          const ok = s.length === expected.length && s.every((x, k) => x === expected[k]);
+          recordAnswer(q, s, ok);
+          renderPractice();
+          if (ok) scheduleAutoNext();
+        });
+      }
+    }
+
+    const rv = $('#studyRevealBtn');
+    if (rv) {
+      rv.addEventListener('click', () => {
+        const st = getProgressState();
+        if (!st.answers) st.answers = {};
+        st.answers[q.id] = { sel: [], correct: false, self: null, t: Date.now() };
+        api()?.saveState?.();
+        renderPractice();
+      });
+    }
+
+    const so = $('#studySelfOk');
+    const sb = $('#studySelfBad');
+    if (so) {
+      so.addEventListener('click', () => {
+        recordAnswer(q, [], true, { self: true });
+        renderPractice();
+        scheduleAutoNext();
+      });
+    }
+    if (sb) {
+      sb.addEventListener('click', () => {
+        recordAnswer(q, [], false, { self: false });
+        renderPractice();
+      });
+    }
+  }
+
+  // Event bindings
+  $('#floatingNav')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.fnav-btn[data-mode]');
+    if (!btn) return;
+    setMode(btn.dataset.mode);
+  });
+
+  $('#studyToc')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-topic]');
+    if (!btn) return;
+    clearAutoNext();
+    state.topicByMode[state.mode] = btn.dataset.topic;
+    renderStudyView();
+  });
+
+  $('#studyAllToggle')?.addEventListener('click', () => {
+    clearAutoNext();
+    state.showAllByMode[state.mode] = !state.showAllByMode[state.mode];
+    rebuildPracticeList();
+    renderPractice();
+  });
+
+  $('#togglePracticeBtn')?.addEventListener('click', () => {
+    state.practiceCollapsed = !state.practiceCollapsed;
+    syncPracticeCollapsed();
+  });
+
+  document.querySelector('.study-mobile-tabs')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-study-tab]');
+    if (!btn) return;
+    state.mobileTab = btn.dataset.studyTab === 'practice' ? 'practice' : 'doc';
+    syncMobileTabs();
+  });
+
+  $('#studyQnav')?.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-j]');
+    if (!b) return;
+    clearAutoNext();
+    state.idx = +b.dataset.j;
+    saveIdx();
+    renderPractice();
+    $(`#studyQnav button[data-j="${state.idx}"]`)?.focus({ preventScroll: true });
+  });
+
+  $('#studyPrevBtn')?.addEventListener('click', () => {
+    clearAutoNext();
+    if (state.idx > 0) {
+      state.idx--;
+      saveIdx();
+      renderPractice();
+    }
+  });
+
+  $('#studyNextBtn')?.addEventListener('click', () => {
+    clearAutoNext();
+    if (state.idx < state.list.length - 1) {
+      state.idx++;
+      saveIdx();
+      renderPractice();
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const m = parseHashMode();
+    if (m !== state.mode) setMode(m, { fromHash: true });
+  });
+
+  window.addEventListener('ct112:data-ready', () => {
+    if (state.mode !== 'quiz' && state.loaded) {
+      rebuildPracticeList();
+      renderPractice();
+    }
+  });
+
+  // Initialize from URL hash
+  setMode(parseHashMode(), { fromHash: true });
+})();

@@ -1,0 +1,9170 @@
+{
+  "byId": {
+    "de01-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-3": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-4": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-5": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-6": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-8": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-9": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-10": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-11": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10",
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-12": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-13": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-14": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch2",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-15": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-16": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-17": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-18": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-19": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-20": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-21": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-22": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-23": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-24": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-25": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-26": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-27": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-28": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-29": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-30": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-31": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-32": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-33": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-34": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c8"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-35": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-36": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-37": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-38": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-39": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c5"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-40": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-41": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-42": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-43": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-44": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-45": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-46": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [
+        "c1",
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-47": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-ver2-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c5",
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-ver2-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de01-ver2-3": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1",
+        "c2"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-3": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c2",
+        "c4",
+        "c9"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-4": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-5": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-6": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-8": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-9": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-10": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-11": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch8"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-12": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-13": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c3"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-14": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4",
+        "ch5",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-15": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-16": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-17": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-18": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-19": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-20": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-21": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c2",
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-22": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-23": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-24": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-25": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-26": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-27": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-28": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-29": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-30": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1",
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-31": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-32": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-33": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-34": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-35": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de02-36": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-1": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-3": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-4": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-5": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-6": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de03-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-8": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-9": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-10": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-11": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de03-12": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de03-13": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-14": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-15": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-16": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-17": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de03-18": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c5",
+        "c6"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-19": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de03-20": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de03-21": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de03-22": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de03-23": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-3": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-4": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-5": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-6": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-8": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1",
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-9": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-10": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-11": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-12": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-13": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-14": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-15": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-16": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-17": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-18": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-19": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-20": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-21": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-22": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-23": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-24": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-25": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-26": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-27": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-28": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-29": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-30": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-31": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-32": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-33": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-34": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c11",
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-35": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-36": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-37": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-38": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-39": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-40": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-41": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-42": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch8"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-43": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c2"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-44": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-45": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-46": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-47": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-48": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-49": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1",
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-50": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c11",
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-51": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-52": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-53": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-54": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-55": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-56": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-57": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-58": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-59": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-60": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-61": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-62": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-63": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-64": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-65": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-66": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-67": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4",
+        "c11"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-68": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-69": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-70": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-71": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-72": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-73": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c9"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-74": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1",
+        "c2"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-75": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-76": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-77": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-78": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-79": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-80": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-81": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [
+        "c1",
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-82": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-83": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [
+        "c1",
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-84": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c5"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-85": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [
+        "c1",
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-86": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [
+        "c1",
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-87": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-88": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-89": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-90": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-91": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-92": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-93": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-94": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-95": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-96": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-97": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-98": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-99": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-100": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-101": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-102": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c5"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-103": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-104": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-105": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-106": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-107": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-108": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-109": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-110": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-111": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-112": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-113": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-114": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c5",
+        "c6"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-115": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-116": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-117": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-118": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-119": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-120": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-121": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-122": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3",
+        "ch5",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-123": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-124": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-125": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-126": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-127": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-128": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-129": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-130": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-131": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-132": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-133": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-134": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-135": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-136": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-137": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-138": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-139": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-140": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-141": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-142": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-143": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-144": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-145": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-146": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-147": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-148": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-149": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-150": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-151": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3",
+        "ch5",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c10",
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-152": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-153": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-154": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-155": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-156": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-157": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-158": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-159": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-160": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-161": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-162": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-163": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-164": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-165": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-166": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-167": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-168": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-169": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-170": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-171": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-172": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-173": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-174": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-175": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-176": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-177": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-178": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-179": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-180": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-181": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-182": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-183": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-184": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-185": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-186": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-187": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-188": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-189": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-190": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-191": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-192": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-193": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-194": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-195": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-196": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de04-197": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-198": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-199": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-200": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-201": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-202": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-203": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-204": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-205": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-206": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-207": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-208": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-209": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-210": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-211": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-212": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-213": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-214": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-215": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-216": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-217": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-218": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-219": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-220": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-221": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-222": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-223": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-224": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-225": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-226": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de04-227": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch8"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-3": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-4": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-5": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-6": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-8": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c6"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-9": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-10": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-11": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-12": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch5",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-13": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-14": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-15": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-16": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6",
+        "ch8"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-17": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-18": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-19": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [
+        "c11"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-20": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-21": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-22": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-23": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-24": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-25": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-26": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-27": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-28": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-29": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-30": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-31": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-32": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-33": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-34": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-35": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c6"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-36": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-37": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-38": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de05-39": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-40": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-41": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de05-42": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch8"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-2": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-3": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-4": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-5": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-6": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-7": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-8": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-9": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-10": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-11": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-12": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-13": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-14": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-15": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-16": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-17": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-18": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-19": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-20": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-21": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-22": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-23": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-24": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c6",
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-25": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-26": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-27": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c5",
+        "c6",
+        "c8"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-28": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-29": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-30": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c10",
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-31": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-32": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-33": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-34": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-35": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-36": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-37": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-38": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-39": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch8"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-40": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-41": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-42": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-43": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c8",
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-44": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-45": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-46": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-47": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de06-48": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-3": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-4": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-5": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-6": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-8": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-9": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-10": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-11": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-12": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1",
+        "c4"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-13": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-14": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-15": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-16": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-17": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-18": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-19": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-20": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-21": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-22": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-23": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-24": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-25": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-26": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch3",
+        "ch4",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-27": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-28": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-29": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-30": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-31": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-32": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-33": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-34": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-35": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-36": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-37": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-38": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-39": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-40": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-41": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-42": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-43": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-44": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-45": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-46": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-47": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-48": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-49": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-50": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-51": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-52": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-53": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-54": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-55": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-56": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-57": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-58": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-59": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-60": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-61": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-62": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-63": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-64": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-65": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-66": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-67": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-68": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-69": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-70": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-71": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-72": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-73": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-74": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-75": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-76": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-77": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-78": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-79": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-80": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-81": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-82": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-83": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de07-84": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de07-85": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-3": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-4": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-5": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-6": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de08-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de08-8": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-9": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de08-10": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5",
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-11": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de08-12": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de08-13": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de08-14": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-15": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-16": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-17": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-18": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-19": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-20": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-21": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-22": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c11"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de08-23": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-24": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [
+        "c1",
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-25": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch6",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-26": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-27": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-28": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-29": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-30": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-31": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-32": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-33": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch2",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-34": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de08-35": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-36": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-37": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-38": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-39": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-40": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-41": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de08-42": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-2": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-3": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-4": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": true
+    },
+    "de09-5": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-6": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-8": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-9": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-10": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-11": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-12": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-13": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-14": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-15": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-16": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-17": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-18": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-19": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-20": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-21": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-22": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-23": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-24": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-25": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-26": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-27": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-28": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-29": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": true
+    },
+    "de09-30": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-31": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-32": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-33": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-34": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-35": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-36": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-37": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-38": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-39": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-40": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-41": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-42": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-43": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": true
+    },
+    "de09-44": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": true
+    },
+    "de09-45": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-46": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-47": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-48": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-49": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-50": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-51": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-52": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-53": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-54": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c7"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-55": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-56": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-57": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-58": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c10",
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-59": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-60": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-61": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [
+        "c1",
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-62": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-63": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-64": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-65": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-66": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-67": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-68": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-69": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-70": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-71": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-72": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-73": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-74": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-75": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-76": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": true
+    },
+    "de09-77": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-78": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-79": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-80": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-81": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-82": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-83": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-84": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-85": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-86": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-87": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-88": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-89": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-90": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-91": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-92": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-93": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4",
+        "c11"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-94": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-95": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de09-96": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-97": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-98": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": true
+    },
+    "de09-99": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "de09-100": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c2"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-3": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-4": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-5": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-6": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-8": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-9": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-10": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-11": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c2",
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-12": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-13": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-14": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-15": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-16": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-17": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-18": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-19": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-20": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-21": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-22": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-23": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-24": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-25": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-26": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-27": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-28": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-29": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-30": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-31": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-32": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-33": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-34": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-35": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-36": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-37": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-38": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-39": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-40": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-41": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4",
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-42": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-43": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-44": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-45": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-46": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-47": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-48": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-49": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-50": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-51": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-52": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-53": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-54": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-55": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-56": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-57": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-58": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-59": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-60": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-61": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-62": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-63": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-64": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-65": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-66": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-67": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [
+        "c11"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-68": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-69": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-70": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-71": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-72": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-73": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "de10-74": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-1": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-2": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-3": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-4": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-5": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-6": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-7": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-8": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-9": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-10": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-11": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-12": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-13": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-14": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-15": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-16": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-17": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-18": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-19": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-20": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-21": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-22": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-23": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-24": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-25": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-26": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-27": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-28": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-29": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-30": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-31": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-32": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-33": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-34": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-35": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-36": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-37": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-38": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-39": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-40": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-41": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-42": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-43": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-44": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-45": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-46": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-47": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-48": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-49": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-50": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-51": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-52": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-53": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-54": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-55": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c1",
+        "c4"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-56": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-57": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-58": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-59": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-60": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-61": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-62": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-63": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-64": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-65": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-66": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-67": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-68": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-69": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-70": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-71": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-72": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-73": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-74": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-75": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-76": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-77": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-78": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-79": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-80": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-81": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-82": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-83": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-84": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [
+        "c4"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-85": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-86": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-87": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-88": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-89": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-90": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch3"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-91": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-92": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-93": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-94": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-95": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-96": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-97": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-98": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-99": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-100": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-101": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch4"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-102": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-103": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-104": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-105": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-106": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch4",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-107": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-108": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [
+        "c10"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-109": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c1"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-110": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch5"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-111": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-112": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch5"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-113": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-114": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-115": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-116": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-117": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-118": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-119": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-120": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6"
+      ],
+      "calcTopics": [
+        "c14"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-121": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-122": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch6",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-123": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-124": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-125": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-126": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-127": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-128": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-129": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-130": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-131": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-132": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-133": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch6"
+      ],
+      "calcTopics": [
+        "c13"
+      ],
+      "dedupSkip": false,
+      "hasImageOptions": false
+    },
+    "thapcam-134": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-135": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-136": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-137": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-138": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-139": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-140": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-141": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-142": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-143": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch2",
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-144": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch2"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-145": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-146": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-147": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-148": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-149": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-150": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch4",
+        "ch7"
+      ],
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-151": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-152": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-153": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-154": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-155": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-156": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch3",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-157": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-158": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-159": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-160": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-161": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-162": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-163": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-164": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-165": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch1"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-166": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-167": {
+      "category": "calc",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-168": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-169": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-170": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch7",
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-171": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    },
+    "thapcam-172": {
+      "category": "theory",
+      "theoryTopics": [
+        "ch8"
+      ],
+      "calcTopics": [],
+      "dedupSkip": true,
+      "hasImageOptions": false
+    }
+  }
+}

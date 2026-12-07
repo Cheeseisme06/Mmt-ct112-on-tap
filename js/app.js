@@ -38,11 +38,39 @@
   }
 
   function load() {
-    try { return Object.assign({ answers: {}, review: {}, wrong: {}, pos: {}, last: null, autoRemove: true }, JSON.parse(localStorage.getItem(KEY) || '{}')); }
-    catch (e) { return { answers: {}, review: {}, wrong: {}, pos: {}, last: null, autoRemove: true }; }
+    try { return Object.assign({ answers: {}, review: {}, wrong: {}, pos: {}, qOrder: {}, optOrder: {}, last: null, autoRemove: true }, JSON.parse(localStorage.getItem(KEY) || '{}')); }
+    catch (e) { return { answers: {}, review: {}, wrong: {}, pos: {}, qOrder: {}, optOrder: {}, last: null, autoRemove: true }; }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function getOptionOrder(q) {
+    if (!q || q.type !== 'mcq' || !Array.isArray(q.options)) return [];
+    const base = q.options.map((_, i) => i);
+    if (q.optionsInImage) return base;
+    const saved = state.optOrder && state.optOrder[q.id];
+    if (Array.isArray(saved) && saved.length === base.length) return saved;
+    return base;
+  }
+  function applyDeckOrder(id, baseList) {
+    const order = state.qOrder && state.qOrder[id];
+    if (!Array.isArray(order) || !order.length) return baseList;
+    const map = new Map(baseList.map((q) => [q.id, q]));
+    const out = [];
+    order.forEach((qid) => {
+      if (map.has(qid)) { out.push(map.get(qid)); map.delete(qid); }
+    });
+    map.forEach((q) => out.push(q));
+    return out;
+  }
 
   // Sidebar drawer (mobile)
   function setSidebarOpen(open) {
@@ -81,6 +109,7 @@
     if (autoRemove) autoRemove.checked = state.autoRemove !== false;
     renderSidebar();
     openDeck(state.last && (state.last === '__wrong' || DATA.find((x) => x.id === state.last)) ? state.last : DATA[0].id);
+    window.dispatchEvent(new CustomEvent('ct112:data-ready'));
   }).catch(() => { const card = $('#card'); if (card) card.innerHTML = '<div class="empty">Không tải được data/exams.json. Hãy mở trang qua một web server (ví dụ Vercel hoặc <code>npx serve</code>).</div>'; });
 
   function deckProgress(ex) {
@@ -118,13 +147,14 @@
     const resetDeck = $('#resetDeck');
     if (id === '__wrong') {
       state.review = {};
-      list = Object.keys(state.wrong).filter((x) => byId[x]).map((x) => byId[x]);
+      const base = Object.keys(state.wrong).filter((x) => byId[x]).map((x) => byId[x]);
+      list = applyDeckOrder('__wrong', base);
       $('#deckTitle').textContent = 'Ôn lại câu sai';
       if (resetDeck) { resetDeck.textContent = 'Làm lại lượt ôn'; resetDeck.hidden = false; }
     } else {
       const ex = DATA.find((x) => x.id === id);
       if (!ex) return;
-      list = ex.questions;
+      list = applyDeckOrder(id, ex.questions);
       $('#deckTitle').textContent = ex.title;
       if (resetDeck) { resetDeck.textContent = 'Làm lại đề này'; resetDeck.hidden = false; }
     }
@@ -160,11 +190,13 @@
     h += `<p class="q-text">${esc(qText)}</p>`;
     if (q.images && q.images.length) h += `<div class="q-imgs">${q.images.map((s) => `<img src="${esc(s)}" alt="Hình minh họa câu ${q.num}" loading="lazy" tabindex="0" role="button">`).join('')}</div>`;
     if (q.type === 'mcq') {
-      h += '<div class="opts">' + q.options.map((o, i) => {
+      const optOrder = getOptionOrder(q);
+      h += '<div class="opts">' + optOrder.map((origIdx, pos) => {
+        const o = q.options[origIdx];
         let cls = '';
-        if (a) { if (q.answer.includes(i)) cls = 'correct'; else if (a.sel.includes(i)) cls = 'wrong'; }
+        if (a) { if (q.answer.includes(origIdx)) cls = 'correct'; else if (a.sel.includes(origIdx)) cls = 'wrong'; }
         const pressed = q.multi && !a ? ' aria-pressed="false"' : '';
-        return `<button class="opt ${cls}" data-i="${i}" ${a ? 'disabled' : ''}${pressed}><span class="letter">${L[i]}.</span><span>${esc(o)}</span></button>`;
+        return `<button class="opt ${cls}" data-i="${origIdx}" ${a ? 'disabled' : ''}${pressed}><span class="letter">${L[pos]}.</span><span>${esc(o)}</span></button>`;
       }).join('') + '</div>';
       if (q.multi && !a) h += '<div class="nav-row"><span class="muted">Chọn đủ các đáp án rồi bấm Kiểm tra</span><button id="checkBtn" class="primary">Kiểm tra</button></div>';
       if (a) h += explainBox(q, a.correct);
@@ -177,7 +209,16 @@
     renderNav();
   }
   function explainBox(q, ok) {
-    let h = `<div class="explain ${ok ? '' : 'bad'}"><strong>${ok ? 'Chính xác!' : 'Chưa đúng.'}</strong> Đáp án: <strong>${q.answer.map((i) => L[i]).join(', ')}</strong>`;
+    const optOrder = getOptionOrder(q);
+    const dispLetters = q.answer
+      .map((origIdx) => {
+        const pos = optOrder.indexOf(origIdx);
+        return pos >= 0 ? pos : origIdx;
+      })
+      .sort((a, b) => a - b)
+      .map((pos) => L[pos])
+      .join(', ');
+    let h = `<div class="explain ${ok ? '' : 'bad'}"><strong>${ok ? 'Chính xác!' : 'Chưa đúng.'}</strong> Đáp án: <strong>${dispLetters}</strong>`;
     if (q.explanation) h += `<div>${esc(q.explanation)}</div>`;
     if (q.originalAnswer) h += `<div class="fixnote">⚠ Đáp án trong tài liệu gốc là ${esc(q.originalAnswer.join(', '))} — đã được sửa lại.</div>`;
     if (q.sourceNote) h += `<details><summary>Ghi chú trong tài liệu gốc</summary>${esc(q.sourceNote)}</details>`;
@@ -290,6 +331,7 @@
     const tag = e.target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
     if ((lb && !lb.hidden) || $('#sidebar')?.classList.contains('open') || !$('#searchResults')?.hidden) return;
+    if (document.body.classList.contains('study-mode')) return;
     if (e.key === 'ArrowRight') $('#nextBtn')?.click();
     if (e.key === 'ArrowLeft') $('#prevBtn')?.click();
     const k = '1234abcd'.indexOf(e.key.toLowerCase());
@@ -303,15 +345,39 @@
   $('#resetDeck')?.addEventListener('click', () => {
     if (!DATA || !curDeck) return;
     clearAutoNext();
-    if (curDeck === '__wrong') { state.pos.__wrong = 0; openDeck('__wrong'); return; }
+    state.qOrder = state.qOrder || {};
+    state.optOrder = state.optOrder || {};
+    if (curDeck === '__wrong') {
+      const wrongIds = Object.keys(state.wrong).filter((x) => byId[x]);
+      state.qOrder.__wrong = shuffle(wrongIds);
+      wrongIds.forEach((qid) => {
+        const q = byId[qid];
+        if (q && q.type === 'mcq' && !q.optionsInImage && Array.isArray(q.options) && q.options.length > 1) {
+          state.optOrder[q.id] = shuffle(q.options.map((_, i) => i));
+        }
+      });
+      state.pos.__wrong = 0;
+      save();
+      openDeck('__wrong');
+      return;
+    }
     if (!confirm('Làm lại đề này? Tiến độ của đề sẽ bị xóa (danh sách câu sai vẫn giữ).')) return;
-    list.forEach((q) => delete state.answers[q.id]); state.pos[curDeck] = 0; idx = 0; save(); renderSidebar(); render();
+    list.forEach((q) => {
+      delete state.answers[q.id];
+      if (q.type === 'mcq' && !q.optionsInImage && Array.isArray(q.options) && q.options.length > 1) {
+        state.optOrder[q.id] = shuffle(q.options.map((_, i) => i));
+      }
+    });
+    state.qOrder[curDeck] = shuffle(list.map((q) => q.id));
+    state.pos[curDeck] = 0;
+    save();
+    openDeck(curDeck);
   });
   $('#resetAll')?.addEventListener('click', () => {
     if (!DATA || !curDeck) return;
     clearAutoNext();
     if (!confirm('Xóa TOÀN BỘ tiến độ và danh sách câu sai?')) return;
-    state = { answers: {}, review: {}, wrong: {}, pos: {}, last: curDeck, autoRemove: $('#autoRemove')?.checked ?? true }; save(); openDeck(curDeck);
+    state = { answers: {}, review: {}, wrong: {}, pos: {}, qOrder: {}, optOrder: {}, last: curDeck, autoRemove: $('#autoRemove')?.checked ?? true }; save(); openDeck(curDeck);
   });
   $('#autoRemove')?.addEventListener('change', (e) => { state.autoRemove = e.target.checked; save(); });
   $('#menuBtn')?.addEventListener('click', () => setSidebarOpen(!$('#sidebar')?.classList.contains('open')));
@@ -344,16 +410,24 @@
     box.innerHTML = `<p class="muted">${hits.length} kết quả cho “${esc(raw)}”${hits.length > 200 ? ' (hiển thị 200 đầu tiên)' : ''}</p>` +
       hits.slice(0, 200).map((h) => {
         const ans = h.q.type === 'mcq' ? h.q.answer.map((k) => L[k] + '. ' + h.q.options[k]).join(' | ') : h.q.answerText;
-        return `<div class="hit" data-deck="${h.ex.id}" data-i="${h.i}" tabindex="0" role="button"><div class="muted">${esc(h.ex.title)} · Câu ${h.q.num}</div><div>${hl(h.q.question.slice(0, 260))}</div><div class="muted">Đáp án: ${hl((ans || '').slice(0, 200))}</div></div>`;
+        return `<div class="hit" data-deck="${h.ex.id}" data-i="${h.i}" data-qid="${esc(h.q.id)}" tabindex="0" role="button"><div class="muted">${esc(h.ex.title)} · Câu ${h.q.num}</div><div>${hl(h.q.question.slice(0, 260))}</div><div class="muted">Đáp án: ${hl((ans || '').slice(0, 200))}</div></div>`;
       }).join('');
     clearAutoNext();
     box.hidden = false; const quiz = $('#quiz'); if (quiz) quiz.hidden = true;
   }
   function openSearchHit(h) {
     if (!h) return;
-    state.pos[h.dataset.deck] = +h.dataset.i;
+    const deckId = h.dataset.deck;
+    const ex = DATA.find((x) => x.id === deckId);
+    let targetIdx = +h.dataset.i;
+    if (ex && h.dataset.qid) {
+      const ordered = applyDeckOrder(deckId, ex.questions);
+      const found = ordered.findIndex((q) => q.id === h.dataset.qid);
+      if (found >= 0) targetIdx = found;
+    }
+    state.pos[deckId] = targetIdx;
     const search = $('#search'); if (search) search.value = '';
-    openDeck(h.dataset.deck);
+    openDeck(deckId);
   }
   $('#searchResults')?.addEventListener('click', (e) => openSearchHit(e.target.closest('.hit')));
   $('#searchResults')?.addEventListener('keydown', (e) => {
@@ -398,4 +472,17 @@
   $('#zoomReset')?.addEventListener('click', () => { zoom = 1; applyZoom(); });
   $('#lbClose')?.addEventListener('click', closeLightbox);
   $('#lightbox')?.addEventListener('click', (e) => { if (e.target.id === 'lightbox' || e.target.id === 'lbStage') closeLightbox(); });
+
+  window.CT112 = {
+    getData: () => DATA,
+    getState: () => state,
+    saveState: save,
+    record,
+    renderDecks: renderSidebar,
+    render,
+    openLightbox,
+    AUTO_NEXT_DELAY,
+    esc,
+    getDeckOf: (id) => deckOf[id],
+  };
 })();

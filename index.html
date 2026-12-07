@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/study.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ct112-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body>
@@ -61,6 +62,44 @@
         <button id="nextBtn" class="primary">Câu sau →</button>
       </div>
     </section>
+
+    <section id="studyView" class="study-view" hidden>
+      <div class="study-mobile-tabs" role="tablist" aria-label="Chuyển đổi bài học và thực hành">
+        <button type="button" class="study-tab-btn active" role="tab" aria-selected="true" data-study-tab="doc">Bài học</button>
+        <button type="button" class="study-tab-btn" role="tab" aria-selected="false" data-study-tab="practice">Thực hành nóng</button>
+      </div>
+
+      <div id="studySplit" class="study-split">
+        <div class="study-doc-pane">
+          <div class="study-doc-head">
+            <h2 id="studyTitle"></h2>
+            <div class="study-doc-actions">
+              <a id="studyPdfLink" class="btn ghost" target="_blank" rel="noopener">Mở PDF gốc ↗</a>
+              <button id="togglePracticeBtn" class="btn ghost" type="button">Ẩn thực hành</button>
+            </div>
+          </div>
+          <div id="studyToc" class="study-toc"></div>
+          <article id="studyContent" class="study-article"></article>
+        </div>
+
+        <aside class="study-practice-pane">
+          <div class="study-practice-head">
+            <h3 id="studyPracticeTitle">Thực hành nóng</h3>
+            <span id="studyPracticeCount" class="tag"></span>
+            <button id="studyAllToggle" class="btn ghost" type="button">Tất cả</button>
+          </div>
+          <div class="study-practice-body">
+            <div id="studyQnav" class="qnav study-qnav"></div>
+            <div id="studyCard"></div>
+            <div class="nav-row">
+              <button id="studyPrevBtn" class="btn" type="button">← Câu trước</button>
+              <span id="studyPos"></span>
+              <button id="studyNextBtn" class="btn primary" type="button">Câu sau →</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -71,6 +110,13 @@
   <div class="lb-stage" id="lbStage"><img id="lbImg" alt="Ảnh phóng to"></div>
 </div>
 
+<nav id="floatingNav" class="floating-nav" aria-label="Chế độ học">
+  <button type="button" class="fnav-btn active" data-mode="quiz" aria-pressed="true">Ôn Đề</button>
+  <button type="button" class="fnav-btn" data-mode="theory" aria-pressed="false">Lý Thuyết</button>
+  <button type="button" class="fnav-btn" data-mode="calc" aria-pressed="false">Tính Toán</button>
+</nav>
+
 <script src="js/app.js"></script>
+<script src="js/study.js"></script>
 </body>
 </html>

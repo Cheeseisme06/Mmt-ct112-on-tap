@@ -1,0 +1,574 @@
+/* ==========================================================================
+   CT112 Ôn Tập — Neo-Brutalism Study Mode & Floating Navigation
+   Uses shared CSS custom properties from css/tokens.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Global Spacing for Floating Dock & Study Mode Shell
+   -------------------------------------------------------------------------- */
+#main {
+  padding-bottom: 6.5rem;
+}
+
+body.study-mode #sidebar,
+body.study-mode #sidebarBackdrop,
+body.study-mode #menuBtn,
+body.study-mode #quiz,
+body.study-mode #searchResults {
+  display: none !important;
+}
+
+body.study-mode .layout {
+  grid-template-columns: 1fr;
+}
+
+body.study-mode #main {
+  max-width: none;
+  padding: 1.1rem clamp(0.85rem, 2vw, 1.65rem) 6.5rem;
+}
+
+.study-view[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Bottom-Center Floating Navigation Dock (.floating-nav)
+   -------------------------------------------------------------------------- */
+.floating-nav {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem;
+  max-width: calc(100vw - 24px);
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-lg);
+}
+
+.fnav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: var(--border-sm);
+  border-radius: var(--radius-none);
+  box-shadow: 2px 2px 0 var(--shadow-color);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 100ms var(--ease-snap), box-shadow 100ms var(--ease-snap), background-color 120ms ease, color 120ms ease;
+}
+
+.fnav-btn:hover {
+  background: var(--accent-cyan);
+  color: var(--on-accent);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.fnav-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.fnav-btn.active {
+  background: var(--accent-yellow);
+  color: var(--on-accent);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.fnav-btn.active:hover {
+  background: var(--accent-yellow);
+  color: var(--on-accent);
+}
+
+/* --------------------------------------------------------------------------
+   3. Study Mobile Sub-Tabs (Hidden on Desktop)
+   -------------------------------------------------------------------------- */
+.study-mobile-tabs {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.study-tab-btn {
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-sm);
+  transition: transform 100ms var(--ease-snap), box-shadow 100ms var(--ease-snap), background-color 120ms ease;
+}
+
+.study-tab-btn.active {
+  background: var(--accent-yellow);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-md);
+}
+
+/* --------------------------------------------------------------------------
+   4. Desktop Split Layout (.study-split)
+   -------------------------------------------------------------------------- */
+.study-split {
+  display: grid;
+  grid-template-columns: minmax(0, 55%) minmax(0, 45%);
+  gap: 20px;
+  align-items: start;
+}
+
+.study-split.practice-collapsed {
+  grid-template-columns: 1fr;
+}
+
+.study-split.practice-collapsed .study-practice-pane {
+  display: none;
+}
+
+.study-doc-pane,
+.study-practice-pane {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--topbar-h) - 108px);
+  min-height: 520px;
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   5. Left Pane: Header, TOC & Article
+   -------------------------------------------------------------------------- */
+.study-doc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.15rem;
+  background: var(--surface-alt);
+  border-bottom: var(--border);
+}
+
+#studyTitle {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.42rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.study-doc-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+#studyPdfLink,
+#togglePracticeBtn {
+  padding: 0.45rem 0.8rem;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+#studyPdfLink:hover {
+  background: var(--accent-cyan);
+  color: var(--on-accent);
+}
+
+#togglePracticeBtn:hover {
+  background: var(--accent-yellow);
+  color: var(--on-accent);
+}
+
+/* Topic / Chapter Selector Bar (.study-toc) */
+.study-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.75rem 1.15rem;
+  background: var(--bg);
+  border-bottom: var(--border-sm);
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.study-toc:empty {
+  display: none;
+}
+
+.toc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.68rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: var(--surface);
+  color: var(--ink);
+  border: var(--border-sm);
+  border-radius: var(--radius-none);
+  box-shadow: 2px 2px 0 var(--shadow-color);
+  cursor: pointer;
+  transition: transform 90ms var(--ease-snap), box-shadow 90ms var(--ease-snap), background-color 110ms ease, color 110ms ease;
+}
+
+.toc-btn:hover {
+  background: var(--accent-cyan);
+  color: var(--on-accent);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.toc-btn.active {
+  background: var(--accent-yellow);
+  color: var(--on-accent);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-btn .toc-count,
+.toc-btn .badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.08rem 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1.5px solid var(--border-color);
+}
+
+.toc-btn.active .toc-count,
+.toc-btn.active .badge,
+.toc-btn:hover .toc-count,
+.toc-btn:hover .badge {
+  background: var(--on-accent);
+  color: var(--accent-yellow);
+  border-color: var(--on-accent);
+}
+
+/* Scrollable Study Article (.study-article) */
+.study-article {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.4rem 2rem;
+  font-size: 0.98rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.study-article > *:first-child {
+  margin-top: 0;
+}
+
+.study-article h3 {
+  margin: 1.5rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  font-size: 1.18rem;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  border-bottom: var(--border);
+}
+
+.study-article h4 {
+  margin: 1.15rem 0 0.5rem;
+  padding-left: 0.65rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ink);
+  border-left: 5px solid var(--accent-yellow);
+}
+
+.study-article p {
+  margin: 0.6rem 0;
+}
+
+.study-article ul,
+.study-article ol {
+  margin: 0.6rem 0 0.9rem;
+  padding-left: 1.35rem;
+}
+
+.study-article li {
+  margin: 0.32rem 0;
+}
+
+.study-article strong {
+  font-weight: 800;
+}
+
+.study-article code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 700;
+  padding: 0.1rem 0.36rem;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1.5px solid var(--border-color);
+}
+
+/* Bordered Neo-Brutalist Tables */
+.study-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.2rem;
+  font-size: 0.9rem;
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.study-article th,
+.study-article td {
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border: var(--border-sm);
+}
+
+.study-article th {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-bottom: var(--border);
+}
+
+.study-article tbody tr:nth-child(even) td {
+  background: var(--bg);
+}
+
+/* Tip Callout Box (.tip-box) */
+.study-article .tip-box {
+  margin: 1rem 0;
+  padding: 0.85rem 1rem;
+  background: var(--warn-bg);
+  color: var(--ink);
+  border: var(--border-sm);
+  border-left: 6px solid var(--warn);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.93rem;
+  line-height: 1.6;
+}
+
+/* Formula Box (.formula-box) */
+.study-article .formula-box {
+  margin: 1rem 0;
+  padding: 0.9rem 1.05rem;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.65;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: var(--border-sm);
+  border-left: 6px solid var(--accent-cyan);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+/* --------------------------------------------------------------------------
+   6. Right Pane: Practice Panel (.study-practice-pane)
+   -------------------------------------------------------------------------- */
+.study-practice-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1rem;
+  background: var(--surface-alt);
+  border-bottom: var(--border);
+}
+
+#studyPracticeTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+#studyPracticeCount:empty {
+  display: none;
+}
+
+#studyAllToggle {
+  margin-left: auto;
+  padding: 0.4rem 0.78rem;
+  font-size: 0.8rem;
+}
+
+#studyAllToggle.active {
+  background: var(--accent-yellow);
+  color: var(--on-accent);
+}
+
+.study-practice-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.05rem 1.35rem;
+}
+
+.study-qnav {
+  margin-bottom: 1rem;
+  max-height: 112px;
+}
+
+#studyCard .card {
+  box-shadow: var(--shadow-md);
+  padding: 1.15rem;
+}
+
+#studyPos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--border-sm);
+  border-radius: var(--radius-none);
+  box-shadow: 2px 2px 0 var(--shadow-color);
+  padding: 0.38rem 0.78rem;
+  min-width: 78px;
+}
+
+#studyPos:empty {
+  display: none;
+}
+
+#studyPrevBtn,
+#studyNextBtn {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.62rem 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Breakpoints (<= 900px & <= 540px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .study-mobile-tabs {
+    display: grid;
+  }
+
+  #togglePracticeBtn {
+    display: none;
+  }
+
+  .study-split {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .study-doc-pane,
+  .study-practice-pane {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    box-shadow: var(--shadow-md);
+  }
+
+  .study-article,
+  .study-practice-body {
+    overflow: visible;
+  }
+
+  .study-practice-pane {
+    display: none;
+  }
+
+  #studySplit.mobile-show-practice .study-doc-pane {
+    display: none;
+  }
+
+  #studySplit.mobile-show-practice .study-practice-pane {
+    display: flex;
+  }
+}
+
+@media (max-width: 540px) {
+  #main,
+  body.study-mode #main {
+    padding-bottom: 5.75rem;
+  }
+
+  .floating-nav {
+    bottom: 12px;
+    padding: 0.35rem;
+    gap: 0.35rem;
+  }
+
+  .fnav-btn {
+    padding: 0.52rem 0.78rem;
+    font-size: 0.78rem;
+  }
+
+  .study-doc-head,
+  .study-practice-head {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .study-toc {
+    padding: 0.65rem 0.85rem;
+  }
+
+  .study-article {
+    padding: 1rem 0.95rem 1.5rem;
+    font-size: 0.94rem;
+  }
+
+  .study-practice-body {
+    padding: 0.85rem 0.85rem 1.15rem;
+  }
+}
