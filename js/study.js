@@ -19,6 +19,8 @@
     pending: [],
     practiceCollapsed: false,
     mobileTab: 'doc',
+    pdfFlipped: false,
+    pdfLoadedUrl: '',
   };
 
   let autoNextTimer = null;
@@ -172,6 +174,7 @@
     const prevMode = state.mode;
     clearAutoNext();
     state.mode = nextMode;
+    resetPdfFlip();
 
     const isStudy = nextMode !== 'quiz';
     document.body.classList.toggle('study-mode', isStudy);
@@ -249,22 +252,97 @@
     if (card) card.innerHTML = `<div class="empty">Không thể tải dữ liệu luyện nóng (${msg}).</div>`;
   }
 
+  function getCurrentTopic(doc) {
+    const topics = Array.isArray(doc?.topics) ? doc.topics : [];
+    const curTopicId = state.topicByMode[state.mode];
+    return topics.find((t) => t.id === curTopicId) || topics[0] || null;
+  }
+
+  function buildPdfUrl(doc, topic) {
+    if (!doc || !doc.pdf) return '';
+    const page = Number.isInteger(topic?.page) && topic.page > 0 ? topic.page : 1;
+    return `${encodeURI(doc.pdf)}#page=${page}&view=FitH`;
+  }
+
+  function resetPdfFlip() {
+    state.pdfFlipped = false;
+    state.pdfLoadedUrl = '';
+    const flipInner = $('#studyFlipInner');
+    if (flipInner) flipInner.classList.remove('is-flipped');
+    const host = $('#studyPdfHost');
+    if (host) host.innerHTML = '';
+    const pdfLink = $('#studyPdfLink');
+    if (pdfLink) {
+      pdfLink.setAttribute('aria-pressed', 'false');
+      pdfLink.textContent = 'Mở PDF gốc ↻';
+    }
+  }
+
+  function syncPdfViewer() {
+    const doc = state.docs[state.mode];
+    const topic = getCurrentTopic(doc);
+    const url = buildPdfUrl(doc, topic);
+    const page = Number.isInteger(topic?.page) && topic.page > 0 ? topic.page : 1;
+    const topicLabel = topic ? (topic.short || topic.title || '') : '';
+    const badgeText = topicLabel ? `Trang ${page} · ${topicLabel}` : `Trang ${page}`;
+
+    const pdfLink = $('#studyPdfLink');
+    if (pdfLink) {
+      if (url) {
+        pdfLink.href = url;
+        pdfLink.hidden = false;
+        pdfLink.setAttribute('aria-pressed', String(state.pdfFlipped));
+        pdfLink.textContent = state.pdfFlipped ? '← Lật lại bài học' : 'Mở PDF gốc ↻';
+      } else {
+        pdfLink.hidden = true;
+      }
+    }
+
+    const flipInner = $('#studyFlipInner');
+    if (flipInner) {
+      flipInner.classList.toggle('is-flipped', state.pdfFlipped && Boolean(url));
+    }
+
+    const badge = $('#studyPdfPageBadge');
+    if (badge) badge.textContent = badgeText;
+
+    const openTab = $('#studyPdfOpenTab');
+    if (openTab) {
+      if (url) {
+        openTab.href = url;
+        openTab.hidden = false;
+      } else {
+        openTab.hidden = true;
+      }
+    }
+
+    const host = $('#studyPdfHost');
+    if (host && state.pdfFlipped && url) {
+      if (state.pdfLoadedUrl !== url || !host.querySelector('iframe.study-pdf-frame')) {
+        host.innerHTML = '';
+        const iframe = document.createElement('iframe');
+        iframe.className = 'study-pdf-frame';
+        iframe.src = url;
+        iframe.title = badgeText;
+        host.appendChild(iframe);
+        state.pdfLoadedUrl = url;
+      }
+    }
+  }
+
+  function setPdfFlipped(next) {
+    const doc = state.docs[state.mode];
+    if (next && (!doc || !doc.pdf)) return;
+    state.pdfFlipped = Boolean(next);
+    syncPdfViewer();
+  }
+
   function renderStudyView() {
     const doc = state.docs[state.mode];
     if (!doc) return;
 
     const titleEl = $('#studyTitle');
     if (titleEl) titleEl.textContent = doc.title || (state.mode === 'theory' ? 'Lý Thuyết' : 'Tính Toán');
-
-    const pdfLink = $('#studyPdfLink');
-    if (pdfLink) {
-      if (doc.pdf) {
-        pdfLink.href = doc.pdf;
-        pdfLink.hidden = false;
-      } else {
-        pdfLink.hidden = true;
-      }
-    }
 
     const topics = Array.isArray(doc.topics) ? doc.topics : [];
     if (!state.topicByMode[state.mode] && topics.length) {
@@ -273,6 +351,8 @@
     const curTopicId = state.topicByMode[state.mode];
     const curTopic = topics.find((t) => t.id === curTopicId) || topics[0] || null;
     if (curTopic) state.topicByMode[state.mode] = curTopic.id;
+
+    syncPdfViewer();
 
     const tocEl = $('#studyToc');
     if (tocEl) {
@@ -601,6 +681,17 @@
   $('#togglePracticeBtn')?.addEventListener('click', () => {
     state.practiceCollapsed = !state.practiceCollapsed;
     syncPracticeCollapsed();
+  });
+
+  $('#studyPdfLink')?.addEventListener('click', (e) => {
+    const doc = state.docs[state.mode];
+    if (!doc || !doc.pdf) return;
+    e.preventDefault();
+    setPdfFlipped(!state.pdfFlipped);
+  });
+
+  $('#studyFlipBackBtn')?.addEventListener('click', () => {
+    setPdfFlipped(false);
   });
 
   document.querySelector('.study-mobile-tabs')?.addEventListener('click', (e) => {

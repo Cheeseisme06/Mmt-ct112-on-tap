@@ -324,7 +324,8 @@ def build_study_theory():
     pdf_path = os.path.join(ROOT, pdf_name)
     raw = subprocess.check_output(["pdftotext", "-layout", pdf_path, "-"]).decode("utf-8")
     raw = clean_pdf_symbols(raw)
-    lines = raw.splitlines()
+    raw_lines_keepends = raw.splitlines(keepends=True)
+    lines = [l.rstrip("\r\n\x0c") for l in raw_lines_keepends]
 
     # Locate the start of each chapter after the TOC (TOC ends at line 47)
     starts = []
@@ -340,6 +341,13 @@ def build_study_theory():
         starts.append(found)
         search_from = found + 1
 
+    # Compute 1-based PDF page number for each line using form-feed (\x0c) splits
+    line_pages = []
+    cur_page = 1
+    for raw_line in raw_lines_keepends:
+        line_pages.append(cur_page)
+        cur_page += raw_line.count("\x0c")
+
     topics = []
     for k, (cid, short, title, marker) in enumerate(CHAPTER_META):
         start_idx = starts[k]
@@ -350,6 +358,7 @@ def build_study_theory():
             "id": cid,
             "short": short,
             "title": title,
+            "page": line_pages[start_idx],
             "html": chapter_html,
         })
 
@@ -379,6 +388,7 @@ def build_study_calc():
             "id": "c1",
             "short": "1. Tần số",
             "title": "1. Tần số và chu kỳ",
+            "page": 1,
             "html": """<section>
 <div class="formula-box">
   <strong>f = 1 / T</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>λ = c · T = c / f</strong> &nbsp;(c ≈ 3 × 10<sup>8</sup> m/s)
@@ -401,6 +411,7 @@ def build_study_calc():
             "id": "c2",
             "short": "2. Băng thông",
             "title": "2. Băng thông (Bandwidth)",
+            "page": 1,
             "html": """<section>
 <div class="formula-box">
   <strong>W = f<sub>2</sub> − f<sub>1</sub></strong> &nbsp;(f<sub>1</sub>, f<sub>2</sub> là hai tần số biên)
@@ -417,6 +428,7 @@ def build_study_calc():
             "id": "c3",
             "short": "3. Suy hao",
             "title": "3. Suy hao tín hiệu (Attenuation)",
+            "page": 1,
             "html": """<section>
 <div class="formula-box">
   <strong>A = 10 · log<sub>10</sub>(P<sub>in</sub> / P<sub>out</sub>)</strong> &nbsp;(dB)
@@ -433,6 +445,7 @@ def build_study_calc():
             "id": "c4",
             "short": "4. Baud & Bit",
             "title": "4. Baud rate và Data rate",
+            "page": 1,
             "html": """<section>
 <div class="formula-box">
   <strong>D = n · R</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>R = 1 / t</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>n = log<sub>2</sub> M</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>R = D / log<sub>2</sub> M</strong>
@@ -459,6 +472,7 @@ def build_study_calc():
             "id": "c5",
             "short": "5. Parity",
             "title": "5. Parity check (Kiểm tra chẵn/lẻ)",
+            "page": 1,
             "html": """<section>
 <div class="formula-box">
   <strong>Parity chẵn:</strong> tổng số bit 1 là số chẵn &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Parity lẻ:</strong> tổng số bit 1 là số lẻ
@@ -476,6 +490,7 @@ def build_study_calc():
             "id": "c6",
             "short": "6. LRC",
             "title": "6. LRC (Longitudinal Redundancy Check)",
+            "page": 2,
             "html": """<section>
 <div class="formula-box">
   <strong>LRC:</strong> Xếp các chuỗi dữ liệu thành từng hàng, sau đó tính bit parity chẵn cho từng cột.
@@ -499,6 +514,7 @@ def build_study_calc():
             "id": "c7",
             "short": "7. Stuffing",
             "title": "7. Bit stuffing (nhồi bit) và Byte stuffing (nhồi byte)",
+            "page": 2,
             "html": """<section>
 <div class="formula-box">
   <strong>Bit stuffing:</strong> Sau mỗi 5 bit 1 liên tiếp, chèn thêm 1 bit 0 (tránh trùng cờ FLAG <code>01111110</code>).
@@ -527,6 +543,7 @@ def build_study_calc():
             "id": "c8",
             "short": "8. CRC",
             "title": "8. CRC modulo 2",
+            "page": 3,
             "html": """<section>
 <div class="formula-box">
   <strong>T = M · 2<sup>r</sup> + F</strong> &nbsp;(cộng/trừ modulo 2 = phép XOR)
@@ -559,6 +576,7 @@ def build_study_calc():
             "id": "c9",
             "short": "9. Nyquist & Shannon",
             "title": "9. Định lý Nyquist và Shannon",
+            "page": 3,
             "html": """<section>
 <div class="formula-box">
   <strong>Nyquist (kênh không nhiễu):</strong> &nbsp;R<sub>max</sub> = 2W &nbsp;&nbsp;|&nbsp;&nbsp; <strong>C = 2W · log<sub>2</sub> M</strong>
@@ -584,6 +602,7 @@ def build_study_calc():
             "id": "c10",
             "short": "10. CSMA/CD",
             "title": "10. CSMA/CD và Binary Exponential Backoff",
+            "page": 4,
             "html": """<section>
 <div class="formula-box">
   Sau <strong>n</strong> lần va chạm: chọn <strong>K</strong> ngẫu nhiên trong <strong>{0, 1, …, 2<sup>min(n, 10)</sup> − 1}</strong><br>
@@ -601,6 +620,7 @@ def build_study_calc():
             "id": "c11",
             "short": "11. Traffic",
             "title": "11. Lưu lượng (Traffic) trên kênh",
+            "page": 4,
             "html": """<section>
 <div class="formula-box">
   <strong>E = (T · N<sub>c</sub>) / 3600</strong> &nbsp;(Erlang)
@@ -621,6 +641,7 @@ def build_study_calc():
             "id": "c12",
             "short": "12. Go-Back-N",
             "title": "12. Go-Back-N & Cửa sổ trượt (Sliding Window)",
+            "page": 4,
             "html": """<section>
 <div class="formula-box">
   <strong>Số thứ tự (k bit):</strong> 0 … 2<sup>k</sup> − 1<br>
@@ -638,6 +659,7 @@ def build_study_calc():
             "id": "c13",
             "short": "13. IP & Subnet",
             "title": "13. Địa chỉ IP, Netmask, Subnetting & Broadcast",
+            "page": 5,
             "html": """<section>
 <div class="formula-box">
   <strong>Network ID = IP AND Netmask</strong><br>
@@ -658,6 +680,7 @@ def build_study_calc():
             "id": "c14",
             "short": "14. Khái niệm & OSI",
             "title": "14. Tóm tắt Khái niệm Cốt lõi & Mô hình OSI",
+            "page": 6,
             "html": """<section>
 <h3>4 đặc trưng của sóng hình sin</h3>
 <ul>

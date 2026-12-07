@@ -6,84 +6,98 @@
       "id": "c1",
       "short": "1. Tần số",
       "title": "1. Tần số và chu kỳ",
+      "page": 1,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>f = 1 / T</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>λ = c · T = c / f</strong> &nbsp;(c ≈ 3 × 10<sup>8</sup> m/s)\n</div>\n<ul>\n  <li><strong>f</strong>: Tần số (Hz) — số chu kỳ trong 1 giây.</li>\n  <li><strong>T</strong>: Chu kỳ (s) — thời gian thực hiện 1 chu kỳ.</li>\n  <li><strong>λ</strong>: Bước sóng (m) — khoảng cách sóng đi được trong 1 chu kỳ.</li>\n</ul>\n<h4>Ví dụ</h4>\n<p>Cho <code>T = 2 ns = 2 × 10<sup>−9</sup> s</code>:</p>\n<ul>\n  <li><code>f = 1 / (2 × 10<sup>−9</sup>) = 5 × 10<sup>8</sup> Hz</code></li>\n  <li><code>λ = c · T = 3 × 10<sup>8</sup> × 2 × 10<sup>−9</sup> = 0,6 m</code></li>\n</ul>\n<div class=\"tip-box\"><strong>Lưu ý:</strong> Luôn đổi đơn vị thời gian (ms, μs, ns) về giây (s) trước khi tính.</div>\n</section>"
     },
     {
       "id": "c2",
       "short": "2. Băng thông",
       "title": "2. Băng thông (Bandwidth)",
+      "page": 1,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>W = f<sub>2</sub> − f<sub>1</sub></strong> &nbsp;(f<sub>1</sub>, f<sub>2</sub> là hai tần số biên)\n</div>\n<p>Băng thông là khoảng tần số mà kênh truyền có thể truyền tải tín hiệu mà không bị suy hao quá mức.</p>\n<h4>Ví dụ</h4>\n<p>Kênh thoại có <code>f<sub>1</sub> = 300 Hz</code> và <code>f<sub>2</sub> = 3400 Hz</code>:</p>\n<ul>\n  <li><code>W = 3400 − 300 = 3100 Hz</code></li>\n</ul>\n</section>"
     },
     {
       "id": "c3",
       "short": "3. Suy hao",
       "title": "3. Suy hao tín hiệu (Attenuation)",
+      "page": 1,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>A = 10 · log<sub>10</sub>(P<sub>in</sub> / P<sub>out</sub>)</strong> &nbsp;(dB)\n</div>\n<p>Suy hao (Signal Attenuation) là sự giảm sút năng lượng tín hiệu theo khoảng cách và tần số. Tần số càng cao, suy hao càng lớn.</p>\n<h4>Ví dụ</h4>\n<p>Cho <code>P<sub>in</sub> = 100 W</code>, <code>P<sub>out</sub> = 1 W</code>:</p>\n<ul>\n  <li><code>A = 10 · log<sub>10</sub>(100 / 1) = 10 × 2 = 20 dB</code></li>\n</ul>\n</section>"
     },
     {
       "id": "c4",
       "short": "4. Baud & Bit",
       "title": "4. Baud rate và Data rate",
+      "page": 1,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>D = n · R</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>R = 1 / t</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>n = log<sub>2</sub> M</strong> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>R = D / log<sub>2</sub> M</strong>\n</div>\n<ul>\n  <li><strong>D (Bit rate / Data rate)</strong>: Tốc độ truyền thông tin, đơn vị <code>bps</code> (bits/s).</li>\n  <li><strong>R (Baud rate)</strong>: Tốc độ biến đổi trạng thái tín hiệu, đơn vị <code>baud</code>.</li>\n  <li><strong>n</strong>: Số bit được mã hóa trong một đơn vị tín hiệu (<code>n = log<sub>2</sub> M</code>, với <code>M</code> là số mức tín hiệu).</li>\n</ul>\n<h4>Ví dụ 1</h4>\n<p>Cho <code>D = 4800 bps</code>, <code>M = 8</code>:</p>\n<ul>\n  <li><code>n = log<sub>2</sub> 8 = 3</code> bit/baud</li>\n  <li><code>R = 4800 / 3 = 1600 baud</code></li>\n</ul>\n<h4>Ví dụ 2</h4>\n<p>Mỗi lần thay đổi tín hiệu (1 baud) mang <code>n = 4</code> bit, tốc độ <code>R = 1200 baud</code>:</p>\n<ul>\n  <li><code>D = 1200 × 4 = 4800 bps</code></li>\n</ul>\n</section>"
     },
     {
       "id": "c5",
       "short": "5. Parity",
       "title": "5. Parity check (Kiểm tra chẵn/lẻ)",
+      "page": 1,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>Parity chẵn:</strong> tổng số bit 1 là số chẵn &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Parity lẻ:</strong> tổng số bit 1 là số lẻ\n</div>\n<p><strong>Cách làm:</strong> Đếm số bit 1 trong dữ liệu gốc, rồi chọn bit parity <code>p</code> (0 hoặc 1) ghép vào cuối để tổng số bit 1 thỏa điều kiện.</p>\n<h4>Ví dụ</h4>\n<p>Cho dữ liệu <code>G = 1110001</code> (có 4 bit 1):</p>\n<ul>\n  <li><strong>Dùng parity chẵn:</strong> Số bit 1 đã là 4 (chẵn) → ghép <code>p = 0</code> → Khung truyền: <code>11100010</code>.</li>\n  <li><strong>Dùng parity lẻ:</strong> Số bit 1 là 4 (chẵn) → ghép <code>p = 1</code> → Khung truyền: <code>11100011</code>.</li>\n</ul>\n</section>"
     },
     {
       "id": "c6",
       "short": "6. LRC",
       "title": "6. LRC (Longitudinal Redundancy Check)",
+      "page": 2,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>LRC:</strong> Xếp các chuỗi dữ liệu thành từng hàng, sau đó tính bit parity chẵn cho từng cột.\n</div>\n<h4>Ví dụ</h4>\n<p>Cho <code>C1 = 1001101</code>, <code>C2 = 1100110</code>, <code>C3 = 0110011</code>.</p>\n<p><strong>Bước 1:</strong> Xếp các chuỗi thành hàng:</p>\n<div class=\"table-wrap\"><table>\n  <thead><tr><th>Chuỗi</th><th>Cột 1</th><th>Cột 2</th><th>Cột 3</th><th>Cột 4</th><th>Cột 5</th><th>Cột 6</th><th>Cột 7</th></tr></thead>\n  <tbody>\n    <tr><td><strong>C1</strong></td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>\n    <tr><td><strong>C2</strong></td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>\n    <tr><td><strong>C3</strong></td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>\n    <tr><td><strong>LRC</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>0</strong></td></tr>\n  </tbody>\n</table></div>\n<p><strong>Bước 2:</strong> Cộng số bit 1 theo từng cột (chẵn → 0, lẻ → 1) → Kết quả: <code>LRC = 0011000</code>.</p>\n</section>"
     },
     {
       "id": "c7",
       "short": "7. Stuffing",
       "title": "7. Bit stuffing (nhồi bit) và Byte stuffing (nhồi byte)",
+      "page": 2,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>Bit stuffing:</strong> Sau mỗi 5 bit 1 liên tiếp, chèn thêm 1 bit 0 (tránh trùng cờ FLAG <code>01111110</code>).\n</div>\n<h4>Ví dụ Bit stuffing</h4>\n<p>Dữ liệu gốc: <code>1111110</code> (sáu bit 1 liên tiếp).</p>\n<ul>\n  <li>Sau năm bit 1 đầu tiên, chèn <code>0</code>: <code>11111 0 1 0</code></li>\n  <li>Kết quả: <code>11111010</code></li>\n</ul>\n<div class=\"formula-box\">\n  <strong>Byte stuffing:</strong> Trước mỗi byte <code>FLAG</code> hoặc <code>ESC</code> xuất hiện trong dữ liệu, chèn thêm 1 byte <code>ESC</code>.\n</div>\n<h4>Ví dụ Byte stuffing</h4>\n<p>Dữ liệu gốc: <code>A ESC FLAG B</code></p>\n<ol>\n  <li>Quét từ trái sang phải, gặp <code>A</code> → giữ nguyên.</li>\n  <li>Gặp <code>ESC</code> → chèn <code>ESC</code> vào trước ⇒ <code>A ESC ESC FLAG B</code>.</li>\n  <li>Gặp <code>FLAG</code> → chèn <code>ESC</code> vào trước ⇒ <code>A ESC ESC ESC FLAG B</code>.</li>\n  <li>Gặp <code>B</code> → giữ nguyên.</li>\n</ol>\n<p>Kết quả sau nhồi byte: <code>A ESC ESC ESC FLAG B</code>.</p>\n</section>"
     },
     {
       "id": "c8",
       "short": "8. CRC",
       "title": "8. CRC modulo 2",
+      "page": 3,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>T = M · 2<sup>r</sup> + F</strong> &nbsp;(cộng/trừ modulo 2 = phép XOR)\n</div>\n<ul>\n  <li><strong>T</strong>: Khung truyền đi (k + r bit).</li>\n  <li><strong>M</strong>: Dữ liệu gốc (k bit).</li>\n  <li><strong>P</strong>: Đa thức sinh, có <code>r + 1</code> bit (bit đầu và bit cuối phải là 1).</li>\n  <li><strong>r</strong>: Số bit của FCS (<code>r = số bit của P − 1</code>).</li>\n  <li><strong>F</strong>: Phần dư FCS (r bit) khi chia <code>M · 2<sup>r</sup></code> cho <code>P</code> theo phép XOR.</li>\n</ul>\n<h4>Các bước thực hiện</h4>\n<ol>\n  <li>Nhân <code>M</code> với <code>2<sup>r</sup></code> (thêm <code>r</code> bit <code>0</code> vào cuối <code>M</code>).</li>\n  <li>Chia nhị phân (phép XOR) cho <code>P</code> để lấy số dư <code>F</code>.</li>\n  <li>Ghép khung truyền: <code>T = M · 2<sup>r</sup> + F</code>.</li>\n  <li>Phía nhận chia <code>T</code> cho <code>P</code>: số dư bằng <code>0</code> nghĩa là không có lỗi.</li>\n</ol>\n<h4>Ví dụ</h4>\n<p>Cho <code>M = 1010001101</code>, <code>P = 110101</code> (6 bit → <code>r = 5</code>):</p>\n<ul>\n  <li><code>M · 2<sup>5</sup> = 101000110100000</code></li>\n  <li>Chia XOR cho <code>P</code> thu được số dư <code>F = 01110</code></li>\n  <li>Khung truyền: <code>T = 101000110101110</code></li>\n</ul>\n<div class=\"tip-box\"><strong>Lưu ý:</strong> Số bit của đa thức sinh <code>P</code> luôn bằng <code>r + 1</code>.</div>\n</section>"
     },
     {
       "id": "c9",
       "short": "9. Nyquist & Shannon",
       "title": "9. Định lý Nyquist và Shannon",
+      "page": 3,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>Nyquist (kênh không nhiễu):</strong> &nbsp;R<sub>max</sub> = 2W &nbsp;&nbsp;|&nbsp;&nbsp; <strong>C = 2W · log<sub>2</sub> M</strong>\n</div>\n<h4>Ví dụ Nyquist</h4>\n<p>Cho <code>W = 3000 Hz</code>, <code>M = 4</code> mức tín hiệu:</p>\n<ul>\n  <li><code>C = 2 × 3000 × log<sub>2</sub> 4 = 2 × 3000 × 2 = 12000 bps</code></li>\n</ul>\n<div class=\"formula-box\">\n  <strong>Shannon (kênh có nhiễu):</strong> &nbsp;<strong>C = W · log<sub>2</sub>(1 + S/N)</strong> &nbsp;&nbsp;|&nbsp;&nbsp; Đổi dB: <strong>S/N = 10<sup>(SNR<sub>dB</sub> / 10)</sup></strong>\n</div>\n<h4>Ví dụ Shannon</h4>\n<p>Cho <code>W = 3100 Hz</code>, <code>SNR = 20 dB</code>:</p>\n<ul>\n  <li><code>S/N = 10<sup>20/10</sup> = 10<sup>2</sup> = 100</code></li>\n  <li><code>C = 3100 × log<sub>2</sub>(101) ≈ 3100 × 6,66 ≈ 20600 bps</code></li>\n</ul>\n<div class=\"tip-box\"><strong>Cách chọn công thức:</strong> Nếu đề cho số mức tín hiệu <code>M</code> (kênh lý tưởng) → dùng <strong>Nyquist</strong>. Nếu đề cho tỉ số <code>S/N</code> (dB) và hỏi dung lượng kênh có nhiễu → dùng <strong>Shannon</strong>.</div>\n</section>"
     },
     {
       "id": "c10",
       "short": "10. CSMA/CD",
       "title": "10. CSMA/CD và Binary Exponential Backoff",
+      "page": 4,
       "html": "<section>\n<div class=\"formula-box\">\n  Sau <strong>n</strong> lần va chạm: chọn <strong>K</strong> ngẫu nhiên trong <strong>{0, 1, …, 2<sup>min(n, 10)</sup> − 1}</strong><br>\n  <strong>Thời gian chờ = K × 512 bit-time</strong>\n</div>\n<h4>Ví dụ</h4>\n<p>Sau <code>n = 2</code> lần va chạm:</p>\n<ul>\n  <li><code>K</code> được chọn ngẫu nhiên trong <code>{0, 1, 2, 3}</code>.</li>\n  <li>Nếu <code>K = 2</code> → thời gian chờ là <code>2 × 512 = 1024 bit-time</code>.</li>\n</ul>\n</section>"
     },
     {
       "id": "c11",
       "short": "11. Traffic",
       "title": "11. Lưu lượng (Traffic) trên kênh",
+      "page": 4,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>E = (T · N<sub>c</sub>) / 3600</strong> &nbsp;(Erlang)\n</div>\n<ul>\n  <li><strong>E</strong>: Lưu lượng trên kênh (Erlang).</li>\n  <li><strong>T</strong>: Thời gian trung bình mỗi cuộc gọi/phiên (giây).</li>\n  <li><strong>N<sub>c</sub></strong>: Số cuộc gọi/yêu cầu trung bình trong 1 giờ.</li>\n</ul>\n<h4>Ví dụ</h4>\n<p>Cho <code>T = 2700 s</code>, <code>N<sub>c</sub> = 0,8</code>:</p>\n<ul>\n  <li><code>E = (2700 × 0,8) / 3600 = 0,6 Erlang</code></li>\n</ul>\n</section>"
     },
     {
       "id": "c12",
       "short": "12. Go-Back-N",
       "title": "12. Go-Back-N & Cửa sổ trượt (Sliding Window)",
+      "page": 4,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>Số thứ tự (k bit):</strong> 0 … 2<sup>k</sup> − 1<br>\n  <strong>Go-Back-N:</strong> W<sub>S</sub> ≤ 2<sup>k</sup> − 1, &nbsp;W<sub>R</sub> = 1 &nbsp;&nbsp;|&nbsp;&nbsp;\n  <strong>Selective Repeat:</strong> W<sub>S</sub> = W<sub>R</sub> ≤ 2<sup>k−1</sup>\n</div>\n<ul>\n  <li><strong>Go-Back-N (GBN):</strong> Khi khung thứ <code>i</code> bị lỗi hoặc mất, bên nhận hủy tất cả khung sau <code>i</code>; bên gửi phải phát lại từ khung <code>i</code> trở đi.</li>\n  <li><strong>Selective Repeat (SR):</strong> Bên nhận có bộ đệm lưu các khung đến đúng thứ tự sau khung lỗi; bên gửi chỉ phát lại đúng khung bị lỗi.</li>\n  <li><strong>Hiệu suất kênh (Stop-and-Wait):</strong> <code>U = T<sub>frame</sub> / (T<sub>frame</sub> + 2 · T<sub>prop</sub>) = 1 / (1 + 2a)</code> với <code>a = T<sub>prop</sub> / T<sub>frame</sub></code>.</li>\n</ul>\n</section>"
     },
     {
       "id": "c13",
       "short": "13. IP & Subnet",
       "title": "13. Địa chỉ IP, Netmask, Subnetting & Broadcast",
+      "page": 5,
       "html": "<section>\n<div class=\"formula-box\">\n  <strong>Network ID = IP AND Netmask</strong><br>\n  <strong>Số mạng con = 2<sup>m</sup></strong> &nbsp;|&nbsp; <strong>Số host khả dụng / subnet = 2<sup>h</sup> − 2</strong> &nbsp;(m + h = số bit phần Host ban đầu)\n</div>\n<h4>Mẹo tính nhanh Netmask &amp; Network ID</h4>\n<ul>\n  <li>Octet nào có Netmask là <code>255</code> → khi AND với IP thì giữ nguyên octet đó của IP.</li>\n  <li>Octet nào có Netmask là <code>0</code> → khi AND với IP thì octet đó bằng <code>0</code>.</li>\n  <li><strong>Chuyển Netmask nhị phân sang thập phân:</strong> Nhóm theo từng 8 bit (octet), ví dụ <code>/24</code> = <code>255.255.255.0</code>, <code>/26</code> = <code>255.255.255.192</code>.</li>\n  <li><strong>Địa chỉ Broadcast:</strong> Giữ nguyên phần Network, đặt tất cả các bit phần Host bằng <code>1</code>.</li>\n  <li><strong>Tìm mạng chung (Supernetting / Route Aggregation):</strong> Chuyển danh sách IP sang nhị phân, tìm tiền tố chung dài nhất (longest common prefix).</li>\n</ul>\n<div class=\"tip-box\"><strong>Lưu ý:</strong> Địa chỉ đầu tiên của subnet là <strong>Network ID</strong>, địa chỉ cuối cùng là <strong>Broadcast</strong> — cả hai không gán cho host nên phải trừ 2.</div>\n</section>"
     },
     {
       "id": "c14",
       "short": "14. Khái niệm & OSI",
       "title": "14. Tóm tắt Khái niệm Cốt lõi & Mô hình OSI",
+      "page": 6,
       "html": "<section>\n<h3>4 đặc trưng của sóng hình sin</h3>\n<ul>\n  <li><strong>Biên độ (Amplitude - A):</strong> Cường độ mạnh yếu của sóng.</li>\n  <li><strong>Tần số (Frequency - f):</strong> Số chu kỳ trong 1 giây (Hz).</li>\n  <li><strong>Pha (Phase - φ):</strong> Vị trí tương đối của sóng tại thời điểm <code>t = 0</code>.</li>\n  <li><strong>Bước sóng (Wavelength - λ):</strong> Khoảng cách sóng đi được trong 1 chu kỳ (<code>λ = v × T = v / f</code>).</li>\n</ul>\n<h3>Chuyển mạch &amp; Phân loại mạng</h3>\n<ul>\n  <li><strong>Circuit switching:</strong> Thiết lập đường truyền dành riêng (dedicated) trước khi truyền; giữ tài nguyên suốt phiên.</li>\n  <li><strong>Packet switching:</strong> Chia dữ liệu thành các gói (packets), dùng chung đường truyền, hiệu quả cao hơn nhưng có thể tắc nghẽn.</li>\n  <li><strong>Phân loại theo phạm vi:</strong> <code>PAN</code> (cá nhân, Bluetooth) → <code>LAN</code> (phòng/tòa nhà) → <code>MAN</code> (đô thị) → <code>WAN</code> (diện rộng).</li>\n</ul>\n<h3>Đóng gói dữ liệu (Encapsulation) &amp; 7 tầng OSI</h3>\n<div class=\"formula-box\">\n  <strong>PDU = Header + SDU</strong> &nbsp;&nbsp;|&nbsp;&nbsp; Application → Presentation → Session → Transport → Network → Data Link → Physical\n</div>\n<div class=\"table-wrap\"><table>\n  <thead><tr><th>Tầng OSI</th><th>PDU</th><th>Chức năng chính</th></tr></thead>\n  <tbody>\n    <tr><td><strong>7. Application</strong></td><td>Data</td><td>Cung cấp giao thức ứng dụng mạng: HTTP, SMTP, FTP, DNS.</td></tr>\n    <tr><td><strong>6. Presentation</strong></td><td>Data</td><td>Chuẩn hóa biểu diễn (Little/Big Endian), nén và mã hóa dữ liệu.</td></tr>\n    <tr><td><strong>5. Session</strong></td><td>Data</td><td>Quản lý phiên giao tiếp (session) và đồng bộ dữ liệu.</td></tr>\n    <tr><td><strong>4. Transport</strong></td><td>Segment</td><td>Truyền đầu cuối (end-to-end), dồn/phân kênh, kiểm soát mất/trùng.</td></tr>\n    <tr><td><strong>3. Network</strong></td><td>Packet</td><td>Định tuyến (routing), chuyển tiếp (forwarding), kiểm soát tắc nghẽn.</td></tr>\n    <tr><td><strong>2. Data Link</strong></td><td>Frame</td><td>Đóng khung (framing), kiểm soát lỗi, kiểm soát luồng, MAC.</td></tr>\n    <tr><td><strong>1. Physical</strong></td><td>Bit</td><td>Truyền dòng bit thô qua môi trường vật lý.</td></tr>\n  </tbody>\n</table></div>\n</section>"
     }
   ]

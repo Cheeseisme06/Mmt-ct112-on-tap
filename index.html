@@ -74,12 +74,28 @@
           <div class="study-doc-head">
             <h2 id="studyTitle"></h2>
             <div class="study-doc-actions">
-              <a id="studyPdfLink" class="btn ghost" target="_blank" rel="noopener">Mở PDF gốc ↗</a>
+              <a id="studyPdfLink" class="btn ghost" target="_blank" rel="noopener" aria-pressed="false">Mở PDF gốc ↻</a>
               <button id="togglePracticeBtn" class="btn ghost" type="button">Ẩn thực hành</button>
             </div>
           </div>
           <div id="studyToc" class="study-toc"></div>
-          <article id="studyContent" class="study-article"></article>
+          <div class="study-flip-wrap">
+            <div id="studyFlipInner" class="study-flip-inner">
+              <div class="study-face study-face-front">
+                <article id="studyContent" class="study-article"></article>
+              </div>
+              <div class="study-face study-face-back">
+                <div class="study-pdf-bar">
+                  <span id="studyPdfPageBadge" class="study-pdf-badge">Trang 1</span>
+                  <div class="study-pdf-bar-actions">
+                    <a id="studyPdfOpenTab" class="btn ghost" target="_blank" rel="noopener">Mở tab mới ↗</a>
+                    <button id="studyFlipBackBtn" class="btn primary" type="button">← Lật lại bài học</button>
+                  </div>
+                </div>
+                <div id="studyPdfHost" class="study-pdf-host"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <aside class="study-practice-pane">
