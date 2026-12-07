@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Build study data JSON files for MMT CT112:
-  - data/study-theory.json (from Lý Thuyết.pdf, 8 chapters ch1-ch8)
+  - data/study-theory.json (from Lý Thuyết - bổ sung từ slide.pdf, 8 chapters ch1-ch8)
   - data/study-calc.json   (from Tính Toán.pdf, formula topics c1-c14)
   - data/question-tags.json (classifying all 899 questions in data/exams.json)
 """
@@ -82,71 +82,35 @@ def format_inline(text: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 2. Build data/study-theory.json from Lý Thuyết.pdf
+# 2. Build data/study-theory.json from Lý Thuyết - bổ sung từ slide.pdf
 # ---------------------------------------------------------------------------
 
 CHAPTER_META = [
     ("ch1", "Ch.1", "Chương 1: Giới thiệu môn học & Tổng quan về mạng máy tính",
-     "Giới thiệu môn học & Tổng quan về mạng máy"),
+     "Chương 1:"),
     ("ch2", "Ch.2", "Chương 2: Các thành phần của mạng máy tính & Mô hình OSI",
-     "Các thành phần của mạng máy tính & Mô hình"),
+     "Chương 2:"),
     ("ch3", "Ch.3", "Chương 3: Tầng vật lý (Physical Layer)",
-     "Tầng vật lý (Physical Layer)"),
+     "Chương 3:"),
     ("ch4", "Ch.4", "Chương 4: Tầng liên kết dữ liệu (Data Link Layer)",
-     "Tầng liên kết dữ liệu (Data Link Layer) - Phần"),
+     "Chương 4:"),
     ("ch5", "Ch.5", "Chương 5: Tầng con MAC & LLC (IEEE 802)",
-     "Tầng con MAC & LLC (MAC & LLC)"),
+     "Chương 5:"),
     ("ch6", "Ch.6", "Chương 6: Tầng mạng (Network Layer)",
-     "Tầng mạng (Network Layer) - Phần 1 & Phần 2"),
+     "Chương 6:"),
     ("ch7", "Ch.7", "Chương 7: Tầng vận chuyển (Transport Layer)",
-     "Tầng vận chuyển (Transport Layer)"),
+     "Chương 7:"),
     ("ch8", "Ch.8", "Chương 8: Tầng ứng dụng (Application Layer)",
-     "Tầng ứng dụng (Application Layer)"),
+     "Chương 8:"),
 ]
 
-KNOWN_SUBHEADINGS = {
-    # Ch1
-    "Lịch sử phát triển truyền thông và Khái niệm Mạng máy tính",
-    "Cấu trúc Vật lý của Mạng máy tính",
-    "Cơ chế Chuyển mạch Kênh và Chuyển mạch Gói",
-    # Ch2
-    "Phân loại Mạng máy tính",
-    "Theo phương thức truyền dữ liệu (Data Transmission Methods)",
-    "Theo quy mô địa lý (Network Diameter / Reach)",
-    "Kiến trúc Phân tầng và Các Khái niệm Cốt lõi",
-    "Phân loại Dịch vụ Mạng và Các Hàm Nguyên thủy",
-    "Chi tiết 7 tầng trong Mô hình Tham chiếu OSI",
-    # Ch3
-    "Tín hiệu và Đặc trưng Truyền dẫn",
-    "Phương pháp Mã hóa Đường truyền Tín hiệu Số",
-    "Phương pháp Điều chế Tín hiệu Tương tự",
-    "Môi trường Truyền dẫn Vật lý",
-    # Ch4
-    "Chức năng Tầng Liên kết Dữ liệu và Cấu trúc Khung",
-    "Các Phương pháp Đóng khung",
-    "Cơ chế Phát hiện và Sửa lỗi",
-    "Cơ chế Điều khiển Luồng, Cửa sổ Trượt và Giao thức HDLC",
-    # Ch5
-    "Phân chia Tầng Liên kết dữ liệu trong Mô hình Tham chiếu LAN (IEEE 802)",
-    "Các Phương pháp Đa truy cập Phân chia Kênh truyền (Channel Partitioning)",
-    "Các Giao thức Truy cập Ngẫu nhiên (Random Access Protocols)",
-    "Các Giao thức Luân phiên (Taking Turns) và Chuẩn Mạng Cục bộ Ethernet",
-    # Ch6
-    "Vai trò của Tầng Mạng, Định tuyến, Chuyển tiếp và Bộ định tuyến (Router)",
-    "Các Thuật toán Định tuyến Tiêu biểu (Routing Algorithms)",
-    "Liên mạng (Internetworking), IPv4, Chia mạng con (Subnetting) và CIDR",
-    # Ch7
-    "Vai trò, Địa chỉ Cổng (TSAP/Port) và Giao diện Socket",
-    "Thiết lập, Giải phóng Kết nối và Kiểm soát Luồng",
-    "Giao thức UDP và Giao thức TCP",
-    # Ch8
-    "Kiến trúc Ứng dụng Mạng",
-    "Hệ thống Phân giải Tên miền (DNS - Domain Name System)",
-    "Dịch vụ Web và Giao thức HTTP",
-    "Dịch vụ Thư điện tử (Email Service) và Truyền tệp (FTP)",
-    "Hệ thống Thư điện tử (Electronic Mail System)",
-    "Giao thức Truyền Tệp (FTP - File Transfer Protocol)",
-}
+SUBHEADING_RE = re.compile(r"^[1-8]\.\d+\.\s+\S")
+SUBSUBHEADING_RE = re.compile(r"^[a-z]\)\s+[A-ZÀ-Ỹ]")
+TABLE_CAPTION_RE = re.compile(r"^Bảng\s+\d+\.\d+\s*:")
+
+
+def is_heading_line(s: str) -> bool:
+    return bool(SUBHEADING_RE.match(s) or SUBSUBHEADING_RE.match(s) or TABLE_CAPTION_RE.match(s))
 
 
 def parse_layout_table(raw_lines):
@@ -259,13 +223,12 @@ def render_chapter_html(raw_lines):
             continue
 
         # Check for table caption: "Bảng X.Y: ..."
-        if re.match(r"^Bảng\s+\d+\.\d+\s*:", stripped):
+        if TABLE_CAPTION_RE.match(stripped):
             close_ul()
-            caption = stripped
+            caption = re.sub(r"\s+", " ", stripped)
             i += 1
             # Caption may wrap onto next line if not blank and not indented
             while i < n and cleaned[i].strip() and not re.search(r"\s{3,}", cleaned[i].strip()):
-                # Check if next line is continuation of caption (short, lowercase start or no multi-col)
                 nxt = cleaned[i].strip()
                 if nxt[0].islower() or len(nxt) < 25:
                     caption += " " + nxt
@@ -278,7 +241,7 @@ def render_chapter_html(raw_lines):
             while i < n and not cleaned[i].strip():
                 i += 1
 
-            # Collect table lines until double blank line or a bullet or a known subheading
+            # Collect table lines until double blank line or a bullet or a heading
             tbl_lines = []
             blank_run = 0
             while i < n:
@@ -290,7 +253,7 @@ def render_chapter_html(raw_lines):
                         break
                     i += 1
                     continue
-                if cur_s.startswith("•") or cur_s in KNOWN_SUBHEADINGS or re.match(r"^Bảng\s+\d+\.\d+\s*:", cur_s):
+                if cur_s.startswith("•") or is_heading_line(cur_s):
                     break
                 # Also break if a non-indented full sentence starts after a blank line
                 if blank_run >= 1 and not re.search(r"\s{3,}", cur_s) and len(cur_s) > 55:
@@ -313,7 +276,7 @@ def render_chapter_html(raw_lines):
                 nxt_s = nxt.strip()
                 if not nxt_s:
                     break
-                if nxt_s.startswith("•") or nxt_s in KNOWN_SUBHEADINGS or re.match(r"^Bảng\s+\d+\.\d+\s*:", nxt_s):
+                if nxt_s.startswith("•") or is_heading_line(nxt_s):
                     break
                 # Continuation of bullet item
                 item_text += " " + nxt_s
@@ -321,19 +284,21 @@ def render_chapter_html(raw_lines):
             html_parts.append(f"<li>{format_inline(item_text)}</li>")
             continue
 
-        # Check for known subheading (may wrap across 2 lines)
-        if stripped in KNOWN_SUBHEADINGS:
+        # Check for numbered subheading (e.g., "1.1. ...")
+        if SUBHEADING_RE.match(stripped):
             close_ul()
-            html_parts.append(f"<h3>{html.escape(stripped)}</h3>")
+            heading = re.sub(r"\s+", " ", stripped)
+            html_parts.append(f"<h3>{html.escape(heading)}</h3>")
             i += 1
             continue
-        if i + 1 < n and cleaned[i + 1].strip():
-            combined = stripped + " " + cleaned[i + 1].strip()
-            if combined in KNOWN_SUBHEADINGS:
-                close_ul()
-                html_parts.append(f"<h3>{html.escape(combined)}</h3>")
-                i += 2
-                continue
+
+        # Check for lettered sub-subheading (e.g., "a) ...")
+        if SUBSUBHEADING_RE.match(stripped):
+            close_ul()
+            heading = re.sub(r"\s+", " ", stripped)
+            html_parts.append(f"<h4>{html.escape(heading)}</h4>")
+            i += 1
+            continue
 
         # Regular paragraph: merge contiguous non-empty lines
         close_ul()
@@ -343,9 +308,7 @@ def render_chapter_html(raw_lines):
             nxt_s = cleaned[i].strip()
             if not nxt_s:
                 break
-            if nxt_s.startswith("•") or nxt_s in KNOWN_SUBHEADINGS or re.match(r"^Bảng\s+\d+\.\d+\s*:", nxt_s):
-                break
-            if i + 1 < n and (nxt_s + " " + cleaned[i + 1].strip()) in KNOWN_SUBHEADINGS:
+            if nxt_s.startswith("•") or is_heading_line(nxt_s):
                 break
             para += " " + nxt_s
             i += 1
@@ -357,18 +320,19 @@ def render_chapter_html(raw_lines):
 
 
 def build_study_theory():
-    pdf_path = os.path.join(ROOT, "Lý Thuyết.pdf")
+    pdf_name = "Lý Thuyết - bổ sung từ slide.pdf"
+    pdf_path = os.path.join(ROOT, pdf_name)
     raw = subprocess.check_output(["pdftotext", "-layout", pdf_path, "-"]).decode("utf-8")
     raw = clean_pdf_symbols(raw)
     lines = raw.splitlines()
 
-    # Locate the start of each chapter after the TOC (TOC ends around line 55)
+    # Locate the start of each chapter after the TOC (TOC ends at line 47)
     starts = []
-    search_from = 48
+    search_from = 47
     for cid, short, title, marker in CHAPTER_META:
         found = None
         for idx in range(search_from, len(lines)):
-            if marker in lines[idx]:
+            if lines[idx].strip().startswith(marker):
                 found = idx
                 break
         if found is None:
@@ -380,10 +344,7 @@ def build_study_theory():
     for k, (cid, short, title, marker) in enumerate(CHAPTER_META):
         start_idx = starts[k]
         end_idx = starts[k + 1] if k + 1 < len(starts) else len(lines)
-        # Skip the chapter heading line itself (and wrapped 2nd line if any)
         body_start = start_idx + 1
-        if body_start < end_idx and len(lines[body_start].strip()) < 20 and lines[body_start].strip():
-            body_start += 1
         chapter_html = render_chapter_html(lines[body_start:end_idx])
         topics.append({
             "id": cid,
@@ -393,7 +354,7 @@ def build_study_theory():
         })
 
     out = {
-        "pdf": "Lý Thuyết.pdf",
+        "pdf": pdf_name,
         "title": "Lý Thuyết Mạng Máy Tính",
         "topics": topics,
     }
