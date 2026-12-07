@@ -432,8 +432,7 @@
       : [];
 
     const wantAll = Boolean(state.showAllByMode[mode]);
-    const useAll = wantAll || topicMatches.length === 0;
-    state.list = useAll ? allForMode : topicMatches;
+    state.list = wantAll ? allForMode : topicMatches;
 
     const savedIdx = state.idxByKey[currentListKey()] || 0;
     state.idx = Math.min(savedIdx, Math.max(state.list.length - 1, 0));
@@ -442,7 +441,7 @@
     const curTopic = doc?.topics?.find((t) => t.id === topicId);
     const titleEl = $('#studyPracticeTitle');
     if (titleEl) {
-      if (useAll) {
+      if (wantAll) {
         titleEl.textContent = mode === 'theory' ? 'Tất cả câu Lý thuyết' : 'Tất cả câu Tính toán';
       } else {
         titleEl.textContent = curTopic ? `Luyện nóng: ${curTopic.short || curTopic.title}` : 'Luyện nóng';
@@ -524,10 +523,31 @@
 
     if (!state.list.length) {
       const exams = getExams();
-      const msg = exams.length
-        ? 'Chưa có câu hỏi luyện nóng phù hợp cho mục này.'
-        : 'Đang tải ngân hàng câu hỏi…';
-      if (card) card.innerHTML = `<div class="empty">${msg}</div>`;
+      if (card) {
+        if (!exams.length) {
+          card.innerHTML = '<div class="empty">Đang tải ngân hàng câu hỏi…</div>';
+        } else if (!state.showAllByMode[state.mode]) {
+          const curTopic = getCurrentTopic(state.docs[state.mode]);
+          const topicLabel = curTopic ? (curTopic.short || curTopic.title || '') : '';
+          const modeLabel = state.mode === 'theory' ? 'Lý Thuyết' : 'Tính Toán';
+          const allCount = collectCategoryQuestions(state.mode).length;
+          const msg = topicLabel
+            ? `Chưa có câu hỏi riêng cho mục "${esc(topicLabel)}" trong ngân hàng đề.`
+            : 'Chưa có câu hỏi luyện nóng phù hợp cho mục này.';
+          const btnHtml = allCount > 0
+            ? `<div style="margin-top:14px"><button type="button" class="btn primary" id="studyShowAllEmptyBtn">Làm tất cả câu ${modeLabel} (${allCount} câu)</button></div>`
+            : '';
+          card.innerHTML = `<div class="empty"><div>${msg}</div>${btnHtml}</div>`;
+          $('#studyShowAllEmptyBtn')?.addEventListener('click', () => {
+            clearAutoNext();
+            state.showAllByMode[state.mode] = true;
+            rebuildPracticeList();
+            renderPractice();
+          });
+        } else {
+          card.innerHTML = '<div class="empty">Chưa có câu hỏi luyện nóng phù hợp cho mục này.</div>';
+        }
+      }
       if (qnav) qnav.innerHTML = '';
       if (pos) pos.textContent = '';
       if (countEl) countEl.textContent = '0 câu';
