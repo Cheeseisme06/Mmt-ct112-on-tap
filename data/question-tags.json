@@ -6239,7 +6239,7 @@
         "ch3"
       ],
       "calcTopics": [],
-      "dedupSkip": false,
+      "dedupSkip": true,
       "hasImageOptions": false
     },
     "de09-80": {
@@ -7070,7 +7070,7 @@
     "de10-63": {
       "category": "calc",
       "theoryTopics": [
-        "ch6"
+        "ch5"
       ],
       "calcTopics": [],
       "dedupSkip": false,
