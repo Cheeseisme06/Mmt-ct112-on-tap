@@ -6,6 +6,36 @@
   let DATA = null, byId = {}, deckOf = {};
   let state = load();
   let curDeck = null, list = [], idx = 0, pending = [];
+  const AUTO_NEXT_DELAY = 2000;
+  let autoNextTimer = null;
+
+  function clearAutoNext() {
+    if (autoNextTimer !== null) {
+      clearTimeout(autoNextTimer);
+      autoNextTimer = null;
+    }
+  }
+  function scheduleAutoNext() {
+    clearAutoNext();
+    if (idx >= list.length - 1) return;
+    const deckAtSchedule = curDeck;
+    const idxAtSchedule = idx;
+    const qIdAtSchedule = list[idx]?.id;
+    autoNextTimer = setTimeout(() => {
+      autoNextTimer = null;
+      if (curDeck !== deckAtSchedule || idx !== idxAtSchedule) return;
+      if (list[idx]?.id !== qIdAtSchedule) return;
+      const lb = $('#lightbox');
+      if (lb && !lb.hidden) return;
+      const sr = $('#searchResults');
+      if (sr && !sr.hidden) return;
+      if (idx < list.length - 1) {
+        idx++;
+        render();
+        window.scrollTo({ top: 0 });
+      }
+    }, AUTO_NEXT_DELAY);
+  }
 
   function load() {
     try { return Object.assign({ answers: {}, review: {}, wrong: {}, pos: {}, last: null, autoRemove: true }, JSON.parse(localStorage.getItem(KEY) || '{}')); }
@@ -83,6 +113,7 @@
 
   function openDeck(id) {
     if (!DATA) return;
+    clearAutoNext();
     curDeck = id; state.last = id; save();
     const resetDeck = $('#resetDeck');
     if (id === '__wrong') {
@@ -105,6 +136,7 @@
   }
 
   function render() {
+    clearAutoNext();
     pending = [];
     const card = $('#card');
     if (!list.length) {
@@ -186,19 +218,24 @@
           b.setAttribute('aria-pressed', String(selected));
           return;
         }
-        record(q, [i], q.answer.length === 1 && q.answer[0] === i); render();
+        const ok = q.answer.length === 1 && q.answer[0] === i;
+        record(q, [i], ok); render();
+        if (ok) scheduleAutoNext();
       }));
       const cb = $('#checkBtn');
       if (cb) cb.addEventListener('click', () => {
         if (!pending.length) return;
-        const s = pending.slice().sort();
-        record(q, s, s.length === q.answer.length && s.every((x, k) => x === q.answer.slice().sort()[k])); render();
+        const s = pending.slice().sort((a, b) => a - b);
+        const expected = q.answer.slice().sort((a, b) => a - b);
+        const ok = s.length === expected.length && s.every((x, k) => x === expected[k]);
+        record(q, s, ok); render();
+        if (ok) scheduleAutoNext();
       });
     }
     const rv = $('#revealBtn');
     if (rv) rv.addEventListener('click', () => { (curDeck === '__wrong' ? state.review : state.answers)[q.id] = { sel: [], correct: false, self: null, t: Date.now() }; save(); render(); });
     const so = $('#selfOk'), sb = $('#selfBad');
-    if (so) so.addEventListener('click', () => { record(q, [], true, { self: true }); render(); });
+    if (so) so.addEventListener('click', () => { record(q, [], true, { self: true }); render(); scheduleAutoNext(); });
     if (sb) sb.addEventListener('click', () => { record(q, [], false, { self: false }); render(); });
   }
   function renderNav() {
@@ -229,12 +266,14 @@
   $('#qnav')?.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
+    clearAutoNext();
     idx = +b.dataset.j;
     render();
     $(`#qnav button[data-j="${idx}"]`)?.focus({ preventScroll: true });
   });
-  $('#prevBtn')?.addEventListener('click', () => { if (idx > 0) { idx--; render(); window.scrollTo({ top: 0 }); } });
+  $('#prevBtn')?.addEventListener('click', () => { clearAutoNext(); if (idx > 0) { idx--; render(); window.scrollTo({ top: 0 }); } });
   $('#nextBtn')?.addEventListener('click', () => {
+    clearAutoNext();
     if (idx < list.length - 1) { idx++; render(); window.scrollTo({ top: 0 }); } else render();
   });
   document.addEventListener('keydown', (e) => {
@@ -263,12 +302,14 @@
   });
   $('#resetDeck')?.addEventListener('click', () => {
     if (!DATA || !curDeck) return;
+    clearAutoNext();
     if (curDeck === '__wrong') { state.pos.__wrong = 0; openDeck('__wrong'); return; }
     if (!confirm('Làm lại đề này? Tiến độ của đề sẽ bị xóa (danh sách câu sai vẫn giữ).')) return;
     list.forEach((q) => delete state.answers[q.id]); state.pos[curDeck] = 0; idx = 0; save(); renderSidebar(); render();
   });
   $('#resetAll')?.addEventListener('click', () => {
     if (!DATA || !curDeck) return;
+    clearAutoNext();
     if (!confirm('Xóa TOÀN BỘ tiến độ và danh sách câu sai?')) return;
     state = { answers: {}, review: {}, wrong: {}, pos: {}, last: curDeck, autoRemove: $('#autoRemove')?.checked ?? true }; save(); openDeck(curDeck);
   });
@@ -305,6 +346,7 @@
         const ans = h.q.type === 'mcq' ? h.q.answer.map((k) => L[k] + '. ' + h.q.options[k]).join(' | ') : h.q.answerText;
         return `<div class="hit" data-deck="${h.ex.id}" data-i="${h.i}" tabindex="0" role="button"><div class="muted">${esc(h.ex.title)} · Câu ${h.q.num}</div><div>${hl(h.q.question.slice(0, 260))}</div><div class="muted">Đáp án: ${hl((ans || '').slice(0, 200))}</div></div>`;
       }).join('');
+    clearAutoNext();
     box.hidden = false; const quiz = $('#quiz'); if (quiz) quiz.hidden = true;
   }
   function openSearchHit(h) {
@@ -327,6 +369,7 @@
   function openLightbox(src) {
     const lb = $('#lightbox'), img = $('#lbImg');
     if (!lb || !img) return;
+    clearAutoNext();
     lastFocus = document.activeElement;
     img.src = src; zoom = 1; applyZoom(); lb.hidden = false;
     $('#lbClose')?.focus();
