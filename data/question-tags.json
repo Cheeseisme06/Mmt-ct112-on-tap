@@ -5815,7 +5815,7 @@
       "hasImageOptions": false
     },
     "de09-36": {
-      "category": "theory",
+      "category": "calc",
       "theoryTopics": [
         "ch2"
       ],
@@ -6239,7 +6239,7 @@
         "ch3"
       ],
       "calcTopics": [],
-      "dedupSkip": false,
+      "dedupSkip": true,
       "hasImageOptions": false
     },
     "de09-80": {
@@ -6451,7 +6451,7 @@
     "de10-1": {
       "category": "theory",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6478,9 +6478,9 @@
       "hasImageOptions": false
     },
     "de10-4": {
-      "category": "theory",
+      "category": "calc",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6489,7 +6489,7 @@
     "de10-5": {
       "category": "theory",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6529,7 +6529,7 @@
     "de10-9": {
       "category": "theory",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6538,7 +6538,7 @@
     "de10-10": {
       "category": "theory",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6559,7 +6559,7 @@
     "de10-12": {
       "category": "theory",
       "theoryTopics": [
-        "ch6"
+        "ch2"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6579,7 +6579,7 @@
     "de10-14": {
       "category": "calc",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [
         "c13"
@@ -6599,7 +6599,7 @@
     "de10-16": {
       "category": "theory",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6619,7 +6619,7 @@
     "de10-18": {
       "category": "theory",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6752,7 +6752,7 @@
       "hasImageOptions": false
     },
     "de10-31": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch6"
       ],
@@ -6886,7 +6886,7 @@
     "de10-43": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6904,7 +6904,7 @@
     "de10-45": {
       "category": "calc",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6913,7 +6913,7 @@
     "de10-46": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6922,7 +6922,7 @@
     "de10-47": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6940,7 +6940,7 @@
     "de10-49": {
       "category": "calc",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [
         "c1"
@@ -6989,7 +6989,7 @@
     "de10-54": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7016,7 +7016,7 @@
     "de10-57": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7034,7 +7034,7 @@
     "de10-59": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7043,7 +7043,7 @@
     "de10-60": {
       "category": "calc",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7052,7 +7052,7 @@
     "de10-61": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7061,7 +7061,7 @@
     "de10-62": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7070,7 +7070,7 @@
     "de10-63": {
       "category": "calc",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7088,7 +7088,7 @@
     "de10-65": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7097,7 +7097,7 @@
     "de10-66": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7117,7 +7117,7 @@
     "de10-68": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7126,7 +7126,7 @@
     "de10-69": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7153,7 +7153,7 @@
     "de10-72": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7162,7 +7162,7 @@
     "de10-73": {
       "category": "calc",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -7171,7 +7171,7 @@
     "de10-74": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [
         "c13"
@@ -10966,7 +10966,6 @@
       ],
       "calcTopics": [
         "c1",
-        "c8",
         "c12"
       ],
       "dedupSkip": true,
@@ -11335,9 +11334,7 @@
       "theoryTopics": [
         "ch3"
       ],
-      "calcTopics": [
-        "c10"
-      ],
+      "calcTopics": [],
       "dedupSkip": true,
       "hasImageOptions": false
     },
@@ -12738,7 +12735,7 @@
     "ct112-html-382": {
       "category": "calc",
       "theoryTopics": [
-        "ch6"
+        "ch3"
       ],
       "calcTopics": [
         "c2",
@@ -12939,7 +12936,7 @@
     "ct112-html-401": {
       "category": "calc",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [
         "c13"
@@ -12974,7 +12971,7 @@
     "ct112-html-404": {
       "category": "theory",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -13041,7 +13038,7 @@
     "ct112-html-411": {
       "category": "theory",
       "theoryTopics": [
-        "ch6"
+        "ch9"
       ],
       "calcTopics": [
         "c4"
@@ -13296,7 +13293,7 @@
     "ct112-html-435": {
       "category": "theory",
       "theoryTopics": [
-        "ch5"
+        "ch9"
       ],
       "calcTopics": [
         "c1"

@@ -319,6 +319,252 @@ def render_chapter_html(raw_lines):
     return "\n".join(html_parts)
 
 
+CHAPTER_SUPPLEMENTS = {
+    "ch1": """<div class="alt-method-box">
+  <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
+  <h4>Tổ chức chuẩn hóa mạng máy tính</h4>
+  <ul>
+    <li><strong>ISO (International Organization for Standardization):</strong> Tổ chức tiêu chuẩn hóa quốc tế, xây dựng mô hình tham chiếu <code>OSI 7 tầng</code> (ISO/IEC 7498).</li>
+    <li><strong>IEEE (Institute of Electrical and Electronics Engineers):</strong> Ban hành bộ chuẩn <code>IEEE 802</code> cho mạng LAN/MAN/WLAN (802.3 Ethernet, 802.11 Wi-Fi, 802.15 Bluetooth…).</li>
+    <li><strong>IETF (Internet Engineering Task Force):</strong> Phát triển các chuẩn giao thức Internet (TCP/IP, HTTP, DNS, OSPF…) dưới dạng tài liệu <code>RFC</code> (Request for Comments).</li>
+    <li><strong>ITU (International Telecommunication Union):</strong> Liên minh Viễn thông Quốc tế (ITU-T), chuẩn hóa viễn thông, cáp quang, mạng điện thoại, chuyển mạch.</li>
+    <li><strong>ANSI (American National Standards Institute):</strong> Viện Tiêu chuẩn Quốc gia Hoa Kỳ, đại diện Mỹ tại ISO và chuẩn hóa nhiều giao diện truyền thông (FDDI, ASCII, SONET).</li>
+  </ul>
+  <h4>Mạng truy nhập cáp quang FTTH</h4>
+  <ul>
+    <li><strong>FTTH (Fiber-to-the-Home):</strong> Công nghệ mạng truy nhập (Access Network) kéo cáp quang trực tiếp từ tổng đài nhà cung cấp dịch vụ (ISP) đến tận hộ gia đình, cung cấp băng thông rất cao (hàng trăm Mbps – hàng Gbps) và suy hao thấp hơn nhiều so với DSL/cáp đồng trục.</li>
+  </ul>
+</div>""",
+
+    "ch2": """<div class="alt-method-box">
+  <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
+  <h4>Mô hình TCP/IP (4 tầng) &amp; So sánh OSI vs TCP/IP</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Tầng TCP/IP (4 tầng)</th><th>Tầng OSI tương ứng (7 tầng)</th><th>PDU</th><th>Giao thức / Ví dụ tiêu biểu</th></tr></thead>
+    <tbody>
+      <tr><td><strong>4. Application (Ứng dụng)</strong></td><td>7. Application, 6. Presentation, 5. Session</td><td>Data / Message</td><td>HTTP, HTTPS, DNS, SMTP, FTP, SSH, DHCP</td></tr>
+      <tr><td><strong>3. Transport (Vận chuyển)</strong></td><td>4. Transport</td><td>Segment / Datagram</td><td>TCP, UDP</td></tr>
+      <tr><td><strong>2. Internet (Liên mạng)</strong></td><td>3. Network</td><td>Packet / Datagram</td><td>IPv4, IPv6, ICMP, ARP, OSPF, BGP</td></tr>
+      <tr><td><strong>1. Network Access (Truy nhập mạng)</strong></td><td>2. Data Link, 1. Physical</td><td>Frame / Bit</td><td>Ethernet (802.3), Wi-Fi (802.11), PPP, HDLC</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Miền đụng độ (Collision Domain) vs Miền quảng bá (Broadcast Domain)</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Thiết bị</th><th>Tầng OSI</th><th>Miền đụng độ (Collision Domain)</th><th>Miền quảng bá (Broadcast Domain)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Hub / Repeater</strong></td><td>Tầng 1 (Physical)</td><td>Không chia (tất cả cổng chung 1 miền)</td><td>Không chia (chung 1 miền)</td></tr>
+      <tr><td><strong>Bridge / Switch</strong></td><td>Tầng 2 (Data Link)</td><td><strong>Chia theo từng cổng</strong> (mỗi cổng là 1 miền riêng)</td><td>Không chia (trừ khi chia <code>VLAN</code>)</td></tr>
+      <tr><td><strong>Router</strong></td><td>Tầng 3 (Network)</td><td><strong>Chia theo từng cổng</strong></td><td><strong>Chia theo từng cổng</strong> (mỗi cổng là 1 miền riêng)</td></tr>
+    </tbody>
+  </table></div>
+</div>""",
+
+    "ch3": """<div class="alt-method-box">
+  <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
+  <h4>Mã hóa ký tự: Unicode, UTF-8 &amp; UTF-16</h4>
+  <ul>
+    <li><strong>Unicode:</strong> Bộ ký tự chuẩn toàn cầu, không gian mã gồm <code>1.112.064</code> điểm mã (code points, từ <code>U+0000</code> đến <code>U+10FFFF</code>), biểu diễn hầu hết ngôn ngữ trên thế giới.</li>
+    <li><strong>UTF-8:</strong> Mã hóa độ dài biến đổi từ <code>1 đến 4 byte</code>/ký tự; tương thích ngược hoàn toàn với <code>ASCII</code> (ký tự ASCII dùng đúng 1 byte); phổ biến nhất trên Web.</li>
+    <li><strong>UTF-16:</strong> Mã hóa độ dài biến đổi <code>2 hoặc 4 byte</code>/ký tự (ký tự thuộc BMP dùng 2 byte, ký tự bổ sung dùng cặp thay thế 4 byte).</li>
+  </ul>
+  <h4>Tỉ số tín hiệu trên nhiễu SNR (S/N)</h4>
+  <ul>
+    <li><strong>SNR (Signal-to-Noise Ratio):</strong> Tỉ số giữa công suất tín hiệu trung bình và công suất nhiễu: <code>S/N = P<sub>signal</sub> / P<sub>noise</sub></code>, tính theo dB là <code>SNR<sub>dB</sub> = 10 · log<sub>10</sub>(S/N)</code>. SNR càng lớn thì chất lượng đường truyền càng cao (dùng trong định lý Shannon: <code>C = W · log<sub>2</sub>(1 + S/N)</code>).</li>
+  </ul>
+  <h4>Mã hóa đường truyền AMI (Alternate Mark Inversion)</h4>
+  <ul>
+    <li><strong>AMI (Bipolar):</strong> Bit <code>0</code> được biểu diễn bằng mức điện áp <code>0 V</code>; bit <code>1</code> luân phiên đổi cực giữa <code>+V</code> và <code>-V</code>. Ưu điểm: không có thành phần một chiều (DC) và có khả năng phát hiện lỗi đơn cơ bản.</li>
+  </ul>
+  <h4>Đầu nối cáp quang thông dụng (ST, SC, LC)</h4>
+  <ul>
+    <li><strong>ST (Straight Tip):</strong> Đầu nối tròn kiểu khóa xoay (bayonet), phổ biến ở hệ thống cáp quang đa mode cũ.</li>
+    <li><strong>SC (Subscriber Connector / Square Connector):</strong> Đầu nối vuông kiểu cắm-rút (push-pull), dễ thao tác, dùng nhiều trong FTTH và thiết bị mạng.</li>
+    <li><strong>LC (Lucent Connector):</strong> Đầu nối kích thước nhỏ (Small Form Factor — bằng một nửa SC), có chốt khóa giống RJ-45, chuẩn phổ biến trên module quang SFP/SFP+ mật độ cao.</li>
+  </ul>
+</div>""",
+
+    "ch4": """<div class="alt-method-box">
+  <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
+  <h4>Cấu trúc tầng Liên kết dữ liệu — DLL (Data Link Layer)</h4>
+  <p>Theo chuẩn IEEE 802, tầng <strong>DLL (Data Link Layer)</strong> được chia thành <strong>2 tầng con (sublayers)</strong>:</p>
+  <ul>
+    <li><strong>LLC (Logical Link Control — IEEE 802.2):</strong> Tầng con phía trên, giao tiếp trực tiếp với tầng Network; đảm nhiệm dồn/phân kênh giao thức tầng trên (nhận diện IPv4, IPv6, ARP…), kiểm soát luồng và kiểm soát lỗi mức logic.</li>
+    <li><strong>MAC (Media Access Control):</strong> Tầng con phía dưới, giao tiếp với tầng Physical; đảm nhiệm đánh địa chỉ vật lý (<code>MAC 48-bit</code>), đóng khung (framing), kiểm tra lỗi khung (<code>FCS</code>) và điều khiển truy nhập môi trường truyền dùng chung (CSMA/CD, CSMA/CA…). <em>Xem chi tiết các giao thức đa truy nhập tại Chương 5.</em></li>
+  </ul>
+  <h4>Định giới bắt đầu khung (SOF / SFD) &amp; CRC-32</h4>
+  <ul>
+    <li><strong>SOF / SFD (Start of Frame / Start Frame Delimiter):</strong> Chuỗi bit đặc biệt đánh dấu điểm bắt đầu của một khung dữ liệu để bên nhận đồng bộ. Trong Ethernet IEEE 802.3, sau <code>7 byte Preamble</code> (<code>10101010</code>) là <code>1 byte SFD</code> có giá trị <code>10101011</code> (<code>0xAB</code>).</li>
+    <li><strong>CRC-32:</strong> Chuẩn kiểm tra dư thừa vòng 32-bit (tạo trường <code>FCS = 4 byte</code> ở cuối khung Ethernet IEEE 802.3 và Wi-Fi 802.11), phát hiện cực kỳ hiệu quả các lỗi đơn, lỗi kép và lỗi chùm (burst errors).</li>
+  </ul>
+</div>""",
+
+    "ch5": """<div class="alt-method-box">
+  <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
+  <h4>VLAN, IEEE 802.1Q &amp; Cổng Trunk</h4>
+  <ul>
+    <li><strong>VLAN (Virtual LAN):</strong> Chia một Switch vật lý thành nhiều mạng LAN logic độc lập; mỗi VLAN là một <strong>miền quảng bá (Broadcast Domain) riêng</strong>, giúp cô lập lưu lượng và tăng bảo mật. Giao tiếp giữa các VLAN cần Router hoặc Switch Layer 3 (Inter-VLAN Routing).</li>
+    <li><strong>IEEE 802.1Q &amp; Trunk:</strong> Chuẩn gắn thẻ (tagging) chèn thêm <code>4 byte</code> (gồm <code>VLAN ID 12-bit</code>) vào tiêu đề khung Ethernet để truyền lưu lượng của nhiều VLAN qua cùng một liên kết <strong>Trunk</strong> giữa các Switch/Router.</li>
+  </ul>
+  <h4>STP / RSTP &amp; Gộp kênh LAG / EtherChannel</h4>
+  <ul>
+    <li><strong>STP (Spanning Tree Protocol — IEEE 802.1D) &amp; RSTP (802.1w):</strong> Giao thức chống vòng lặp (Loop) tầng 2 trên mạng Switch có đường dự phòng bằng cách trao đổi gói tin <code>BPDU</code> (Bridge Protocol Data Unit), bầu chọn <em>Root Bridge</em> và khóa (Block) các cổng dư thừa. <code>RSTP</code> hội tụ nhanh hơn nhiều so với STP.</li>
+    <li><strong>LAG (Link Aggregation) / EtherChannel / LACP (IEEE 802.3ad / 802.1AX):</strong> Gộp nhiều liên kết vật lý song song giữa hai thiết bị thành một liên kết logic duy nhất để tăng băng thông và dự phòng lỗi. <code>LACP</code> (Link Aggregation Control Protocol) là giao thức chuẩn mở để thương lượng gộp kênh tự động.</li>
+  </ul>
+  <h4>OUI, FDDI &amp; GSM</h4>
+  <ul>
+    <li><strong>OUI (Organizationally Unique Identifier):</strong> <code>24 bit đầu tiên</code> (3 byte đầu) của địa chỉ MAC 48-bit do IEEE cấp phát để định danh nhà sản xuất thiết bị mạng; 24 bit sau do nhà sản xuất tự gán.</li>
+    <li><strong>FDDI (Fiber Distributed Data Interface):</strong> Chuẩn mạng LAN/MAN cáp quang tốc độ <code>100 Mbps</code> dùng cấu trúc <strong>vòng kép (dual ring)</strong> truyền thẻ bài (token passing) giúp tự phục hồi khi đứt cáp.</li>
+    <li><strong>GSM (Global System for Mobile Communications):</strong> Hệ thống thông tin di động 2G, kết hợp chia sẻ kênh truy nhập <code>FDMA</code> (chia dải tần thành các kênh sóng mang) và <code>TDMA</code> (chia mỗi kênh thành 8 khe thời gian).</li>
+  </ul>
+  <h4>Bảng tóm tắt các chuẩn IEEE 802 thường gặp</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Chuẩn IEEE</th><th>Nội dung / Đặc điểm chính</th></tr></thead>
+    <tbody>
+      <tr><td><strong>IEEE 802.2</strong></td><td>Tầng con LLC (Logical Link Control)</td></tr>
+      <tr><td><strong>IEEE 802.3</strong></td><td>Ethernet (CSMA/CD): <code>802.3z</code> (1000BASE-X Gigabit cáp quang), <code>802.3ae</code> (10 Gigabit cáp quang), <code>802.3an</code> (10GBASE-T cáp xoắn đôi)</td></tr>
+      <tr><td><strong>IEEE 802.5</strong></td><td>Token Ring (truyền thẻ bài trên mạng vòng)</td></tr>
+      <tr><td><strong>IEEE 802.11</strong></td><td>Mạng không dây WLAN / Wi-Fi (CSMA/CA)</td></tr>
+    </tbody>
+  </table></div>
+</div>""",
+
+    "ch6": """<div class="alt-method-box">
+  <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
+  <h4>NAT / PAT, VLSM &amp; MTU</h4>
+  <ul>
+    <li><strong>NAT (Network Address Translation) &amp; PAT (Port Address Translation):</strong> Chuyển đổi giữa địa chỉ IP riêng (Private IP) và IP công cộng (Public IP) tại Router biên để tiết kiệm IPv4. <code>PAT</code> (NAT Overload) ánh xạ nhiều IP nội bộ dùng chung 1 IP công cộng bằng cách phân biệt qua <strong>số hiệu cổng (Port)</strong>.</li>
+    <li><strong>VLSM (Variable Length Subnet Mask):</strong> Kỹ thuật chia mạng con với mặt nạ mạng có độ dài khác nhau (chia nhỏ tiếp một subnet đã chia) để phân bổ địa chỉ IP vừa khít với nhu cầu từng phòng ban, tránh lãng phí IP.</li>
+    <li><strong>MTU (Maximum Transmission Unit):</strong> Kích thước tối đa (tính bằng byte) của phần tải (payload) mà một khung tầng liên kết dữ liệu có thể mang (ví dụ Ethernet chuẩn có <code>MTU = 1500 byte</code>). Nếu gói IP lớn hơn MTU, Router phải thực hiện <strong>phân mảnh (Fragmentation)</strong>.</li>
+  </ul>
+  <h4>Chi tiết các giao thức hỗ trợ tầng Mạng: ARP/RARP, ICMP, DHCP</h4>
+  <ul>
+    <li><strong>ARP / RARP:</strong> <code>ARP</code> (Address Resolution Protocol) gửi khung <em>Broadcast</em> để phân giải từ <strong>IP → MAC</strong> trong cùng mạng LAN; <code>RARP</code> làm ngược lại (MAC → IP, nay thay bằng DHCP).</li>
+    <li><strong>ICMP (Internet Control Message Protocol):</strong> Gửi thông báo lỗi và chẩn đoán mạng. Công cụ <code>Ping</code> dùng ICMP <em>Echo Request / Echo Reply</em> để kiểm tra kết nối; <code>Traceroute / tracert</code> tăng dần giá trị <code>TTL</code> (1, 2, 3…) để nhận lại ICMP <em>Time Exceeded</em> từ từng Router trung gian.</li>
+    <li><strong>DHCP (Dynamic Host Configuration Protocol — UDP 67/68):</strong> Cấp phát tự động IP, Subnet Mask, Default Gateway, DNS theo quy trình 4 bước <strong>DORA</strong>: <code>Discover</code> (Broadcast) → <code>Offer</code> → <code>Request</code> (Broadcast) → <code>Acknowledge (ACK)</code>.</li>
+  </ul>
+  <h4>Giao thức định tuyến động (RIP, EIGRP, BGP)</h4>
+  <ul>
+    <li><strong>RIP (Routing Information Protocol):</strong> Giao thức định tuyến nội miền (IGP) kiểu <em>Distance-Vector</em>, dùng metric là <strong>Hop Count</strong> (tối đa <code>15 hop</code>, 16 là không tới được).</li>
+    <li><strong>EIGRP (Enhanced Interior Gateway Routing Protocol):</strong> Giao thức lai / Distance-Vector nâng cao của Cisco, dùng thuật toán <code>DUAL</code>, hội tụ nhanh, tính metric dựa trên băng thông và độ trễ.</li>
+    <li><strong>BGP (Border Gateway Protocol):</strong> Giao thức định tuyến ngoại miền (<code>EGP</code>) duy nhất kết nối các Hệ tự trị (<code>AS</code>) trên Internet, thuộc loại <em>Path-Vector</em>, chạy trên TCP cổng <code>179</code>.</li>
+  </ul>
+</div>""",
+
+    "ch7": """<div class="alt-method-box">
+  <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
+  <h4>Các cờ điều khiển TCP (TCP Flags)</h4>
+  <ul>
+    <li><strong>SYN (Synchronize):</strong> Khởi tạo kết nối và đồng bộ hóa số thứ tự ban đầu (ISN) trong bắt tay 3 bước.</li>
+    <li><strong>ACK (Acknowledgment):</strong> Xác nhận đã nhận dữ liệu hợp lệ (trường Acknowledgment Number có hiệu lực).</li>
+    <li><strong>FIN (Finish):</strong> Yêu cầu đóng kết nối một cách bình thường (graceful close) khi bên gửi đã truyền xong dữ liệu.</li>
+    <li><strong>RST (Reset):</strong> Hủy/ngắt kết nối đột ngột ngay lập tức (khi gặp lỗi nghiêm trọng hoặc cổng đích không mở).</li>
+    <li><strong>PSH (Push):</strong> Yêu cầu đẩy ngay dữ liệu từ bộ đệm lên tầng ứng dụng mà không chờ đầy đệm.</li>
+    <li><strong>URG (Urgent):</strong> Báo hiệu đoạn dữ liệu có chứa thông tin khẩn cấp (kết hợp trường Urgent Pointer).</li>
+  </ul>
+  <h4>RTT &amp; Kiểm soát tắc nghẽn TCP (Congestion Control)</h4>
+  <ul>
+    <li><strong>RTT (Round-Trip Time):</strong> Thời gian khứ hồi từ lúc gửi một segment đến lúc nhận được ACK tương ứng; TCP ước lượng <code>EstimatedRTT</code> và <code>DevRTT</code> để đặt giá trị <code>Timeout</code> phù hợp.</li>
+    <li><strong>Slow Start:</strong> Giai đoạn khởi đầu, cửa sổ tắc nghẽn <code>cwnd</code> tăng <strong>theo hàm mũ</strong> (gấp đôi sau mỗi RTT) cho đến khi đạt ngưỡng <code>ssthresh</code>.</li>
+    <li><strong>Congestion Avoidance — AIMD (Additive Increase, Multiplicative Decrease):</strong> Khi <code>cwnd ≥ ssthresh</code>, tăng tuyến tính (<code>+1 MSS</code> mỗi RTT); khi phát hiện tắc nghẽn thì giảm mạnh theo hệ số nhân (chia đôi).</li>
+    <li><strong>Fast Retransmit &amp; Fast Recovery:</strong> Khi nhận được <strong>3 ACK trùng lặp (3 Duplicate ACKs)</strong>, TCP phát lại ngay gói bị mất mà không chờ hết Timeout, đồng thời giảm <code>cwnd</code> xuống một nửa thay vì về <code>1 MSS</code>.</li>
+  </ul>
+  <h4>Giao thức QUIC</h4>
+  <ul>
+    <li><strong>QUIC:</strong> Giao thức vận chuyển hiện đại do Google phát triển (chuẩn hóa RFC 9000), chạy trên nền <strong>UDP</strong>, tích hợp sẵn mã hóa <code>TLS 1.3</code>, hỗ trợ đa luồng không bị tắc nghẽn đầu hàng (head-of-line blocking) và là nền tảng của <strong>HTTP/3</strong>.</li>
+  </ul>
+</div>""",
+
+    "ch8": """<div class="alt-method-box">
+  <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
+  <h4>TLS / SSL &amp; Bảng cổng giao thức bảo mật</h4>
+  <p><strong>TLS (Transport Layer Security)</strong> — kế thừa từ <strong>SSL</strong> — cung cấp mã hóa, xác thực (chứng chỉ số) và toàn vẹn dữ liệu cho các giao thức tầng ứng dụng:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Giao thức</th><th>Cổng mặc định</th><th>Chức năng &amp; Ghi chú</th></tr></thead>
+    <tbody>
+      <tr><td><strong>HTTPS</strong></td><td><code>443</code> (TCP)</td><td>HTTP bảo mật qua TLS/SSL</td></tr>
+      <tr><td><strong>SMTPS</strong></td><td><code>465 / 587</code> (TCP)</td><td>Gửi email bảo mật (465: implicit TLS; 587: STARTTLS)</td></tr>
+      <tr><td><strong>IMAPS</strong></td><td><code>993</code> (TCP)</td><td>Nhận/đồng bộ email bảo mật qua TLS (IMAP thường: 143)</td></tr>
+      <tr><td><strong>POP3S</strong></td><td><code>995</code> (TCP)</td><td>Tải email bảo mật qua TLS (POP3 thường: 110)</td></tr>
+      <tr><td><strong>FTPS</strong></td><td><code>990</code> (TCP)</td><td>Truyền tệp FTP bảo mật qua TLS/SSL (FTP thường: 20/21)</td></tr>
+    </tbody>
+  </table></div>
+  <h4>Các giao thức quản trị &amp; truyền tải phổ biến khác</h4>
+  <ul>
+    <li><strong>SNMP (Simple Network Management Protocol — UDP 161/162):</strong> Giám sát và quản trị thiết bị mạng (Router, Switch, Server); cổng <code>161</code> dùng cho truy vấn (Get/Set), cổng <code>162</code> dùng cho cảnh báo tự động (<code>Trap</code>).</li>
+    <li><strong>SSH (TCP 22) vs Telnet (TCP 23):</strong> Đều dùng để truy cập dòng lệnh từ xa, nhưng <strong>SSH mã hóa</strong> toàn bộ phiên làm việc (an toàn), còn <strong>Telnet truyền bản rõ (plaintext)</strong> nên dễ bị nghe lén mật khẩu.</li>
+    <li><strong>TFTP (Trivial File Transfer Protocol — UDP 69):</strong> Giao thức truyền tệp đơn giản, không xác thực, dùng <code>UDP</code>, thường dùng để nạp firmware hoặc sao lưu cấu hình thiết bị mạng trong LAN.</li>
+    <li><strong>HTTP/2 &amp; HTTP/3:</strong> <code>HTTP/2</code> dùng khung nhị phân, nén tiêu đề (HPACK) và ghép kênh (multiplexing) trên 1 kết nối TCP; <code>HTTP/3</code> chạy trên <strong>QUIC (UDP)</strong> giúp giảm độ trễ thiết lập kết nối và khắc phục lỗi nghẽn đầu hàng của TCP.</li>
+  </ul>
+</div>""",
+}
+
+CH9_TOPIC = {
+    "id": "ch9",
+    "short": "Ch.9",
+    "title": "Chương 9: OSPF & Mạng không dây (CCNA)",
+    "page": 1,
+    "html": """<section>
+<h3>9.1. Giao thức định tuyến động OSPFv2</h3>
+<h4>a) Nguyên lý hoạt động (Link-State)</h4>
+<ul>
+  <li><strong>OSPF (Open Shortest Path First):</strong> Giao thức định tuyến nội miền (<code>IGP</code>) chuẩn mở thuộc loại <strong>Link-State</strong> (trạng thái liên kết), hỗ trợ VLSM/CIDR và hội tụ nhanh. <code>OSPFv2</code> dùng cho IPv4 (IP protocol <code>89</code>).</li>
+  <li><strong>LSA (Link-State Advertisement):</strong> Thông điệp quảng bá trạng thái các liên kết trực tiếp của mỗi Router.</li>
+  <li><strong>LSDB (Link-State Database):</strong> Cơ sở dữ liệu chứa toàn bộ bản đồ topo mạng; mọi Router trong cùng một vùng (Area) đều có <strong>LSDB giống hệt nhau</strong>.</li>
+  <li><strong>Thuật toán SPF (Dijkstra):</strong> Mỗi Router tự chạy thuật toán Dijkstra trên LSDB để tính cây đường đi ngắn nhất đến mọi mạng đích và đưa vào bảng định tuyến.</li>
+  <li><strong>Area 0 (Backbone Area):</strong> Vùng xương sống bắt buộc trong OSPF; trong cấu hình đơn vùng (Single-Area OSPF), mọi Router đều thuộc <code>Area 0</code>.</li>
+</ul>
+<h4>b) Chi phí (Cost), Bộ định thời &amp; Bầu chọn DR/BDR</h4>
+<ul>
+  <li><strong>Metric (Cost):</strong> Tính theo băng thông: <code>Cost = Reference Bandwidth / Interface Bandwidth</code> (mặc định băng thông tham chiếu là <code>10<sup>8</sup> bps = 100 Mbps</code>; Cost càng nhỏ đường càng ưu tiên).</li>
+  <li><strong>Hello Interval &amp; Dead Interval:</strong> Trên mạng Broadcast/Point-to-Point mặc định <code>Hello = 10 giây</code>, <code>Dead = 40 giây</code> (gấp 4 lần Hello). Hai Router muốn thiết lập láng giềng (Neighbor) phải khớp <em>Hello/Dead interval</em>, <em>Area ID</em> và <em>Subnet Mask</em>.</li>
+  <li><strong>Bầu chọn DR / BDR (Designated Router / Backup Designated Router):</strong> Chỉ diễn ra trên mạng đa truy nhập (<strong>Broadcast / Multi-access</strong> như Ethernet) nhằm giảm số lượng quan hệ kề (adjacency) và lưu lượng LSA; <strong>không bầu chọn DR/BDR trên liên kết Point-to-Point</strong>. Tiêu chí bầu chọn: ưu tiên <code>OSPF Priority</code> cao nhất (mặc định 1; đặt <code>0</code> thì không tham gia bầu chọn) → nếu bằng nhau xét <strong>Router ID</strong> cao nhất (cấu hình thủ công → IP Loopback cao nhất → IP cổng vật lý đang hoạt động cao nhất).</li>
+</ul>
+<h4>c) 5 loại gói tin OSPF</h4>
+<div class="table-wrap"><table>
+  <thead><tr><th>Loại gói tin</th><th>Chức năng chính</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Hello</strong></td><td>Khám phá láng giềng, duy trì kết nối (keepalive) và bầu chọn DR/BDR (gửi multicast <code>224.0.0.5</code>).</td></tr>
+    <tr><td><strong>2. DBD (Database Description)</strong></td><td>Trao đổi bản tóm tắt LSDB giữa hai Router để kiểm tra xem bên nào còn thiếu LSA.</td></tr>
+    <tr><td><strong>3. LSR (Link-State Request)</strong></td><td>Yêu cầu láng giềng gửi chi tiết các bản ghi LSA còn thiếu hoặc mới hơn.</td></tr>
+    <tr><td><strong>4. LSU (Link-State Update)</strong></td><td>Gửi các bản ghi LSA chi tiết để cập nhật LSDB (phản hồi LSR hoặc khi có thay đổi topo).</td></tr>
+    <tr><td><strong>5. LSAck (Link-State Acknowledgment)</strong></td><td>Xác nhận đã nhận thành công gói LSU (đảm bảo truyền tin cậy).</td></tr>
+  </tbody>
+</table></div>
+
+<h3>9.2. Mạng không dây WLAN / Wi-Fi (IEEE 802.11)</h3>
+<h4>a) Các chuẩn IEEE 802.11 phổ biến</h4>
+<div class="table-wrap"><table>
+  <thead><tr><th>Chuẩn Wi-Fi</th><th>Tên gọi</th><th>Băng tần</th><th>Tốc độ lý thuyết tối đa &amp; Đặc điểm</th></tr></thead>
+  <tbody>
+    <tr><td><strong>802.11b</strong></td><td>Wi-Fi 1</td><td>2.4 GHz</td><td>11 Mbps (dễ nhiễu, tầm phủ tốt)</td></tr>
+    <tr><td><strong>802.11a</strong></td><td>Wi-Fi 2</td><td>5 GHz</td><td>54 Mbps (ít nhiễu hơn, tầm phủ ngắn hơn)</td></tr>
+    <tr><td><strong>802.11g</strong></td><td>Wi-Fi 3</td><td>2.4 GHz</td><td>54 Mbps (tương thích ngược 802.11b)</td></tr>
+    <tr><td><strong>802.11n</strong></td><td>Wi-Fi 4</td><td>2.4 &amp; 5 GHz</td><td>600 Mbps (hỗ trợ <code>MIMO</code>)</td></tr>
+    <tr><td><strong>802.11ac</strong></td><td>Wi-Fi 5</td><td>5 GHz</td><td>~1.3 – 6.9 Gbps (MU-MIMO, kênh rộng 80/160 MHz)</td></tr>
+    <tr><td><strong>802.11ax</strong></td><td>Wi-Fi 6 / 6E</td><td>2.4, 5 &amp; 6 GHz</td><td>Hiệu năng cao mật độ dày (OFDMA, MU-MIMO hai chiều)</td></tr>
+  </tbody>
+</table></div>
+<h4>b) Kiến trúc triển khai &amp; Khái niệm cơ bản</h4>
+<ul>
+  <li><strong>Autonomous AP (AP độc lập):</strong> Hoạt động tự chủ, quản trị và cấu hình riêng lẻ từng thiết bị; phù hợp mạng nhỏ.</li>
+  <li><strong>Lightweight AP (LAP) + WLC + CAPWAP:</strong> Trong mạng doanh nghiệp, các <code>LAP</code> không tự cấu hình mà được quản lý tập trung bởi bộ điều khiển <strong>WLC (Wireless LAN Controller)</strong> thông qua đường hầm giao thức <strong>CAPWAP</strong> (Control and Provisioning of Wireless Access Points — UDP <code>5246</code> cho điều khiển, UDP <code>5247</code> cho dữ liệu).</li>
+  <li><strong>SSID (Service Set Identifier):</strong> Tên mạng Wi-Fi mà người dùng nhìn thấy để kết nối.</li>
+  <li><strong>BSSID (Basic Service Set Identifier):</strong> Địa chỉ <code>MAC</code> của giao diện radio trên Access Point.</li>
+  <li><strong>BSS (Basic Service Set):</strong> Vùng phủ sóng của <strong>1 AP duy nhất</strong> cùng các máy trạm kết nối vào nó.</li>
+  <li><strong>ESS (Extended Service Set):</strong> Tập hợp <strong>nhiều BSS</strong> kết nối với nhau qua mạng phân phối (Distribution System) dùng chung một <code>SSID</code> để hỗ trợ chuyển vùng (roaming).</li>
+</ul>
+<h4>c) Bảo mật mạng không dây (WEP, WPA, WPA2, WPA3, 802.1X/EAP)</h4>
+<ul>
+  <li><strong>WEP (Wired Equivalent Privacy):</strong> Chuẩn bảo mật đời đầu dùng mã hóa RC4, có nhiều lỗ hổng nghiêm trọng — <strong>không còn an toàn</strong>.</li>
+  <li><strong>WPA (Wi-Fi Protected Access):</strong> Bản nâng cấp tạm thời thay WEP, dùng giao thức mã hóa <strong>TKIP</strong> (Temporal Key Integrity Protocol).</li>
+  <li><strong>WPA2 (IEEE 802.11i):</strong> Chuẩn phổ biến, sử dụng thuật toán mã hóa mạnh <strong>AES (CCMP)</strong>.</li>
+  <li><strong>WPA3:</strong> Thế hệ mới nhất, thay thế bắt tay PSK bằng <strong>SAE</strong> (Simultaneous Authentication of Equals), chống tấn công dò mật khẩu ngoại tuyến và tăng cường mã hóa.</li>
+  <li><strong>Chế độ Personal (PSK) vs Enterprise (802.1X / EAP):</strong> <em>Personal</em> dùng chung một khóa chia sẻ trước (Pre-Shared Key); <em>Enterprise</em> xác thực từng người dùng riêng biệt qua máy chủ <strong>RADIUS</strong> bằng chuẩn <code>IEEE 802.1X</code> và giao thức xác thực <code>EAP</code> (Extensible Authentication Protocol).</li>
+</ul>
+</section>""",
+}
+
+
 def build_study_theory():
     pdf_name = "Lý Thuyết - bổ sung từ slide.pdf"
     pdf_path = os.path.join(ROOT, pdf_name)
@@ -354,6 +600,9 @@ def build_study_theory():
         end_idx = starts[k + 1] if k + 1 < len(starts) else len(lines)
         body_start = start_idx + 1
         chapter_html = render_chapter_html(lines[body_start:end_idx])
+        supp = CHAPTER_SUPPLEMENTS.get(cid)
+        if supp:
+            chapter_html = chapter_html.replace("</section>", f"\n{supp}\n</section>")
         topics.append({
             "id": cid,
             "short": short,
@@ -361,6 +610,8 @@ def build_study_theory():
             "page": line_pages[start_idx],
             "html": chapter_html,
         })
+
+    topics.append(CH9_TOPIC)
 
     out = {
         "pdf": pdf_name,
@@ -974,6 +1225,15 @@ THEORY_TOPIC_RULES = [
         r"\bhttp\b", r"\bhttps\b", r"\bweb\b", r"\burl\b", r"\bcookie\b", r"\bproxy\b",
         r"\bsmtp\b", r"\bpop3\b", r"\bimap\b", r"\bemail\b", r"\bthư điện tử\b",
         r"\bftp\b", r"\btruyền tệp\b", r"\btelnet\b", r"\bssh\b", r"\bsnmp\b",
+    ]),
+    ("ch9", [
+        r"\bospf\b", r"\bospfv2\b", r"\blsa\b", r"\blsdb\b", r"\bspf\b",
+        r"\bdr/bdr\b", r"\bdesignated router\b", r"\barea\s*0\b",
+        r"\bdead interval\b", r"\bhello interval\b", r"\bdbd\b", r"\blsr\b", r"\blsu\b", r"\blsack\b",
+        r"\b802\.11[a-z]*\b", r"\bwi-?fi\b", r"\bwlan\b", r"\bwireless\b", r"\bkhông dây\b",
+        r"\bcapwap\b", r"\bwlc\b", r"\blightweight ap\b", r"\bautonomous ap\b", r"\baccess point\b",
+        r"\bssid\b", r"\bbssid\b", r"\bbss\b", r"\bess\b",
+        r"\bwep\b", r"\bwpa2?\b", r"\bwpa3\b", r"\btkip\b", r"\b802\.1x\b", r"\beap\b",
     ]),
 ]
 

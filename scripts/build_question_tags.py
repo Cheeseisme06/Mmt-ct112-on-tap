@@ -2,10 +2,10 @@
 """Gán chương lý thuyết (theoryTopics) và đánh dấu câu trùng (dedupSkip)
 cho data/question-tags.json.
 
-Chương trên trang (ch1..ch8) khớp tab "Bài học":
+Chương trên trang (ch1..ch9) khớp tab "Bài học":
   ch1 Tổng quan (EN-1) · ch2 Thành phần mạng + OSI (EN-2, EN-3) · ch3 Vật lý (EN-4)
   ch4 Liên kết dữ liệu (EN-5) · ch5 MAC/LAN (EN-6) · ch6 Tầng mạng (EN-7, IPv6)
-  ch7 Vận chuyển (EN-8) · ch8 Ứng dụng (EN-9)
+  ch7 Vận chuyển (EN-8) · ch8 Ứng dụng (EN-9) · ch9 OSPF & Mạng không dây (CCNA)
 
 Mỗi câu chỉ thuộc MỘT chương: chấm điểm từ khóa (thân câu x3, đáp án đúng x2,
 các lựa chọn x1, giải thích x1) rồi lấy chương điểm cao nhất. Các câu đã đối
@@ -58,15 +58,18 @@ R = [
  # ch5: MAC/LAN (EN-6)
  ('ch5',5,r"\bmac\b|\bllc\b|tầng con|sublayer|ieee\s*802|\b802\.\d|ethernet|token|thẻ bài|polling|thăm dò"),
  ('ch5',6,r"csma|aloha|\bfdma\b|\btdma\b|\bcdma\b|đa truy cập|truy cập môi trường|multiple access|medium access|va chạm|collision|đụng độ|backoff|lắng nghe sóng mang|carrier sense|jam"),
- ('ch5',5,r"địa chỉ vật lý|physical address|địa chỉ mac|\bswitch\b|bộ chuyển mạch|\bbridge\b|cầu nối|wireless|không dây|wi-?fi|wlan|\bvlan\b|spanning tree|access point|\bssid\b|bluetooth|miền đụng độ|collision domain|broadcast domain|miền quảng bá"),
+ ('ch5',5,r"địa chỉ vật lý|physical address|địa chỉ mac|\bswitch\b|bộ chuyển mạch|\bbridge\b|cầu nối|\bvlan\b|spanning tree|bluetooth|miền đụng độ|collision domain|broadcast domain|miền quảng bá"),
  # ch6: Network (EN-7 + IPv6)
- ('ch6',5,r"tầng mạng|network layer|định tuyến|routing|router|bộ định tuyến|forwarding|bảng định tuyến|routing table|dijkstra|bellman|link[ -]?state|distance[ -]?vector|trạng thái liên kết|vector khoảng cách|\bospf\b|\brip\b|\bbgp\b|\beigrp\b|\bigp\b|\begp\b|autonomous|hệ tự trị|đường đi ngắn nhất|shortest path|flooding|ngập lụt"),
+ ('ch6',5,r"tầng mạng|network layer|định tuyến|routing|router|bộ định tuyến|forwarding|bảng định tuyến|routing table|dijkstra|bellman|link[ -]?state|distance[ -]?vector|trạng thái liên kết|vector khoảng cách|\brip\b|\bbgp\b|\beigrp\b|\bigp\b|\begp\b|autonomous|hệ tự trị|đường đi ngắn nhất|shortest path|flooding|ngập lụt"),
  ('ch6',5,r"\bip\b|ipv4|ipv6|địa chỉ ip|ip address|subnet|netmask|mạng con|mặt nạ|\bcidr\b|\bnat\b|\bicmp\b|\barp\b|\brarp\b|\bdhcp\b|\bping\b|traceroute|tracert|\bttl\b|phân mảnh|fragment|datagram|mạch ảo|virtual circuit|\blớp [abcde]\b|\bclass [abcde]\b|loopback|anycast|multicast|unicast|link-local|eui-?64|\bslaac\b|dual[ -]stack|tunnel|tắc nghẽn|congestion|\bvc\b|gói tin ip|header ip|ip header|private|riêng"),
  ('ch6',4,r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|[0-9a-f]{1,4}::|::[0-9a-f]{1,4}|fe80|2001:"),
  # ch7: Transport (EN-8)
  ('ch7',5,r"tầng vận chuyển|tầng giao vận|transport layer|\btcp\b|\budp\b|\bport\b|số hiệu cổng|cổng\b|socket|\btsap\b|\bnsap\b|\btpdu\b|bắt tay ba|bắt tay 3|three[ -]way|3-way|\bsyn\b|\bfin\b|slow start|\baimd\b|dồn kênh|phân kênh|demultiplex|segment|đoạn tin|process[ -]to[ -]process|tiến trình|end[ -]to[ -]end|đầu cuối đến đầu cuối|crash recovery|giải phóng kết nối|bind\b|accept\b"),
  # ch8: Application (EN-9)
  ('ch8',5,r"tầng ứng dụng|application layer|\bdns\b|tên miền|domain|name server|\bhttp|\bweb\b|\bwww\b|\burl\b|cookie|proxy|\bsmtp\b|\bpop3?\b|\bimap\b|\bemail\b|e-mail|thư điện tử|\bmail\b|\bftp\b|\btftp\b|truyền tệp|truyền tập tin|telnet|\bssh\b|\bsnmp\b|\bhtml\b|trình duyệt|browser|\bget\b|\bpost\b|\bmime\b|user agent|\bmua\b|\bmta\b"),
+ # ch9: OSPF & Wireless (CCNA)
+ ('ch9',7,r"\bospf\b|\blsa\b|\blsdb\b|area\s*0|designated router|\bdr/bdr\b|\bbdr\b|hello interval|dead interval|wildcard mask|router[- ]id|passive[- ]interface"),
+ ('ch9',7,r"802\.11|wi-?fi|\bwlan\b|wireless|không dây|access point|\bssid\b|\bbss\b|\bess\b|\bwpa[23]?\b|\bwep\b|csma/ca|rts/cts|hidden node|nút ẩn|ad[- ]?hoc|infrastructure mode"),
 ]
 CR = [(c, w, re.compile(p, re.I)) for c, w, p in R]
 
