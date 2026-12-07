@@ -963,7 +963,13 @@ def build_question_tags():
 def main():
     theory = build_study_theory()
     calc = build_study_calc()
-    tags = build_question_tags()
+    build_question_tags()
+    # Gán lại chương (mỗi câu 1 chương) và đánh dấu câu trùng bằng script riêng,
+    # để chạy lại file này không trả về cách gắn nhãn cũ.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import build_question_tags as bqt
+    bqt.main()
+    tags = json.load(open(os.path.join(DATA_DIR, "question-tags.json"), encoding="utf-8"))
 
     # Print verification summary
     print(f"study-theory.json: {len(theory['topics'])} topics")
