@@ -462,12 +462,13 @@
   }
 
   function recordAnswer(q, sel, correct, extra) {
+    // Không dùng CT112.record: hàm đó ghi theo đề đang mở bên tab Ôn đề, nên khi
+    // đề đang mở là "Ôn lại câu sai" thì câu trả lời sai chỉ vào state.review và
+    // phần ôn theo chương không thấy gì (bấm đáp án sai như không nhận).
     const a = api();
-    if (a && typeof a.record === 'function') {
-      a.record(q, sel, correct, extra);
-      return;
-    }
     const st = getProgressState();
+    if (!st.answers) st.answers = {};
+    if (!st.wrong) st.wrong = {};
     const rec = Object.assign({ sel, correct, t: Date.now() }, extra || {});
     st.answers[q.id] = rec;
     if (!correct) st.wrong[q.id] = true;
