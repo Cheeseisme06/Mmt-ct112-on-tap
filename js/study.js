@@ -45,7 +45,26 @@
 
   function getProgressState() {
     const a = api();
-    return a && typeof a.getState === 'function' ? a.getState() : { answers: {}, wrong: {} };
+    return a && typeof a.getState === 'function' ? a.getState() : { answers: {}, wrong: {}, optOrder: {} };
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getOptionOrder(q) {
+    if (!q || q.type !== 'mcq' || !Array.isArray(q.options)) return [];
+    const base = q.options.map((_, i) => i);
+    if (q.optionsInImage) return base;
+    const st = getProgressState();
+    const saved = st.optOrder && st.optOrder[q.id];
+    if (Array.isArray(saved) && saved.length === base.length) return saved;
+    return base;
   }
 
   function getAutoNextDelay() {
@@ -458,7 +477,16 @@
   }
 
   function explainBox(q, ok) {
-    let h = `<div class="explain ${ok ? '' : 'bad'}"><strong>${ok ? 'Chính xác!' : 'Chưa đúng.'}</strong> Đáp án: <strong>${q.answer.map((i) => L[i]).join(', ')}</strong>`;
+    const optOrder = getOptionOrder(q);
+    const dispLetters = q.answer
+      .map((origIdx) => {
+        const pos = optOrder.indexOf(origIdx);
+        return pos >= 0 ? pos : origIdx;
+      })
+      .sort((a, b) => a - b)
+      .map((pos) => L[pos])
+      .join(', ');
+    let h = `<div class="explain ${ok ? '' : 'bad'}"><strong>${ok ? 'Chính xác!' : 'Chưa đúng.'}</strong> Đáp án: <strong>${dispLetters}</strong>`;
     if (q.explanation) h += `<div>${esc(q.explanation)}</div>`;
     if (q.originalAnswer) h += `<div class="fixnote">⚠ Đáp án trong tài liệu gốc là ${esc(q.originalAnswer.join(', '))} — đã được sửa lại.</div>`;
     if (q.sourceNote) h += `<details><summary>Ghi chú trong tài liệu gốc</summary>${esc(q.sourceNote)}</details>`;
@@ -490,6 +518,9 @@
     const countEl = $('#studyPracticeCount');
     const prevBtn = $('#studyPrevBtn');
     const nextBtn = $('#studyNextBtn');
+    const resetBtn = $('#studyResetBtn');
+
+    if (resetBtn) resetBtn.disabled = state.list.length === 0;
 
     if (!state.list.length) {
       const exams = getExams();
@@ -527,17 +558,19 @@
     }
 
     if (q.type === 'mcq') {
+      const optOrder = getOptionOrder(q);
       h +=
         '<div class="opts">' +
-        q.options
-          .map((o, i) => {
+        optOrder
+          .map((origIdx, pos) => {
+            const o = q.options[origIdx];
             let cls = '';
             if (a) {
-              if (q.answer.includes(i)) cls = 'correct';
-              else if (a.sel && a.sel.includes(i)) cls = 'wrong';
+              if (q.answer.includes(origIdx)) cls = 'correct';
+              else if (a.sel && a.sel.includes(origIdx)) cls = 'wrong';
             }
             const pressed = q.multi && !a ? ' aria-pressed="false"' : '';
-            return `<button class="opt ${cls}" data-i="${i}" ${a ? 'disabled' : ''}${pressed}><span class="letter">${L[i]}.</span><span>${esc(o)}</span></button>`;
+            return `<button class="opt ${cls}" data-i="${origIdx}" ${a ? 'disabled' : ''}${pressed}><span class="letter">${L[pos]}.</span><span>${esc(o)}</span></button>`;
           })
           .join('') +
         '</div>';
@@ -675,6 +708,26 @@
     clearAutoNext();
     state.showAllByMode[state.mode] = !state.showAllByMode[state.mode];
     rebuildPracticeList();
+    renderPractice();
+  });
+
+  $('#studyResetBtn')?.addEventListener('click', () => {
+    if (!state.list.length) return;
+    clearAutoNext();
+    const st = getProgressState();
+    if (!st.answers) st.answers = {};
+    if (!st.optOrder) st.optOrder = {};
+    state.list.forEach((q) => {
+      delete st.answers[q.id];
+      if (q.type === 'mcq' && !q.optionsInImage && Array.isArray(q.options) && q.options.length > 1) {
+        st.optOrder[q.id] = shuffle(q.options.map((_, i) => i));
+      }
+    });
+    state.list = shuffle(state.list);
+    state.idx = 0;
+    saveIdx();
+    api()?.saveState?.();
+    api()?.renderDecks?.();
     renderPractice();
   });
 

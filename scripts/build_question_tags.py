@@ -16,13 +16,235 @@ tả/dấu), cộng thêm liên kết `duplicates` có sẵn nếu đáp án kh�
 1 câu (ưu tiên trắc nghiệm, đề gốc sạch, có giải thích); các câu còn lại
 dedupSkip=true nên không lặp lại trong phần ôn theo chương. Tab Đề thi vẫn đủ.
 
-Chỉ đổi theoryTopics và dedupSkip; category/calcTopics/hasImageOptions giữ nguyên.
+Chỉ đổi theoryTopics, dedupSkip, category và calcTopics; hasImageOptions giữ nguyên.
 Chạy: python3 scripts/build_question_tags.py
 """
 import collections, difflib, json, os, re, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
+
+# ---------------------------------------------------------------- phân loại tính toán (c1..c19)
+# Các câu thuần lý thuyết dễ bị dính từ khóa tính toán -> loại trừ về theory.
+PURE_THEORY_CALC_EXCLUDE = re.compile(
+    r"(?:"
+    r"mã hóa đường truyền|line cod|băng tần\s+(?:ism|wi-?fi|2\.4|5\s*ghz)|"
+    r"khoảng cách tối đa.*10gbase|10gbase-t.*khoảng cách|"
+    r"khả năng phát hiện lỗi của.*parity|parity.*sửa được bao nhiêu %|parity.*chỉnh sửa|"
+    r"nhược điểm của rip|ripv2.*metric|ospfv2.*cost.*dựa trên|"
+    r"công thức (?:nyquist|shannon) (?:là|nào)|định lý (?:nyquist|shannon) (?:phát biểu|nào)|"
+    r"cáp quang.*(?:phản xạ|vật lý|nguyên lý)|"
+    r"baud là gì|định nghĩa.*baud|giao thức.*nghĩa là gì|"
+    r"tại sao.*(?:/30|point-to-point)|"
+    r"checksum.*udp.*dài bao nhiêu|chiều dài.*checksum|"
+    r"liệt kê.*mã phát hiện lỗi|phương pháp phát hiện lỗi.*tầng liên kết|"
+    r"trailer.*fcs.*tầng nào|tầng nào.*trailer|"
+    r"kích thước.*payload.*ethernet.*(?:tối thiểu|tối đa)|"
+    r"thứ tự đóng gói.*osi|encapsulation.*thứ tự|"
+    r"hdlc.*phương pháp định khung|byte.*(?:sof|sfd|bắt đầu khung).*ethernet|"
+    r"không phải.*phương pháp định khung|"
+    r"thời gian chờ có giới hạn|tối đa bao nhiêu máy.*truyền đồng thời.*bus|"
+    r"hdlc.*trường.*số thứ tự.*bao nhiêu bit|ý nghĩa.*sequence number.*tcp|"
+    r"kênh quảng bá là gì|dhcp.*cung cấp.*tham số|địa chỉ mac.*bao nhiêu bit|"
+    r"cạn kiệt.*ipv4|ipv4.*bao nhiêu bit|ipv6.*bao nhiêu bit|chiều dài.*địa chỉ ip|"
+    r"phương pháp.*môi trường truyền dùng chung|phân kênh.*port.*tình huống|"
+    r"cổng mặc định|default port|port của (?:smtp|pop3|http|https|ftp|dns|ssh|telnet|imap)"
+    r")",
+    re.I,
+)
+
+# Dấu hiệu câu thực sự yêu cầu tính toán / đếm / chuyển đổi / xác định giá trị
+HAS_CALC_ACTION = re.compile(
+    r"(?:"
+    r"\btính\b|\bbao nhiêu\b|\bbao lâu\b|\bkết quả\b|\bgiá trị\b|\bxác định\b|"
+    r"\bchuyển đổi\b|\bđổi\b|\brút gọn\b|\bbung\b|\bmở rộng\b|\bnhồi\b|\bchèn\b|"
+    r"\bchia mạng\b|\bsubnet\b|\bnetmask\b|\bmặt nạ\b|\bcidr\b|\bnetwork id\b|"
+    r"\bđịa chỉ mạng\b|\bđịa chỉ broadcast\b|\bsố host\b|\bsố máy\b|\bnhị phân\b|"
+    r"\bthập phân\b|\bthập lục phân\b|\bđa thức\b|\bcrc\b|\bparity\b|\blrc\b|\bhamming\b|"
+    r"\bnyquist\b|\bshannon\b|\bbaud\b|\bbackoff\b|\bslow start\b|\bcwnd\b|"
+    r"\bseq\s*=|\back\s*=|\bsequence number\s*=|\backnowledg|\bmiền đụng độ\b|\bcollision domain\b|\bbroadcast domain\b|"
+    r"\bsố hóa\b|\bpixel\b|\bđiểm ảnh\b|\b[01]{6,}\b|\b2\^\d+\b|"
+    r"địa chỉ ipv6 nào|chia mạng con.*ipv6|đường truyền có tốc độ.*người dùng|"
+    r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?:/\d{1,2})?\b|"
+    r"[0-9a-f]{1,4}::|::[0-9a-f]{1,4}|(?:[0-9a-f]{1,4}:){3,}[0-9a-f]{1,4}"
+    r")",
+    re.I,
+)
+
+# Quy tắc gán ĐÚNG 1 chủ đề calcTopics (ưu tiên từ cụ thể -> tổng quát)
+CALC_SPECIFIC_RULES = [
+    # c19: IPv6 compression/expansion/prefix/addressing
+    ("c19", re.compile(
+        r"(?:ipv6|[0-9a-f]{1,4}::|::[0-9a-f]{1,4}|(?:[0-9a-f]{1,4}:){3,}[0-9a-f]{1,4})",
+        re.I,
+    )),
+    # c17: Collision Domain & Broadcast Domain counting
+    ("c17", re.compile(
+        r"(?:miền đụng độ|miền xung đột|collision domain|miền quảng bá|broadcast domain)",
+        re.I,
+    )),
+    # c15: Transmission delay L/R & file transfer time & shared link bandwidth (before c16 so "[TCP - Trễ truyền]" -> c15)
+    ("c15", re.compile(
+        r"(?:bao nhiêu giây.*(?:gởi|gửi|truyền)|mất thời gian bao lâu|trễ truyền|transmission delay|"
+        r"tập tin có dung lượng|gửi một gói tin có kích thước|đường truyền có tốc độ.*người dùng)",
+        re.I,
+    )),
+    # c16: TCP SEQ/ACK, 3-way handshake, Slow Start
+    ("c16", re.compile(
+        r"(?:\btcp\b.*(?:seq|ack|sequence|bắt tay|slow start|cwnd|giá trị|segment|trao đổi dữ liệu|gửi.*byte)|"
+        r"(?:slow start|cwnd|acksyn|\bseq\s*=.*\back\s*=))",
+        re.I,
+    )),
+    # c18: Image digitization & 2^n encoding levels
+    ("c18", re.compile(
+        r"(?:ảnh màu|điểm ảnh|\bpixel\b|số hóa ảnh|số hoá ảnh|mẫu tín hiệu khác nhau|mang\s+0?\d+\s+bit dữ liệu)",
+        re.I,
+    )),
+    # c9: Nyquist & Shannon (priority over c1/c2/c3/c4)
+    ("c9", re.compile(
+        r"(?:\bnyquist\b|\bshannon\b|khả năng của một kênh truyền|kênh truyền không nhiễu|kênh truyền có nhiễu|dung lượng kênh|\bs/n\b|\bsnr\b)",
+        re.I,
+    )),
+    # c8: CRC & Hamming
+    ("c8", re.compile(
+        r"(?:\bcrc\b|cycle redundancy check|cyclic redundancy check|phần dư tuần hoàn|đa thức sinh|modulo\s*2|\bhamming\b|\bx\^\d+)",
+        re.I,
+    )),
+    # c7: Bit/Byte Stuffing & Character Count framing
+    ("c7", re.compile(
+        r"(?:\bstuffing\b|nhồi bit|nhồi byte|chèn bit|chèn byte|định khung đếm ký tự|\b01111110\b|\bflag\b.*\besc\b)",
+        re.I,
+    )),
+    # c6: LRC / Checksum
+    ("c6", re.compile(
+        r"(?:\blrc\b|longitudinal|kiểm tra dọc|\bchecksum\b)",
+        re.I,
+    )),
+    # c5: Parity
+    ("c5", re.compile(
+        r"(?:\bparity\b|bit chẵn lẻ|bit chẵn|bit lẻ|kiểm tra chẵn|chẵn lẻ)",
+        re.I,
+    )),
+    # c12: Go-Back-N / Selective Repeat / Stop-and-Wait / HDLC sliding window
+    ("c12", re.compile(
+        r"(?:go-back-n|selective repeat|cửa sổ trượt|sliding window|stop-and-wait|stop and wait|"
+        r"\bhdlc\b.*(?:kịch bản|trao đổi|x,\s*y|giá trị|cửa sổ|khung)|kích thước cửa sổ|window size)",
+        re.I,
+    )),
+    # c10: CSMA/CD / Backoff / Slot time / ALOHA
+    ("c10", re.compile(
+        r"(?:csma/cd|\bbackoff\b|bit-time|slot\s*time|\baloha\b|kích thước khung tối thiểu.*(?:ethernet|csma))",
+        re.I,
+    )),
+    # c11: Traffic / Erlang
+    ("c11", re.compile(
+        r"(?:\berlang\b|\btraffic\b|lưu lượng.*cuộc gọi)",
+        re.I,
+    )),
+    # c3: Attenuation / Decibel
+    ("c3", re.compile(
+        r"(?:\bsuy hao\b|\battenuation\b|\bdecibel\b|\b\d+\s*db\b|10\s*log)",
+        re.I,
+    )),
+    # c13: IPv4 & Subnetting & Binary/Decimal conversion
+    ("c13", re.compile(
+        r"(?:\bsubnet\b|\bnetmask\b|mặt nạ mạng|chia mạng con|\bcidr\b|network id|địa chỉ mạng|"
+        r"địa chỉ broadcast|số host|số máy|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?:/\d{1,2})?\b|"
+        r"lớp\s+[abcde]\b|class\s+[abcde]\b|nhị phân.*thập phân|thập phân.*nhị phân)",
+        re.I,
+    )),
+    # c4: Baud & Bit rate
+    ("c4", re.compile(
+        r"(?:\bbaud\b|bit\s*rate|data\s*rate|tốc độ bit|tốc độ truyền|mức tín hiệu|\b\d+(?:[.,]\d+)?\s*(?:bps|kbps|mbps|gbps)\b)",
+        re.I,
+    )),
+    # c2: Bandwidth
+    ("c2", re.compile(
+        r"(?:\bbăng thông\b|\bbandwidth\b|tần số biên|f2\s*[-−]\s*f1)",
+        re.I,
+    )),
+    # c1: Frequency / Period / Wavelength
+    ("c1", re.compile(
+        r"(?:\btần số\b|\bchu kỳ\b|\bbước sóng\b|\bfrequency\b|\bwavelength\b|\b\d+(?:[.,]\d+)?\s*(?:khz|mhz|ghz|hz|ns|ms|μs|us)\b)",
+        re.I,
+    )),
+]
+
+# Câu lý thuyết IPv4/IPv6 hoặc khái niệm mạng không cần tính toán
+IP_THEORY_ONLY = re.compile(
+    r"(?:"
+    r"là gì\??$|có chức năng gì|dùng để làm gì|hoạt động ở tầng nào|thuộc tầng nào|"
+    r"giao thức nào|phương pháp nào|thiết bị nào|nhược điểm|ưu điểm|đặc điểm|"
+    r"khác nhau giữa|so sánh|mục đích của|vai trò của|nhiệm vụ của|"
+    r"không phải là|phát biểu nào.*(?:đúng|sai)|câu nào.*(?:đúng|sai)|"
+    r"tại sao|vì sao|khi nào|ai là người|tổ chức nào|chuẩn nào"
+    r")",
+    re.I,
+)
+
+
+def classify_calc(q):
+    """Trả về ('calc', ['cX']) nếu câu thực sự là bài toán tính toán, ngược lại ('theory', [])."""
+    q_text = (q.get("question") or "").strip()
+    opts = q.get("options") or []
+    expl = q.get("explanation") or ""
+    ans_text = q.get("answerText") or ""
+    full_text = " ".join([q_text, " ".join(opts), expl, ans_text])
+
+    # 1. Loại trừ các câu thuần lý thuyết đã biết
+    if PURE_THEORY_CALC_EXCLUDE.search(q_text):
+        return "theory", []
+
+    # 2. Phải có dấu hiệu tính toán / đếm / chuyển đổi / địa chỉ cụ thể trong câu hỏi
+    has_action = bool(HAS_CALC_ACTION.search(q_text))
+    has_number = bool(re.search(r"\d", q_text))
+    if not has_action and not (has_number and re.search(r"\b(?:tính|bao nhiêu|giá trị|kết quả)\b", full_text, re.I)):
+        return "theory", []
+
+    # 3. Nếu câu hỏi chỉ hỏi khái niệm ("là gì", "giao thức nào", "tầng nào"...) và không có số/IP/bitstring cụ thể -> theory
+    has_concrete_data = bool(
+        re.search(
+            r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}|[0-9a-f]{1,4}::|::[0-9a-f]{1,4}|"
+            r"(?:[0-9a-f]{1,4}:){3,}[0-9a-f]{1,4}|\b[01]{5,}\b|\bx\^\d+|"
+            r"\b\d+(?:[.,]\d+)?\s*(?:hz|khz|mhz|ghz|bps|kbps|mbps|gbps|db|ms|ns|μs|us|byte|bytes|bit|bits|kb|mb|gb|pixel|m|km)\b|"
+            r"\b(?:seq|ack)\s*=\s*\d+|\b\d+\s*x\s*\d+\b",
+            q_text,
+            re.I,
+        )
+    )
+    if IP_THEORY_ONLY.search(q_text) and not has_concrete_data:
+        # Ngoại lệ: câu hỏi đếm miền xung đột / quảng bá có hình, hoặc câu hỏi IPv6 chọn địa chỉ cụ thể trong options
+        if not re.search(r"miền đụng độ|collision domain|broadcast domain|miền quảng bá|số hóa|số hoá|bắt tay|kịch bản", q_text, re.I):
+            if not (re.search(r"ipv6", q_text, re.I) and any(":" in o for o in opts)):
+                return "theory", []
+
+    # 4. Khớp đúng 1 chủ đề calcTopics theo thứ tự ưu tiên
+    for cid, pat in CALC_SPECIFIC_RULES:
+        if pat.search(q_text):
+            # Với c1/c2/c3/c4/c13: yêu cầu có dữ liệu số/địa chỉ cụ thể hoặc hỏi tính toán rõ ràng
+            if cid in ("c1", "c2", "c3", "c4") and not has_concrete_data:
+                continue
+            if cid == "c13" and not (
+                has_concrete_data
+                or re.search(r"chia mạng|subnet|netmask|mặt nạ|nhị phân|thập phân|số host|số máy|lớp\s+[abc]", q_text, re.I)
+            ):
+                continue
+            if cid == "c19" and not (
+                has_concrete_data
+                or any(":" in o for o in opts)
+                or re.search(r"chia mạng|tiền tố|rút gọn|mở rộng|bung|unicast|id toàn cầu", q_text, re.I)
+            ):
+                continue
+            return "calc", [cid]
+
+    # Fallback: tìm trong full_text nếu thân câu có từ khóa tính toán rõ ràng (ví dụ thapcam-49 "Số hoá ảnh này")
+    for cid, pat in CALC_SPECIFIC_RULES:
+        if pat.search(full_text):
+            if cid in ("c1", "c2", "c3", "c4", "c13") and not has_concrete_data:
+                continue
+            return "calc", [cid]
+
+    return "theory", []
 
 # (chương, trọng số, regex)
 R = [
@@ -319,16 +541,26 @@ def main():
         for x in g:
             chapter[x] = ch
 
+    calc_info = {i: classify_calc(Q[i]) for i in order}
+    for g in groups:  # cả nhóm trùng dùng chung category và calcTopics của câu đại diện
+        rep = rep_of[g[0]]
+        for x in g:
+            calc_info[x] = calc_info[rep]
+
     calc_fallback = [
-        (("c1", "c2", "c3", "c4", "c9"), "ch3"),
+        (("c1", "c2", "c3", "c4", "c9", "c15", "c18"), "ch3"),
         (("c5", "c6", "c7", "c8", "c12"), "ch4"),
-        (("c10",), "ch5"),
-        (("c13",), "ch6"),
+        (("c10", "c17"), "ch5"),
+        (("c13", "c19"), "ch6"),
+        (("c16",), "ch7"),
     ]
     for i in order:
+        cat, ctopics = calc_info[i]
+        by_id[i]["category"] = cat
+        by_id[i]["calcTopics"] = list(ctopics)
         ch = chapter[i]
         if not ch:
-            ch = next((t for cs, t in calc_fallback if any(c in by_id[i]["calcTopics"] for c in cs)), "ch1")
+            ch = next((t for cs, t in calc_fallback if any(c in ctopics for c in cs)), "ch1")
         by_id[i]["theoryTopics"] = [ch]
         by_id[i]["dedupSkip"] = i in rep_of and rep_of[i] != i
 
@@ -336,12 +568,18 @@ def main():
         json.dump(tags, f, ensure_ascii=False, indent=2)
 
     cnt = collections.Counter()
+    calc_cnt = collections.Counter()
     for i in order:
         v = by_id[i]
-        if v["category"] == "theory" and not v["dedupSkip"] and not v["hasImageOptions"]:
+        if v["dedupSkip"] or v["hasImageOptions"]:
+            continue
+        if v["category"] == "theory":
             cnt[v["theoryTopics"][0]] += 1
+        elif v["category"] == "calc":
+            calc_cnt[v["calcTopics"][0] if v["calcTopics"] else "EMPTY"] += 1
     print(f"nhóm trùng: {len(groups)}, câu bị ẩn do trùng: {sum(len(g) - 1 for g in groups)}")
     print("câu lý thuyết (không trùng) theo chương:", dict(sorted(cnt.items())))
+    print("câu tính toán (không trùng) theo chủ đề:", dict(sorted(calc_cnt.items(), key=lambda kv: int(kv[0][1:]) if kv[0].startswith("c") and kv[0][1:].isdigit() else 999)))
 
 
 if __name__ == "__main__":

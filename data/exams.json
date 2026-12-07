@@ -1859,7 +1859,8 @@
           "type": "open",
           "answerText": "Parity bits",
           "id": "de03-18",
-          "num": 18
+          "num": 18,
+          "explanation": "Kiểm tra chẵn theo chiều dọc (LRC): đếm số bit 1 trên từng hàng (Parity) và từng cột (LRC); tổng số bit 1 phải là số chẵn, nếu lẻ thì khối dữ liệu có lỗi."
         },
         {
           "question": "Đối tượng chính mà mạng máy tính truyền tải là gì?",
@@ -3921,7 +3922,8 @@
           "type": "open",
           "answerText": "Frame 1: số 5 đầu tiên, vậy lấy 5 khung là 5 – 2 – 3 – 4 – 6\nFrame 2: tiếp theo là số 8, lấy 8 khung là 8 – 1 – 8 – 9 – 0 – 1 – 2 – 3\nFrame 3: tiếp theo lấy 2 khung là 2 – 3\nFrame 4: cuối cùng lấy 5 khung là 5 – 9 – 0 – 1 – 2",
           "id": "de04-111",
-          "num": 111
+          "num": 111,
+          "explanation": "Đọc ký tự đầu làm độ dài khung (tính cả chính nó): khung 1 dài 5 (5-2-3-4-6), khung 2 dài 8 (8-1-8-9-0-1-2-3), khung 3 dài 2 (2-3), khung 4 dài 5 (5-9-0-1-2) → tổng 4 khung."
         },
         {
           "question": "Trong phương pháp định khung sử dụng byte làm cờ và các byte độn, với đoạn dữ liệu gốc như bên dưới, thì đoạn dữ liệu chuyển lên kênh truyền sẽ là gì?",
@@ -3931,7 +3933,8 @@
           "type": "open",
           "answerText": "Cứ có 1 ESC thì chèn thêm 1 ESC, có 1 FLAG thì chèn ESC vào trước FLAG\n=> A B ESC ESC ESC ESC ESC FLAG B",
           "id": "de04-112",
-          "num": 112
+          "num": 112,
+          "explanation": "Byte stuffing: mỗi byte ESC trong dữ liệu chèn thêm 1 ESC (→ ESC ESC), mỗi byte FLAG chèn ESC phía trước (→ ESC FLAG) → A B ESC ESC ESC ESC ESC FLAG B."
         },
         {
           "question": "Trong phương pháp định khung sử dụng cờ bắt đầu & kết thúc cùng với các bit độn, mẫu bit đặc biệt để làm cờ là 01111110, với đoạn dữ liệu gốc là",
@@ -3939,7 +3942,8 @@
           "type": "open",
           "answerText": "110011111111100111000111111111000000, thì đoạn dữ liệu chuyển lênh kênh truyền sẽ là gì?\nCứ có 5 bit 1 liên tục thì chèn bit 0 vào sau\n=> 11001111101111001110001111101111000000",
           "id": "de04-113",
-          "num": 113
+          "num": 113,
+          "explanation": "Bit stuffing (cờ 01111110): cứ sau 5 bit 1 liên tiếp chèn thêm 1 bit 0 → 11001111101111001110001111101111000000."
         },
         {
           "question": "Với khung dữ liệu được xếp theo một khối như bảng bên dưới, sử dụng kiểm tra lẻ kết hợp với kiểm tra thêm theo chiều dọc (Longitudinal Redundancy Check or Checksum), bạn hãy cho biết giá trị của các bit chắn lẽ (Parity bits, màu xanh) và các bit LRC (LRC bits: màu vàng)? P47",
@@ -3949,7 +3953,8 @@
           "type": "open",
           "answerText": "Parity bits : hàng dọc / LRC bits : hàng ngang\nLRC luôn nhiều bit hơn Parity\nHướng dẫn điền:\nBước 1: Kiểm tra lẻ => Số lượng bit 1 phải là lẻ\nBước 2: Điền theo hàng ngang:\nDòng 1: số lượng bit 1 là 4, là số chẵn => điền bit 1\nDòng 2: 6 bit 1 => điền bit 1\nDòng 3: 8 bit 1 => điền bit 1\nDòng 4: 0 bit 1 => điền bit 1\nDòng 5: 4 bit 1 => điền bit 1\nDòng 6: 5 bit 1 => điền bit 0\nDòng 7: 7 bit 1 => điền bit 0\nDòng 8: 7 bit 1 => điền bit 0\nVậy Parity bits: 1 1 1 1 1 0 0 0 ( hàng dọc )\nBước 3: Điền theo cột:\nCột 1: 6 bit 1 => điền bit 1\n…\nCột 8: 6 bit 1 => điền bit 1\nCột 9 (tính cả cột Parity bits): 5 bit 1 => điền bit 0\nVậy LRC bits: 1 1 0 0 1 1 0 1 0 (hàng ngang)",
           "id": "de04-114",
-          "num": 114
+          "num": 114,
+          "explanation": "Kiểm tra lẻ (odd parity): mỗi hàng thêm bit Parity sao cho tổng số bit 1 là lẻ (1 1 1 1 1 0 0 0); mỗi cột (gồm cả cột Parity) thêm bit LRC sao cho tổng bit 1 là lẻ (1 1 0 0 1 1 0 1 0)."
         },
         {
           "question": "Giả sử hệ thống sử dụng phương pháp Kiểm tra phần dư tuần hoàn (Cycle Redundancy Check) để phát hiện và xử lý lỗi. Thông điệp cần truyền đi là M=1010001101, giá trị P=110101. Hãy cho biết dữ truyền đi (T) sau khi đã thêm chuỗi kiểm tra khung (F) là gì?",
@@ -3957,13 +3962,14 @@
           "type": "open",
           "answerText": "P có 6 bit -> F có 5 bit -> r = 5\nM * 2^5 = 1010001101 00000\nF = (M * 2^5 ) % P = 1010001101 00000 % 110101 = 01110\nT = MF = 1010001101 01110",
           "id": "de04-115",
-          "num": 115
+          "num": 115,
+          "explanation": "P = 110101 (6 bit) → r = 5. Chia XOR: (M × 2⁵) mod P = 101000110100000 mod 110101 = 01110 (F) → T = MF = 101000110101110."
         },
         {
           "question": "Cho một giao thức cửa sổ trượt sử dụng 4 bits để đánh số thứ tự các vị trí trên cửa sổ. Vùng bộ nhớ đệm của bên nhận có thể chứa được 4 khung, Hãy trả lời các câu hỏi sau:\n(a) Cửa sổ trượt sẽ được chia thành bao nhiêu vị trí (khung)? Liệt kê các vị trí?\n(b) Hỏi kích thước của cửa sổ trượt trong trường hợp này là bao nhiêu?",
           "images": [],
           "type": "open",
-          "explanation": "",
+          "explanation": "a) Dùng 4 bit đánh số → 2⁴ = 16 vị trí (0–15). b) Bộ đệm bên nhận chỉ chứa được 4 khung → kích thước cửa sổ trượt = 4.",
           "id": "de04-116",
           "num": 116,
           "answerText": "a) 2^4 = 16 vị trí, số thứ tự 0–15.\nb) Bộ đệm chỉ chứa 4 khung → kích thước cửa sổ = 4."
@@ -3974,7 +3980,8 @@
           "type": "open",
           "answerText": "Nhận khung số 3, 4, 5, gởi báo nhận về bên gửi, di chuyển cửa sổ để chứa số 6.\n-------------------------------------------\nChương 5: MẠNG NỘI BỘ & LỚP CON ĐIỀU KHIỂN TRUY CẬP",
           "id": "de04-117",
-          "num": 117
+          "num": 117,
+          "explanation": "3 bit → 8 vị trí (0–7), kích thước cửa sổ = 4. Đang chứa 3,4,5,6; nhận đúng thứ tự khung 3,4,5 → gửi ACK và trượt cửa sổ tiến 3 vị trí (mod 8) thành 6,7,0,1."
         },
         {
           "question": "\"Dịch vụ không nối kết không báo nhận\" được sử dụng trong?",
@@ -13799,7 +13806,8 @@
             "Đề 04 - Câu 193",
             "Đề 09 - Câu 4",
             "Thập cẩm - Câu 143"
-          ]
+          ],
+          "explanation": "Theo hình kịch bản TCP: SEQ mới = SEQ trước + số byte dữ liệu đã gửi = 2048."
         },
         {
           "question": "Hàm cơ sở nào sau đây không thuộc dịch vụ không kết nối?",
@@ -14283,7 +14291,8 @@
           "type": "open",
           "answerText": "===15552",
           "id": "thapcam-49",
-          "num": 49
+          "num": 49,
+          "explanation": "Ảnh màu 72×72 điểm ảnh, mỗi điểm ảnh 3 byte → 72 × 72 × 3 = 15.552 byte."
         },
         {
           "question": "Hphần header ảo của gói UDP chưa?",
@@ -14354,7 +14363,8 @@
           "duplicates": [
             "Đề 04 - Câu 8",
             "Đề 07 - Câu 12"
-          ]
+          ],
+          "explanation": "Tốc độ 1 slot = 1,536 Mbps / 12 = 128 kbps = 128.000 bps → T_truyền = 320.000 / 128.000 = 2,5 s; cộng 0,5 s thiết lập kết nối = 3 s."
         },
         {
           "question": "Phát biểu nào sau đây KHÔNG ĐÚNG về mạng chuyển gói (Packet Passing Network)?",
@@ -14656,7 +14666,8 @@
           "num": 82,
           "duplicates": [
             "Đề 07 - Câu 31"
-          ]
+          ],
+          "explanation": "Tổng số điểm ảnh = 72 × 72 = 5.184 pixel → dung lượng = 5.184 × 3 = 15.552 byte."
         },
         {
           "question": "Khi sử dụng tín hiệu tuần tự để mã hóa đường truyền, ta có thể sử dụng kỹ thuật biến điệu nào sau đây?",
@@ -14690,7 +14701,8 @@
           "duplicates": [
             "Đề 07 - Câu 39",
             "Thập cẩm - Câu 90"
-          ]
+          ],
+          "explanation": "Bộ mã ASCII chuẩn dùng 7 bit → mã hóa được 2⁷ = 128 ký tự (0–127)."
         },
         {
           "question": "Loại cáp nào sau đây sử dụng đầu nối RJ45?",
@@ -14822,7 +14834,8 @@
           "num": 96,
           "duplicates": [
             "Đề 04 - Câu 88"
-          ]
+          ],
+          "explanation": "3 bit → số thứ tự 0–7, kích thước cửa sổ = 4. Đang chứa 2,3,4,5; nhận khung 2 đúng thứ tự → gửi ACK và trượt cửa sổ tiến 1 vị trí thành 3,4,5,6."
         },
         {
           "question": "“Nếu một khung bị sai thì ta không xác định được các khung tiếp theo\" đề cập đến hạn chế của phương pháp định khung nào?",
@@ -15075,7 +15088,8 @@
           "num": 118,
           "duplicates": [
             "Đề 07 - Câu 56"
-          ]
+          ],
+          "explanation": "Mặt nạ 255.255.240.0 (/20, bước nhảy 16 ở octet thứ 3): 20 AND 240 = 16 → thuộc mạng con 10.1.16.0/20."
         },
         {
           "question": "Giao thức IP hoạt động ở tầng nào trong mô hình OSI?",
@@ -15134,7 +15148,8 @@
           "num": 123,
           "duplicates": [
             "Đề 07 - Câu 61"
-          ]
+          ],
+          "explanation": "Theo chuẩn phân lớp hoàn toàn (classful, bỏ subnet toàn 0 và toàn 1): số mạng con dùng được = 2³ − 2 = 6."
         },
         {
           "question": "Theo chuẩn phân lớp mạng hoàn toàn nếu ta cần 5 mạng con, thì ta sẽ sử dụng?",
@@ -15145,7 +15160,8 @@
           "num": 124,
           "duplicates": [
             "Đề 07 - Câu 62"
-          ]
+          ],
+          "explanation": "Theo chuẩn phân lớp hoàn toàn (classful): cần 2ⁿ − 2 ≥ 5 → chọn n = 3 (2³ − 2 = 6 ≥ 5) → mượn 3 bit."
         },
         {
           "question": "Theo phương pháp vạch đường liên miền không phân lớp, đia chi IP được viết dưới dạng X.X.X.X/Y, trong đó Y có ý nghĩa là?",
@@ -15165,7 +15181,8 @@
           "type": "open",
           "answerText": "Tổ chức một mạng có tối đa 2 host",
           "id": "thapcam-126",
-          "num": 126
+          "num": 126,
+          "explanation": "/30 còn 32 − 30 = 2 bit host → tối đa 2² − 2 = 2 địa chỉ host sử dụng được."
         },
         {
           "question": "Địa chỉ IP thuộc lớp B, luôn có 02 bit đầu tiên là?",
@@ -15230,7 +15247,8 @@
           "duplicates": [
             "Đề 07 - Câu 68",
             "Đề 09 - Câu 44"
-          ]
+          ],
+          "explanation": "/29 có bước nhảy 2^(32−29) = 8 → mạng 202.168.41.160/29 gồm .160–.167 → 202.168.41.168 thuộc mạng con kế tiếp."
         },
         {
           "question": "Khi cài đặt giao thức IP cho một máy tính, thì máy tính đó mặc nhiên sẽ được gián địa chỉ IP?",
@@ -15398,7 +15416,8 @@
             "Đề 04 - Câu 193",
             "Đề 09 - Câu 4",
             "Thập cẩm - Câu 10"
-          ]
+          ],
+          "explanation": "Theo hình kịch bản TCP: SEQ mới = SEQ trước + số byte dữ liệu đã gửi = 2048."
         },
         {
           "question": "Hàm cơ sở nào sau đây không thuộc dịch vụ không kết nối?",

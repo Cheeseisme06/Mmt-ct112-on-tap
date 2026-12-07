@@ -624,6 +624,16 @@ body.study-mode #main {
   font-size: 0.8rem;
 }
 
+#studyResetBtn {
+  padding: 0.4rem 0.78rem;
+  font-size: 0.8rem;
+}
+
+#studyResetBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 #studyAllToggle.active {
   background: var(--accent-yellow);
   color: var(--on-accent);
