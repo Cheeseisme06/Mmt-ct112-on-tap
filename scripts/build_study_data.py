@@ -405,6 +405,15 @@ def build_study_calc():
   <li><code>λ = c · T = 3 × 10<sup>8</sup> × 2 × 10<sup>−9</sup> = 0,6 m</code></li>
 </ul>
 <div class="tip-box"><strong>Lưu ý:</strong> Luôn đổi đơn vị thời gian (ms, μs, ns) về giây (s) trước khi tính.</div>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Bậc thang đổi đơn vị ngược nhau (mỗi bậc ×10<sup>3</sup>):</strong> <code>1 s ↔ 1 Hz</code>, <code>1 ms (10<sup>−3</sup> s) ↔ 1 kHz (10<sup>3</sup> Hz)</code>, <code>1 μs (10<sup>−6</sup> s) ↔ 1 MHz (10<sup>6</sup> Hz)</code>, <code>1 ns (10<sup>−9</sup> s) ↔ 1 GHz (10<sup>9</sup> Hz)</code>. Nhờ đó <code>T = 2 ns</code> thì nhẩm ngay <code>f = 1/2 GHz = 0,5 GHz = 500 MHz</code> mà không cần bấm lũy thừa.</li>
+    <li><strong>Mẹo tính nhanh bước sóng:</strong> Với sóng điện từ trong chân không/không khí (<code>c = 3 × 10<sup>8</sup> m/s</code>), lấy <code>λ (m) = 300 / f (MHz)</code>. Ví dụ <code>f = 500 MHz ⇒ λ = 300 / 500 = 0,6 m</code>.</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Trong cáp đồng/cáp quang vận tốc lan truyền thường là <code>v ≈ 2 × 10<sup>8</sup> m/s</code> (nhỏ hơn <code>c</code>); đọc kỹ đề xem cho <code>c</code> hay <code>v</code>.</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Forouzan — Data Communications and Networking, Ch. 3 (Data and Signals).</p>
+</div>
 </section>""",
         },
         {
@@ -422,6 +431,15 @@ def build_study_calc():
 <ul>
   <li><code>W = 3400 − 300 = 3100 Hz</code></li>
 </ul>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Bậc thang đơn vị tần số:</strong> Đưa cả <code>f<sub>1</sub></code> và <code>f<sub>2</sub></code> về <em>cùng một đơn vị</em> (<code>Hz → kHz → MHz → GHz</code>, mỗi bậc chia <code>10<sup>3</sup></code>) rồi mới trừ: <code>W = f<sub>max</sub> − f<sub>min</sub></code>.</li>
+    <li><strong>Mẹo kiểm tra nhanh:</strong> Băng thông tương tự (Hz) luôn dương và nhỏ hơn hoặc bằng <code>f<sub>2</sub></code>; với tín hiệu băng cơ sở (baseband, <code>f<sub>1</sub> = 0</code>) thì <code>W = f<sub>2</sub></code>.</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Đừng nhầm <em>băng thông tương tự</em> (đơn vị <code>Hz</code>, khoảng tần số) với <em>băng thông số / tốc độ truyền</em> (đơn vị <code>bps</code>, số bit/giây).</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Forouzan — Data Communications and Networking, Ch. 3; Tanenbaum — Computer Networks, Ch. 2.</p>
+</div>
 </section>""",
         },
         {
@@ -439,6 +457,15 @@ def build_study_calc():
 <ul>
   <li><code>A = 10 · log<sub>10</sub>(100 / 1) = 10 × 2 = 20 dB</code></li>
 </ul>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Quy tắc nhẩm nhanh không cần máy tính:</strong> <code>+3 dB ≈ gấp 2 lần công suất</code> (<code>−3 dB ≈ giảm một nửa</code>); <code>+10 dB = gấp 10 lần</code>; <code>+20 dB = gấp 100 lần</code>; <code>+30 dB = gấp 1000 lần</code>. Ví dụ mất <code>13 dB = 10 dB + 3 dB</code> ⇒ công suất giảm <code>10 × 2 = 20 lần</code>.</li>
+    <li><strong>Phân biệt công suất vs điện áp:</strong> Công suất dùng <code>10 · log<sub>10</sub>(P<sub>in</sub> / P<sub>out</sub>)</code>, còn biên độ/điện áp dùng <code>20 · log<sub>10</sub>(V<sub>in</sub> / V<sub>out</sub>)</code> (vì <code>P ∝ V<sup>2</sup></code>).</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Chú ý quy ước dấu — một số sách (như Forouzan) viết <code>dB = 10 · log<sub>10</sub>(P<sub>out</sub> / P<sub>in</sub>)</code> nên suy hao mang dấu âm (<code>−20 dB</code>), còn bài tập CT112 viết <code>A = 10 · log<sub>10</sub>(P<sub>in</sub> / P<sub>out</sub>)</code> nên suy hao mang dấu dương (<code>+20 dB</code>).</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Forouzan — Data Communications and Networking, Ch. 3 (Transmission Impairment).</p>
+</div>
 </section>""",
         },
         {
@@ -466,6 +493,15 @@ def build_study_calc():
 <ul>
   <li><code>D = 1200 × 4 = 4800 bps</code></li>
 </ul>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Bảng tra nhanh số mức tín hiệu <code>M = 2<sup>n</sup></code>:</strong> <code>M = 2 → n = 1</code>; <code>M = 4 → n = 2</code>; <code>M = 8 → n = 3</code>; <code>M = 16 → n = 4</code>; <code>M = 64 → n = 6</code>; <code>M = 256 → n = 8</code> bit/baud.</li>
+    <li><strong>Hình dung trực quan:</strong> Coi <em>Baud rate (R)</em> là số "xe tải" (xung tín hiệu) chạy qua trong 1 giây, còn <em>n</em> là số bit mỗi xe chở được ⇒ tổng số bit/giây <code>D = n × R</code>.</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> <code>D ≥ R</code> luôn đúng khi mỗi mức mang ≥ 1 bit (<code>M ≥ 2</code>). Nếu tính ra Baud rate lớn hơn Bit rate khi <code>M &gt; 2</code> là đã nhân/chia ngược công thức.</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Forouzan — Data Communications and Networking, Ch. 4; Tanenbaum — Computer Networks, Ch. 2.</p>
+</div>
 </section>""",
         },
         {
@@ -484,6 +520,15 @@ def build_study_calc():
   <li><strong>Dùng parity chẵn:</strong> Số bit 1 đã là 4 (chẵn) → ghép <code>p = 0</code> → Khung truyền: <code>11100010</code>.</li>
   <li><strong>Dùng parity lẻ:</strong> Số bit 1 là 4 (chẵn) → ghép <code>p = 1</code> → Khung truyền: <code>11100011</code>.</li>
 </ul>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Mẹo tính bằng phép XOR:</strong> <code>p<sub>chẵn</sub> = XOR tất cả các bit dữ liệu</code> (cứ hai bit <code>1</code> triệt tiêu nhau thành <code>0</code>); còn <code>p<sub>lẻ</sub> = NOT(p<sub>chẵn</sub>)</code>.</li>
+    <li><strong>Kiểm tra nhanh kết quả:</strong> Sau khi ghép <code>p</code>, đếm lại toàn bộ khung truyền — parity chẵn phải có số bit <code>1</code> chia hết cho 2; parity lẻ phải chia 2 dư 1.</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Parity 1 bit chỉ phát hiện được <em>số lẻ</em> bit lỗi (1, 3, 5… bit bị đảo); nếu có 2 bit cùng bị lỗi, tổng số bit 1 giữ nguyên tính chẵn/lẻ nên không phát hiện được.</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Forouzan — Data Communications and Networking, Ch. 10 (Error Detection and Correction).</p>
+</div>
 </section>""",
         },
         {
@@ -508,6 +553,15 @@ def build_study_calc():
   </tbody>
 </table></div>
 <p><strong>Bước 2:</strong> Cộng số bit 1 theo từng cột (chẵn → 0, lẻ → 1) → Kết quả: <code>LRC = 0011000</code>.</p>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Cách tính nhanh bằng XOR từng hàng:</strong> Không cần kẻ bảng lớn — chỉ cần XOR hai chuỗi đầu rồi lấy kết quả XOR tiếp chuỗi thứ ba: <code>(1001101 ⊕ 1100110) = 0101011</code>; <code>0101011 ⊕ 0110011 = 0011000</code>.</li>
+    <li><strong>Kiểm tra nhanh:</strong> XOR tất cả các hàng dữ liệu <em>cùng với</em> chuỗi LRC vừa tìm được bắt buộc phải ra toàn bộ bit <code>0</code> (<code>0000000</code>).</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> LRC không phát hiện được lỗi khi 2 bit ở <em>cùng một vị trí cột</em> của hai hàng khác nhau cùng bị đảo (tổng cột vẫn chẵn).</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Forouzan — Data Communications and Networking, Ch. 10 (Two-Dimensional Parity / LRC).</p>
+</div>
 </section>""",
         },
         {
@@ -537,6 +591,15 @@ def build_study_calc():
   <li>Gặp <code>B</code> → giữ nguyên.</li>
 </ol>
 <p>Kết quả sau nhồi byte: <code>A ESC ESC ESC FLAG B</code>.</p>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Quy tắc trực quan cho Bit stuffing (HDLC):</strong> Quét từ trái sang phải, đếm liên tiếp bit <code>1</code> — cứ chạm mốc <strong>5 số 1 liên tiếp → chèn ngay 1 số 0</strong> rồi đặt lại bộ đếm về 0. Phía nhận làm ngược lại: cứ thấy 5 số 1 liên tiếp theo sau là <code>0</code> thì <em>xóa bỏ</em> số 0 đó (destuffing).</li>
+    <li><strong>Quy tắc cho Byte stuffing:</strong> Chỉ chèn <code>ESC</code> vào <em>ngay trước</em> mỗi byte đặc biệt (<code>FLAG</code> hoặc <code>ESC</code>) trong phần dữ liệu; không chèn trước các byte thường (<code>A</code>, <code>B</code>) và không nhồi hai cờ <code>FLAG</code> ở hai đầu khung.</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Chuỗi <code>111110</code> (đã có sẵn số 0 sau năm số 1) <em>vẫn phải</em> chèn thêm 1 số 0 thành <code>1111100</code>, nếu không phía nhận sẽ tưởng số 0 có sẵn là bit nhồi và xóa nhầm.</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Tanenbaum — Computer Networks, Ch. 3 (Framing); Forouzan — Ch. 11 (HDLC).</p>
+</div>
 </section>""",
         },
         {
@@ -570,6 +633,15 @@ def build_study_calc():
   <li>Khung truyền: <code>T = 101000110101110</code></li>
 </ul>
 <div class="tip-box"><strong>Lưu ý:</strong> Số bit của đa thức sinh <code>P</code> luôn bằng <code>r + 1</code>.</div>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Mẹo chia XOR không bao giờ sai:</strong> Luôn căn bit <code>1</code> đầu tiên của <code>P</code> thẳng hàng với bit <code>1</code> ngoài cùng bên trái hiện tại rồi XOR (giống nhau → <code>0</code>, khác nhau → <code>1</code>). Nếu bit đầu tiên là <code>0</code> thì <em>bỏ qua</em> (dịch sang phải tới bit <code>1</code> kế tiếp), không trừ theo kiểu số học thập phân.</li>
+    <li><strong>Đổi nhanh đa thức sang nhị phân:</strong> Bậc cao nhất của <code>G(x)</code> chính là <code>r</code>. Ví dụ <code>G(x) = x<sup>5</sup> + x<sup>4</sup> + x<sup>2</sup> + 1</code> → viết đủ từ <code>x<sup>5</sup></code> đến <code>x<sup>0</sup></code>: hệ số có mặt là <code>1</code>, thiếu là <code>0</code> ⇒ <code>P = 110101</code> (6 bit, <code>r = 5</code>).</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Phần dư <code>F</code> phải lấy đủ đúng <code>r</code> bit (nếu thiếu ở bên trái phải thêm số <code>0</code> vào đầu, ví dụ <code>1110</code> với <code>r = 5</code> phải viết là <code>01110</code>).</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Tanenbaum — Computer Networks, Ch. 3 (CRC); Kurose &amp; Ross — Ch. 6.</p>
+</div>
 </section>""",
         },
         {
@@ -596,6 +668,15 @@ def build_study_calc():
   <li><code>C = 3100 × log<sub>2</sub>(101) ≈ 3100 × 6,66 ≈ 20600 bps</code></li>
 </ul>
 <div class="tip-box"><strong>Cách chọn công thức:</strong> Nếu đề cho số mức tín hiệu <code>M</code> (kênh lý tưởng) → dùng <strong>Nyquist</strong>. Nếu đề cho tỉ số <code>S/N</code> (dB) và hỏi dung lượng kênh có nhiễu → dùng <strong>Shannon</strong>.</div>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Quy trình 2 bước cho Shannon khi đề cho dB:</strong> (1) Đổi <code>SNR<sub>dB</sub></code> sang tỉ số tuyến tính <code>S/N = 10<sup>(SNR<sub>dB</sub>/10)</sup></code> (nhẩm nhanh: <code>10 dB → 10</code>, <code>20 dB → 100</code>, <code>30 dB → 1000</code>); (2) Bấm <code>log<sub>2</sub>(1 + S/N) = ln(1 + S/N) / ln(2)</code> rồi nhân với <code>W</code> (Hz).</li>
+    <li><strong>Kết hợp cả hai định lý:</strong> Khi đề cho cả <code>W</code>, <code>SNR</code> và hỏi số mức tín hiệu tối đa <code>M</code> hợp lý, tính <code>C<sub>Shannon</sub></code> trước, sau đó cho <code>2W · log<sub>2</sub> M ≤ C<sub>Shannon</sub></code> để suy ra <code>M</code>.</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Lỗi phổ biến nhất là thay trực tiếp giá trị <code>SNR (dB)</code> vào <code>log<sub>2</sub>(1 + SNR)</code> mà quên đổi sang dạng tuyến tính <code>10<sup>(dB/10)</sup></code>.</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Tanenbaum — Computer Networks, Ch. 2 (Maximum Data Rate of a Channel); Forouzan — Ch. 3.</p>
+</div>
 </section>""",
         },
         {
@@ -614,6 +695,15 @@ def build_study_calc():
   <li><code>K</code> được chọn ngẫu nhiên trong <code>{0, 1, 2, 3}</code>.</li>
   <li>Nếu <code>K = 2</code> → thời gian chờ là <code>2 × 512 = 1024 bit-time</code>.</li>
 </ul>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Trực giác kích thước khung tối thiểu (CSMA/CD):</strong> Để phát hiện va chạm kịp lúc đang truyền, thời gian phát khung phải ≥ thời gian đi-về (<code>2 · T<sub>prop</sub></code>) ⇒ <code>L<sub>min</sub> / R ≥ 2 · d / v</code> ⇒ <strong><code>L<sub>min</sub> = 2 · d · R / v</code></strong>. Với Ethernet 10 Mbps chuẩn IEEE 802.3, <code>1 slot time = 512 bit-time = 51,2 μs</code>, tương ứng khung tối thiểu <code>64 byte (512 bit)</code>.</li>
+    <li><strong>Quy tắc giới hạn của Backoff:</strong> Khoảng chọn <code>K</code> tăng gấp đôi sau mỗi lần va chạm nhưng <em>dừng tăng</em> từ lần thứ 10 (<code>2<sup>10</sup> − 1 = 1023</code>); sau <strong>16 lần</strong> va chạm liên tiếp, trạm hủy khung và báo lỗi.</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Đừng quên <code>1 bit-time = 1 / R</code> (ví dụ ở 10 Mbps là <code>0,1 μs</code>, ở 100 Mbps là <code>0,01 μs</code>); luôn kiểm tra đề hỏi đơn vị <code>bit-time</code> hay <code>μs</code>.</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: IEEE 802.3 (CSMA/CD &amp; Truncated BEB); Kurose &amp; Ross — Computer Networking, Ch. 6.</p>
+</div>
 </section>""",
         },
         {
@@ -635,6 +725,15 @@ def build_study_calc():
 <ul>
   <li><code>E = (2700 × 0,8) / 3600 = 0,6 Erlang</code></li>
 </ul>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Trực giác đơn vị Erlang:</strong> <code>1 Erlang</code> = 1 kênh bị chiếm dụng liên tục 100% trong 1 giờ (<code>3600 giây</code>). Vì vậy chỉ cần tính <em>tổng thời gian chiếm kênh trong 1 giờ</em> (<code>T × N<sub>c</sub></code>) rồi chia cho <code>3600</code> (nếu <code>T</code> tính bằng phút thì chia cho <code>60</code>).</li>
+    <li><strong>Kiểm tra nhanh:</strong> Nếu chỉ có 1 kênh duy nhất thì lưu lượng thực tế không vượt quá <code>1 Erlang</code>; nếu kết quả là <code>6 Erlang</code> nghĩa là giờ cao điểm cần tương đương 6 kênh chạy hết công suất.</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Kiểm tra kỹ đơn vị của <code>T</code> (giây hay phút) và khoảng thời gian thống kê của <code>N<sub>c</sub></code> (số cuộc gọi trong 1 giờ hay trong 1 phút) trước khi chia cho <code>3600</code>.</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: ITU-T E.600 (Terms and Definitions of Traffic Engineering); Stallings — Data and Computer Communications.</p>
+</div>
 </section>""",
         },
         {
@@ -653,6 +752,15 @@ def build_study_calc():
   <li><strong>Selective Repeat (SR):</strong> Bên nhận có bộ đệm lưu các khung đến đúng thứ tự sau khung lỗi; bên gửi chỉ phát lại đúng khung bị lỗi.</li>
   <li><strong>Hiệu suất kênh (Stop-and-Wait):</strong> <code>U = T<sub>frame</sub> / (T<sub>frame</sub> + 2 · T<sub>prop</sub>) = 1 / (1 + 2a)</code> với <code>a = T<sub>prop</sub> / T<sub>frame</sub></code>.</li>
 </ul>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh</div>
+  <ul>
+    <li><strong>Tại sao GBN chỉ tối đa <code>2<sup>k</sup> − 1</code> còn SR là <code>2<sup>k−1</sup></code>?</strong> Với <code>k</code> bit số thứ tự (tổng <code>2<sup>k</sup></code> nhãn), nếu GBN dùng đủ <code>2<sup>k</sup></code> khung mà toàn bộ ACK bị mất, bên nhận không phân biệt được khung <code>0</code> mới hay khung <code>0</code> gửi lại. Tương tự, SR cần <code>W<sub>S</sub> + W<sub>R</sub> ≤ 2<sup>k</sup></code> nên chia đôi <code>W<sub>S</sub> = W<sub>R</sub> ≤ 2<sup>k−1</sup></code>.</li>
+    <li><strong>Mẹo tính nhanh hiệu suất Sliding Window:</strong> Với kích thước cửa sổ <code>W</code>, hiệu suất là <code>U = min(1, W / (1 + 2a))</code>. Muốn đạt hiệu suất 100% (<code>U = 1</code>) cần <code>W ≥ 1 + 2a</code>.</li>
+    <li><strong>⚠️ Bẫy hay gặp:</strong> Đề cho <code>k = 3 bit</code> ⇒ có <code>2<sup>3</sup> = 8</code> số thứ tự (<code>0…7</code>), nhưng cửa sổ GBN tối đa chỉ là <code>7</code> (không phải <code>8</code>) và SR tối đa là <code>4</code>.</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: Kurose &amp; Ross — Computer Networking, Ch. 3 (Pipelined Protocols); Tanenbaum — Ch. 3.</p>
+</div>
 </section>""",
         },
         {
@@ -674,6 +782,16 @@ def build_study_calc():
   <li><strong>Tìm mạng chung (Supernetting / Route Aggregation):</strong> Chuyển danh sách IP sang nhị phân, tìm tiền tố chung dài nhất (longest common prefix).</li>
 </ul>
 <div class="tip-box"><strong>Lưu ý:</strong> Địa chỉ đầu tiên của subnet là <strong>Network ID</strong>, địa chỉ cuối cùng là <strong>Broadcast</strong> — cả hai không gán cho host nên phải trừ 2.</div>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh (Phương pháp Block Size / Magic Number)</div>
+  <ol>
+    <li><strong>Tìm octet "nhạy cảm" (interesting octet):</strong> Là octet đầu tiên của Netmask khác <code>255</code> (ví dụ <code>/26 = 255.255.255.192</code> → octet thứ 4 là <code>192</code>).</li>
+    <li><strong>Tính bước nhảy (Block Size):</strong> <code>B = 256 − giá_trị_mask_octet</code>. Với <code>192</code>: <code>B = 256 − 192 = 64</code>.</li>
+    <li><strong>Liệt kê các subnet bằng bội số của <code>B</code>:</strong> <code>0, 64, 128, 192</code>. Ví dụ IP <code>192.168.1.135/26</code> nằm trong khoảng <code>[128, 191]</code> ⇒ <strong>Network ID</strong> = <code>.128</code>, <strong>Broadcast</strong> = <code>.191</code> (số kế tiếp trừ 1), <strong>Host khả dụng</strong> = <code>.129 – .190</code>. Không cần đổi sang nhị phân!</li>
+    <li><strong>⚠️ Bẫy hay gặp &amp; ngoại lệ chuẩn RFC:</strong> Công thức <code>2<sup>h</sup> − 2</code> áp dụng cho <code>/0</code> đến <code>/30</code>. Riêng <code>/31</code> (RFC 3021, liên kết point-to-point) dùng được cả <strong>2</strong> địa chỉ; <code>/32</code> (RFC 4632, host route) đại diện cho <strong>1</strong> host duy nhất.</li>
+  </ol>
+  <p class="alt-method-src">Nguồn đối chiếu: RFC 4632 (CIDR), RFC 3021 (/31 Point-to-Point); Kurose &amp; Ross — Ch. 4.</p>
+</div>
 </section>""",
         },
         {
@@ -711,6 +829,15 @@ def build_study_calc():
     <tr><td><strong>1. Physical</strong></td><td>Bit</td><td>Truyền dòng bit thô qua môi trường vật lý.</td></tr>
   </tbody>
 </table></div>
+<div class="alt-method-box">
+  <div class="alt-method-title">💡 Cách nhớ nhanh 7 tầng OSI &amp; mẹo loại trừ trắc nghiệm</div>
+  <ul>
+    <li><strong>Câu thần chú nhớ thứ tự từ tầng 1 → 7:</strong> <em>"<strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way"</em> (Physical → Data Link → Network → Transport → Session → Presentation → Application).</li>
+    <li><strong>Ghép nhanh Tầng ↔ Thiết bị ↔ Địa chỉ:</strong> Tầng 1 (Hub/Repeater, Bit) • Tầng 2 (Switch/Bridge, địa chỉ <code>MAC</code>, Frame) • Tầng 3 (Router, địa chỉ <code>IP</code>, Packet) • Tầng 4 (<code>Port</code> TCP/UDP, Segment).</li>
+    <li><strong>Mẹo phân biệt chiều Encapsulation vs Decapsulation:</strong> <em>Gửi đi</em> đi từ trên xuống (7 → 1, thêm Header ở mỗi tầng, riêng tầng 2 thêm cả Trailer/FCS); <em>nhận về</em> đi từ dưới lên (1 → 7, gỡ bỏ Header tương ứng).</li>
+  </ul>
+  <p class="alt-method-src">Nguồn đối chiếu: ISO/IEC 7498-1 (OSI Reference Model); Tanenbaum — Computer Networks, Ch. 1.</p>
+</div>
 </section>""",
         },
     ]

@@ -10139,7 +10139,7 @@
       "title": "Đề 09 (ảnh chụp Moodle)",
       "questions": [
         {
-          "question": "Trong giao thức cửa sổ trượt (Sliding Windows), cửa sổ gởi (Sending windows) dùng để làm gi?",
+          "question": "Trong giao thức cửa sổ trượt (Sliding Windows), cửa sổ gởi (Sending windows) dùng để làm gì?",
           "images": [
             "data/assets/images/de09_q001.jpeg"
           ],
@@ -10276,7 +10276,7 @@
           "num": 6
         },
         {
-          "question": "Phát biểu nao sau day la SAI khi đề cập đến Tang liên kết dữ liệu? Select one:",
+          "question": "Phát biểu nao sau day la SAI khi đề cập đến Tang liên kết dữ liệu?",
           "images": [
             "data/assets/images/de09_q007.jpeg"
           ],
@@ -10296,7 +10296,7 @@
           "num": 7
         },
         {
-          "question": "Thanh phần nào sau đây không thuộc đường biên mạng? Select one:",
+          "question": "Thanh phần nào sau đây không thuộc đường biên mạng?",
           "images": [
             "data/assets/images/de09_q008.jpeg"
           ],
@@ -10337,7 +10337,7 @@
           "num": 9
         },
         {
-          "question": "Bộ mã ASCII chuẩn có thể mã hóa được bao nhiêu ký tự? Select one: Ga 128 Ob. 65536 Oc 256 Oa 512",
+          "question": "Bộ mã ASCII chuẩn có thể mã hóa được bao nhiêu ký tự?",
           "images": [
             "data/assets/images/de09_q010.jpeg"
           ],
@@ -10400,7 +10400,7 @@
           "num": 12
         },
         {
-          "question": "\"Các bit \"1\" được mã hóa bằng một điện thế dương, sau đó đến một điện thế âm và tiếp tục như thế\" là định nghĩa của phương pháp mã hóa đường truyền? Select one:",
+          "question": "\"Các bit \"1\" được mã hóa bằng một điện thế dương, sau đó đến một điện thế âm và tiếp tục như thế\" là định nghĩa của phương pháp mã hóa đường truyền?",
           "images": [
             "data/assets/images/de09_q013.jpeg"
           ],
@@ -10423,7 +10423,7 @@
           "num": 13
         },
         {
-          "question": "*Mỗi bit “1” được thé hiện bằng một chuyển đổi từ điện thé khác không vẽ điện thé không. Giá trị của điện thé khác không đầu tiên là dương sau đó là âm và tiếp tục chuyển đổi qua lại như thế\" là định nghĩa của phương pháp mã hóa đường truyền? Select one:",
+          "question": "\"Mỗi bit “1” được thé hiện bằng một chuyển đổi từ điện thé khác không vẽ điện thé không. Giá trị của điện thé khác không đầu tiên là dương sau đó là âm và tiếp tục chuyển đổi qua lại như thế\" là định nghĩa của phương pháp mã hóa đường truyền?",
           "images": [
             "data/assets/images/de09_q014.jpeg"
           ],
@@ -10467,7 +10467,7 @@
           "num": 15
         },
         {
-          "question": "Mô hình TCP/IP gồm bao nhiêu tầng? Select one: Oas Ob 4 c7 Od 3",
+          "question": "Mô hình TCP/IP gồm bao nhiêu tầng?",
           "images": [
             "data/assets/images/de09_q016.jpeg"
           ],
@@ -10488,7 +10488,7 @@
           "num": 16
         },
         {
-          "question": "Địa chỉ quảng ba (Broadcast) của mang con 181.16.21.8/29 là gi?",
+          "question": "Địa chỉ quảng bá (Broadcast) của mạng con 181.16.21.8/29 là gì?",
           "images": [
             "data/assets/images/de09_q017.jpeg"
           ],
@@ -10574,7 +10574,7 @@
           "num": 20
         },
         {
-          "question": "Loại cáp nào sau day sử dụng đầu nối RJ45? Select one:",
+          "question": "Loại cáp nào sau day sử dụng đầu nối RJ45?",
           "images": [
             "data/assets/images/de09_q021.jpeg"
           ],
@@ -10635,7 +10635,7 @@
           "num": 23
         },
         {
-          "question": "*Mô ta những gi ma một thành phần mạng cung cấp cho các thanh phan khác muốn giao tiếp với nó\" Mệnh đề nay đề cập đến khái niệm nào? Select one:",
+          "question": "\"Mô tả những gì mà một thành phần mạng cung cấp cho các thành phần khác muốn giao tiếp với nó\". Mệnh đề này đề cập đến khái niệm nào?",
           "images": [
             "data/assets/images/de09_q024.jpeg"
           ],
@@ -10677,7 +10677,7 @@
           "num": 25
         },
         {
-          "question": "Loại cáp nào sau day sử dung ngoài trời kết nối các hệ thống mang của các tòa nhà lại với nhau? Select one:",
+          "question": "Loại cáp nào sau day sử dung ngoài trời kết nối các hệ thống mang của các tòa nhà lại với nhau?",
           "images": [
             "data/assets/images/de09_q026.jpeg"
           ],
@@ -10850,7 +10850,7 @@
           "num": 33
         },
         {
-          "question": "WAN viết tắt của cum từ nào? Select one:",
+          "question": "WAN viết tắt của cum từ nào?",
           "images": [
             "data/assets/images/de09_q034.jpeg"
           ],
@@ -10894,7 +10894,7 @@
           ]
         },
         {
-          "question": "Giao thức có ý nghĩa gi trong mang may tinh? Select one:",
+          "question": "Giao thức có ý nghĩa gì trong mạng máy tính?",
           "images": [
             "data/assets/images/de09_q036.jpeg"
           ],
@@ -11046,7 +11046,7 @@
           ]
         },
         {
-          "question": "Mệnh đề bao dưới đây không đề cập đến mạng đường trục (Network Core)? Select one:",
+          "question": "Mệnh đề bao dưới đây không đề cập đến mạng đường trục (Network Core)?",
           "images": [
             "data/assets/images/de09_q043.jpeg"
           ],
@@ -11116,7 +11116,7 @@
           "num": 45
         },
         {
-          "question": "*Nếu một khung bị sai thi ta không xác định được các khung tiếp theo\", mệnh đề mày thể hiện khuyết điểm của phương pháp định khung nào?",
+          "question": "\"Nếu một khung bị sai thi ta không xác định được các khung tiếp theo\", mệnh đề mày thể hiện khuyết điểm của phương pháp định khung nào?",
           "images": [
             "data/assets/images/de09_q046.jpeg"
           ],
@@ -11160,7 +11160,7 @@
           ]
         },
         {
-          "question": "Loại cáp nào sau đây sử dụng các đầu nối ST, SC và LC? Select one:",
+          "question": "Loại cáp nào sau đây sử dụng các đầu nối ST, SC và LC?",
           "images": [
             "data/assets/images/de09_q048.jpeg"
           ],
@@ -11222,7 +11222,7 @@
           "num": 50
         },
         {
-          "question": "Mang điện thoại hoạt động theo cơ chế chuyển gói? Select one:",
+          "question": "Mang điện thoại hoạt động theo cơ chế chuyển gói?",
           "images": [
             "data/assets/images/de09_q051.jpeg"
           ],
@@ -11308,7 +11308,7 @@
           ]
         },
         {
-          "question": "Xử lý lỗi trên đường truyền vật lý được thực hiện ở tầng nào trong mô hình Osi? Select one:",
+          "question": "Xử lý lỗi trên đường truyền vật lý được thực hiện ở tầng nào trong mô hình Osi?",
           "images": [
             "data/assets/images/de09_q055.jpeg"
           ],
@@ -11394,7 +11394,7 @@
           "num": 58
         },
         {
-          "question": "*Một nút phải tiếp tục nhận dữ liệu sau khi đã gởi đi yêu cầu giải phóng nối kết, cho đến khi nhận được chấp thuận hủy bỏ nối kết của bên đối tác\", mệnh đề nay đề cập đến phương pháp giải phòng kết nối nao ở tầng vận chuyển?",
+          "question": "\"Một nút phải tiếp tục nhận dữ liệu sau khi đã gởi đi yêu cầu giải phóng nối kết, cho đến khi nhận được chấp thuận hủy bỏ nối kết của bên đối tác\", mệnh đề nay đề cập đến phương pháp giải phòng kết nối nao ở tầng vận chuyển?",
           "images": [
             "data/assets/images/de09_q059.jpeg"
           ],
@@ -11438,7 +11438,7 @@
           ]
         },
         {
-          "question": "*Người nhận gởi thông tin về cho người gởi cho phép người gởi gởi thêm dữ liệu, cũng như báo với người gởi những gi mà người nhận đang làm\", mệnh đề này đề cập đến tiếp cận điều khiển luồng dựa trên",
+          "question": "\"Người nhận gởi thông tin về cho người gởi cho phép người gởi gởi thêm dữ liệu, cũng như báo với người gởi những gì mà người nhận đang làm\", mệnh đề này đề cập đến tiếp cận điều khiển luồng dựa trên:",
           "images": [
             "data/assets/images/de09_q061.jpeg"
           ],
@@ -11462,7 +11462,7 @@
           ]
         },
         {
-          "question": "———S ess \"Điện thế mức 0 để thé hiện bit 0 và điện thé khác không Vo thể hiện bit \"1“' là định nghĩa của phương pháp mã hóa đường truyền? Select one:",
+          "question": "———S ess \"Điện thế mức 0 để thé hiện bit 0 và điện thé khác không Vo thể hiện bit \"1“' là định nghĩa của phương pháp mã hóa đường truyền?",
           "images": [
             "data/assets/images/de09_q062.jpeg"
           ],
@@ -11483,7 +11483,7 @@
           "num": 62
         },
         {
-          "question": "*Mỗi máy tính được nối vào một thiết bi tập trung thông qua một liên kết riêng\", mệnh đề nay đề cập đến hình trang mang? Select one:",
+          "question": "\"Mỗi máy tính được nối vào một thiết bi tập trung thông qua một liên kết riêng\", mệnh đề nay đề cập đến hình trang mang?",
           "images": [
             "data/assets/images/de09_q063.jpeg"
           ],
@@ -11504,7 +11504,7 @@
           "num": 63
         },
         {
-          "question": "*Nếu đường truyền bận, đợi trong một khoảng thời gian ngẫu nhiên rồi tiếp tục nghe lại đường truyền\", mệnh đề nay đề cập tới phương pháp trì hoãn gởi khung nao khi đường truyền ban?",
+          "question": "\"Nếu đường truyền bận, đợi trong một khoảng thời gian ngẫu nhiên rồi tiếp tục nghe lại đường truyền\", mệnh đề nay đề cập tới phương pháp trì hoãn gởi khung nao khi đường truyền ban?",
           "images": [
             "data/assets/images/de09_q064.jpeg"
           ],
@@ -11547,7 +11547,7 @@
           "num": 65
         },
         {
-          "question": "Phân loại mạng máy tinh nào không theo phạm vị địa lý? Select one:",
+          "question": "Phân loại mạng máy tinh nào không theo phạm vị địa lý?",
           "images": [
             "data/assets/images/de09_q066.jpeg"
           ],
@@ -11592,7 +11592,7 @@
           ]
         },
         {
-          "question": "Bộ mã ANSI có thé mã hóa được bao nhiêu ký tự? Select one:",
+          "question": "Bộ mã ANSI có thé mã hóa được bao nhiêu ký tự?",
           "images": [
             "data/assets/images/de09_q068.jpeg"
           ],
@@ -11656,7 +11656,7 @@
           "num": 70
         },
         {
-          "question": "Trong thực tế hiện nay người ta thường sử dụng hình thái mạng dang? Select one:",
+          "question": "Trong thực tế hiện nay người ta thường sử dụng hình thái mạng dang?",
           "images": [
             "data/assets/images/de09_q071.jpeg"
           ],
@@ -11677,7 +11677,7 @@
           "num": 71
         },
         {
-          "question": "Mã Morse có thé được xem như là bộ mã nhị phân? Select one:",
+          "question": "Mã Morse có thé được xem như là bộ mã nhị phân?",
           "images": [
             "data/assets/images/de09_q072.jpeg"
           ],
@@ -11719,7 +11719,7 @@
           "num": 73
         },
         {
-          "question": "Mô hình OSI gồm bao nhiêu tầng? Select one: Oas Ob 6 Oc 5 @a7",
+          "question": "Mô hình OSI gồm bao nhiêu tầng?",
           "images": [
             "data/assets/images/de09_q074.jpeg"
           ],
@@ -11833,7 +11833,7 @@
           ]
         },
         {
-          "question": "Số hóa dữ liệu là gì? ‘Select one:",
+          "question": "Số hóa dữ liệu là gì? ‘",
           "images": [
             "data/assets/images/de09_q079.jpeg"
           ],
@@ -12115,7 +12115,7 @@
           ]
         },
         {
-          "question": "Chuẩn mang Ethernet 10BaseT cho phép kết nối hai may tinh có khoảng cách xa nhất là? Select one:",
+          "question": "Chuẩn mang Ethernet 10BaseT cho phép kết nối hai may tinh có khoảng cách xa nhất là?",
           "images": [
             "data/assets/images/de09_q092.jpeg"
           ],
@@ -12136,7 +12136,7 @@
           "num": 92
         },
         {
-          "question": "Khái niệm giao thông (traffic) của kênh truyền được hiểu như thé nào? Select one:",
+          "question": "Khái niệm giao thông (traffic) của kênh truyền được hiểu như thé nào?",
           "images": [
             "data/assets/images/de09_q093.jpeg"
           ],
@@ -12286,7 +12286,7 @@
           ]
         },
         {
-          "question": "Mã More sử dụng hai tin hiệu TIC va TE để mã hóa dữ liệu như thế nao? Select one:",
+          "question": "Mã More sử dụng hai tin hiệu TIC va TE để mã hóa dữ liệu như thế nao?",
           "images": [
             "data/assets/images/de09_q100.jpeg"
           ],
@@ -12329,7 +12329,7 @@
           "num": 1
         },
         {
-          "question": "Giao thức định tuyến nào sau đây sử dụng số ệu mà theo mặc định, ít nhất bị ảnh hưở li ng một phần bởi băng thông liên kết? (Chọn hai câu trả lời.)",
+          "question": "Giao thức định tuyến nào sau đây sử dụng số liệu mà theo mặc định, ít nhất bị ảnh hưởng một phần bởi băng thông liên kết? (Chọn hai câu trả lời.)",
           "images": [],
           "type": "mcq",
           "options": [
@@ -12348,7 +12348,7 @@
           "num": 2
         },
         {
-          "question": "Giao thức định tuyến nội bộ nào sau đây hỗ ợ VLSM? (Chọn ba câu trả lời.) tr",
+          "question": "Giao thức định tuyến nội bộ nào sau đây hỗ trợ VLSM? (Chọn ba câu trả lời.)",
           "images": [],
           "type": "mcq",
           "options": [
@@ -12368,13 +12368,13 @@
           "num": 3
         },
         {
-          "question": "Hai bộ định tuyến sử dụng OSPFv2 đã ở thành hàng xóm và trao đổi tất cả LSA. Kết tr quả là Router R1 hiện liệt kê một số tuyến đã học OSPF trong bảng định tuyến của nó. Điều nào sau đây mô tả đúng nhất cách R1 sử dụng các LSA đã học gần đây để ọn tuyến IP nào sẽ ch thêm vào bảng định tuyến IP của nó?",
+          "question": "Hai bộ định tuyến sử dụng OSPFv2 đã trở thành hàng xóm và trao đổi tất cả LSA. Kết quả là Router R1 hiện liệt kê một số tuyến đã học OSPF trong bảng định tuyến của nó. Điều nào sau đây mô tả đúng nhất cách R1 sử dụng các LSA đã học gần đây để chọn tuyến IP nào sẽ thêm vào bảng định tuyến IP của nó?",
           "images": [],
           "type": "mcq",
           "options": [
-            "Mỗi LSA liệt kê một tuyến đường sẽ ợc sao chép vào bảng định tuyế đư n.",
-            "Mộ ố LSA liệt kê một tuyến đường có thể ợc sao chép vào bảng định tuyế t s đư n.",
-            "Chạy mộ ố phép toán SPF dựa trên LSA để tính toán các tuyến đườ t s ng.",
+            "Mỗi LSA liệt kê một tuyến đường sẽ được sao chép vào bảng định tuyến.",
+            "Một số LSA liệt kê một tuyến đường có thể được sao chép vào bảng định tuyến.",
+            "Chạy một số phép toán SPF dựa trên LSA để tính toán các tuyến đường.",
             "R1 hoàn toàn không sử dụng LSA khi chọn tuyến đường cần thêm."
           ],
           "explanation": "Router chạy thuật toán SPF (Dijkstra) trên LSDB để tính tuyến tốt nhất rồi mới đưa vào bảng định tuyến.",
@@ -12407,7 +12407,7 @@
           "type": "mcq",
           "options": [
             "Nó làm giảm chi phí xử lý trên hầu hết các bộ định tuyến.",
-            "Những thay đổi trạng thái đối với một liên kết có thể không yêu cầu SPF chạy trên tất cả các bộ định tuyến khác. с. Nó cho phép lập kế ạch và vận hành đơn giản hơn. ho",
+            "Những thay đổi trạng thái đối với một liên kết có thể không yêu cầu SPF chạy trên tất cả các bộ định tuyến khác. / c. Nó cho phép lập kế hoạch và vận hành đơn giản hơn.",
             "Nó cho phép tóm tắt tuyến đường, giảm kích thước của bảng định tuyến IP."
           ],
           "explanation": "Thiết kế một vùng đơn giản hơn khi lập kế hoạch và vận hành (đáp án gốc của sách: \"simpler planning and operations\").",
@@ -12421,12 +12421,12 @@
           "num": 6
         },
         {
-          "question": "Lệnh mạng nào sau đây, theo lệnh bộ định tuyến ospf 1, yêu cầu bộ đị tuyến này bắ ầu sử dụ nh t đ ng OSPF trên các giao diện có địa chỉ IP là 10.1.1.1, 10.1.100.1 và 10.1.120.1?",
+          "question": "Lệnh network nào sau đây, trong chế độ router ospf 1, yêu cầu bộ định tuyến này bắt đầu sử dụng OSPF trên các giao diện có địa chỉ IP là 10.1.1.1, 10.1.100.1 và 10.1.120.1?",
           "images": [],
           "type": "mcq",
           "options": [
             "mạng 10.0.0.0 255.0.0.0 khu vực 0",
-            "mạng 10.0.0.0 0.255.255.255 khu vực 0 с. mạng 10.0.0.1 0.0.0.255 khu vực 0",
+            "mạng 10.0.0.0 0.255.255.255 khu vực 0 / c. mạng 10.0.0.1 0.0.0.255 khu vực 0",
             "mạng 10.0.0.1 0.0.255.255 khu vực 0"
           ],
           "explanation": "Wildcard 0.255.255.255 khớp mọi địa chỉ 10.x.x.x → cả ba giao diện.",
@@ -12442,7 +12442,7 @@
           "type": "mcq",
           "options": [
             "mạng 10.1.0.0 0.0.255.255 khu vực 0",
-            "mạng 10.0.0.0 0.255.255.0 khu vực 0 с. mạng 10.1.1.0 0.x.1x.0 khu vực 0",
+            "mạng 10.0.0.0 0.255.255.0 khu vực 0 / c. mạng 10.1.1.0 0.x.1x.0 khu vực 0",
             "mạng 10.1.1.0 255.0.0.0 khu vực 0 e. mạng 10.0.0.0 255.0.0.0 khu vực 0"
           ],
           "explanation": "10.1.0.0 0.0.255.255 khớp mọi địa chỉ 10.1.x.x.",
@@ -12460,7 +12460,7 @@
             "show ip ospf neighbor",
             "show ip ospf interface brief",
             "show ip neighbor",
-            "show ip interface e. show ip ospf neightbor serial 0/0"
+            "show ip interface / e. show ip ospf neighbor serial 0/0"
           ],
           "explanation": "show ip ospf neighbor (và thêm serial 0/0 để lọc theo giao diện) liệt kê neighbor.",
           "answer": [
@@ -12476,10 +12476,10 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Lệ trong chế độ cấu hình giao diện nh area",
-            "Lệ trong chế độ cấu hình giao diện nh ip ospf",
+            "Lệnh area trong chế độ cấu hình giao diện",
+            "Lệnh ip ospf trong chế độ cấu hình giao diện",
             "Lệnh router ospf trong chế độ cấu hình giao diện",
-            "Lệ ở nh network chế độ cấu hình giao diện"
+            "Lệnh network ở chế độ cấu hình giao diện"
           ],
           "explanation": "Cấu hình theo giao diện dùng lệnh \"ip ospf <process> area <area>\" trong chế độ interface.",
           "answer": [
@@ -12494,9 +12494,9 @@
           "type": "mcq",
           "options": [
             "auto-cost reference-bandwidth (băng thông tham chiếu chi phí tự động)",
-            "delay  (trì hoãn)",
-            "bandwidth  (băng thông)",
-            "ip ospf cost  (chi phí vận hành ip)"
+            "delay (trì hoãn)",
+            "bandwidth (băng thông)",
+            "ip ospf cost (chi phí OSPF)"
           ],
           "explanation": "Delay không ảnh hưởng cost OSPF; cost tính từ reference-bandwidth, bandwidth hoặc đặt trực tiếp ip ospf cost.",
           "answer": [
@@ -12511,9 +12511,9 @@
           "type": "mcq",
           "options": [
             "ID bộ định tuyến được cấu hình rõ ràng trong chế độ bộ định tuyến.",
-            "ID bộ định tuyến được cấu hình rõ ràng ở ế độ giao diệ ch n.",
-            "Số vùng (area number) của giao diện được cấu hình ở ế độ bộ định tuyế ch n.",
-            "Số vùng (area number) của giao diện được cấu hình ở ế độ giao diệ ch n."
+            "ID bộ định tuyến được cấu hình rõ ràng ở chế độ giao diện.",
+            "Số vùng (area number) của giao diện được cấu hình ở chế độ bộ định tuyến.",
+            "Số vùng (area number) của giao diện được cấu hình ở chế độ giao diện."
           ],
           "explanation": "Router ID cấu hình trong chế độ router ospf; area cấu hình theo từng giao diện.",
           "answer": [
@@ -12532,10 +12532,10 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Bộ định tuyến R1 sẽ ở thành DR. tr",
+            "Bộ định tuyến R1 sẽ trở thành DR.",
             "Bộ định tuyến R1 sẽ tự động phát hiện sự tồn tại của bộ định tuyến R2.",
             "Router R2 sẽ không phải là DR hay BDR.",
-            "Lệnh show ip ospf Neighbor của Router R1 sẽ ệt kê R2 ở li trạng thái \"FULL/DR\"."
+            "Lệnh show ip ospf neighbor của Router R1 sẽ liệt kê R2 ở trạng thái \"FULL/DR\"."
           ],
           "explanation": "Theo RFC 2328, trên liên kết Ethernet WAN (mặc định broadcast), OSPF tự động phát hiện láng giềng qua gói Hello; cả hai có priority mặc định bằng nhau nên R2 có Router ID cao hơn (2.2.2.2) trở thành DR và R1 liệt kê R2 ở trạng thái FULL/DR.",
           "answer": [
@@ -12547,16 +12547,16 @@
           "multi": true
         },
         {
-          "question": "Bộ định tuyến R1 và R2, có ID bộ định tuyến 1.1.1.1 và 2.2.2.2, kết nối qua liên kết Ethernet WAN. Cấu hình sử dụng tất cả các giá trị mặc định, ngoại trừ cho R1 mức ưu tiên giao diện là 11 và thay đổi cả hai bộ định tuyến để sử dụng loại mạng OSPF point- -point. Nếu liên to kết WAN khởi tạo cho cả hai bộ định tuyến cùng một lúc, câu trả lời nào sau đây là đúng? (Chọn hai câu trả lời.)",
+          "question": "Bộ định tuyến R1 và R2, có ID bộ định tuyến 1.1.1.1 và 2.2.2.2, kết nối qua liên kết Ethernet WAN. Cấu hình sử dụng tất cả các giá trị mặc định, ngoại trừ cho R1 mức ưu tiên giao diện là 11 và thay đổi cả hai bộ định tuyến để sử dụng loại mạng OSPF point-to-point. Nếu liên kết WAN khởi tạo cho cả hai bộ định tuyến cùng một lúc, câu trả lời nào sau đây là đúng? (Chọn hai câu trả lời.)",
           "images": [
             "data/assets/images/de10_img004.png"
           ],
           "type": "mcq",
           "options": [
-            "Bộ định tuyến R1 sẽ ở thành DR. tr",
+            "Bộ định tuyến R1 sẽ trở thành DR.",
             "Bộ định tuyến R1 sẽ tự động phát hiện sự tồn tại của bộ định tuyến R2.",
             "Router R2 sẽ không phải là DR hay BDR.",
-            "Lệnh show ip ospf Neighbor của Router R2 sẽ ệt kê R1 ở li trạng thái \"FULL/DR\"."
+            "Lệnh show ip ospf neighbor của Router R2 sẽ liệt kê R1 ở trạng thái \"FULL/DR\"."
           ],
           "explanation": "Theo RFC 2328, loại mạng OSPF point-to-point tự động phát hiện láng giềng qua gói Hello nhưng KHÔNG bầu chọn DR/BDR (bỏ qua giá trị priority), nên R2 không phải là DR hay BDR.",
           "answer": [
@@ -12610,7 +12610,7 @@
           ],
           "type": "mcq",
           "options": [
-            "Địa chỉ IP giao diện của cả hai bộ định tuyến đều nằm trong cùng mộ ạng con. t m",
+            "Địa chỉ IP giao diện của cả hai bộ định tuyến đều nằm trong cùng một mạng con.",
             "Quá trình OSPF của cả hai bộ định tuyến đều sử dụng ID tiến trình 13.",
             "Quá trình OSPF của cả hai bộ định tuyến đều sử dụng ID bộ định tuyến 13.13.13.13.",
             "Giao diện của cả hai bộ định tuyến đều sử dụng khoảng thời gian chết OSPF là 40."
@@ -12623,14 +12623,14 @@
           "num": 17
         },
         {
-          "question": "Bộ định tuyến R15 là một phần hoạt động của mạng sử dụng OSPFv2. Sau đó, một kỹ sư sẽ đưa ra lệnh tắt máy ở ế độ cấu hình OSPF trên R15. Điều nào ch sau đây xảy ra?",
+          "question": "Bộ định tuyến R15 là một phần hoạt động của mạng sử dụng OSPFv2. Sau đó, một kỹ sư đưa ra lệnh shutdown ở chế độ cấu hình OSPF trên R15. Điều nào sau đây xảy ra?",
           "images": [],
           "type": "mcq",
           "options": [
             "R15 làm trống bảng định tuyến IP của tất cả các tuyến OSPF nhưng vẫn giữ nguyên LSDB của nó.",
             "R15 làm trống LSDB của nó nhưng vẫn duy trì các mối quan hệ lân cận OSPF hoạt động.",
             "R15 giữ cho các lân cận OSPF mở nhưng không chấp nhận các lân cận OSPF mới.",
-            "R15 giữ tất cả cấu hình OSPF nhưng dừng tất c t đ ả các hoạ ộng OSPF (tuyến đường, LSDB, hàng xóm)."
+            "R15 giữ tất cả cấu hình OSPF nhưng dừng tất cả các hoạt động OSPF (tuyến đường, LSDB, hàng xóm)."
           ],
           "explanation": "Lệnh shutdown trong OSPF giữ cấu hình nhưng dừng mọi hoạt động OSPF (neighbor, LSDB, tuyến).",
           "answer": [
@@ -12657,15 +12657,15 @@
           "num": 19
         },
         {
-          "question": "Bộ định tuyến nhận khung Ethernet ứa gói IPv6. Sau đó, bộ định tuyến sẽ đưa ch ra quyết định định tuyến gói tin ra một liên kết nối tiếp. Câu nào sau đây đúng về cách bộ định tuyến chuyển tiếp gói IPv6?",
+          "question": "Bộ định tuyến nhận khung Ethernet chứa gói IPv6. Sau đó, bộ định tuyến sẽ đưa ra quyết định định tuyến gói tin ra một liên kết nối tiếp. Câu nào sau đây đúng về cách bộ định tuyến chuyển tiếp gói IPv6?",
           "images": [],
           "type": "mcq",
           "options": [
-            "Bộ định tuyến loại bỏ tiêu đề và đoạn giới thiệu liên kế ữ ệu Ethernet của khung ận đượ t d li nh",
+            "Bộ định tuyến loại bỏ tiêu đề và đoạn giới thiệu liên kết dữ liệu Ethernet của khung nhận được.",
             "",
-            "Bộ định tuyến đưa ra quyế ịnh chuyển tiếp dựa trên địa chỉ IPv6 nguồn t đ của gói.",
-            "Bộ định tuyến giữ tiêu đề Ethernet, đóng gói toàn bộ khung bên trong gói IPv6 mới trước khi gửi nó qua liên kế ối tiế t n p.",
-            "Bộ định tuyến sử dụng bảng đị tuyến IPv4 khi chọn nơi chuyển tiếp nh gói tin."
+            "Bộ định tuyến đưa ra quyết định chuyển tiếp dựa trên địa chỉ IPv6 nguồn của gói.",
+            "Bộ định tuyến giữ tiêu đề Ethernet, đóng gói toàn bộ khung bên trong gói IPv6 mới trước khi gửi nó qua liên kết nối tiếp.",
+            "Bộ định tuyến sử dụng bảng định tuyến IPv4 khi chọn nơi chuyển tiếp gói tin."
           ],
           "explanation": "Router bỏ header/trailer Ethernet, quyết định theo IPv6 đích rồi đóng khung mới cho liên kết serial.",
           "answer": [
@@ -12692,7 +12692,7 @@
           "num": 21
         },
         {
-          "question": "Cách viết tắt nào sau đây là cách viết tắt hợp lệ ắn nhất cho 2000:0300:0040:0005: ng 6000:0700:0080:0009?",
+          "question": "Cách viết tắt nào sau đây là cách viết tắt hợp lệ ngắn nhất cho 2000:0300:0040:0005:6000:0700:0080:0009?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -12808,7 +12808,7 @@
             "Mạng con (Subnet)",
             "ID giao diện (Interface ID)",
             "Mạng (Network)",
-            "Tiền tố định tuyến toàn cầu (lobal routing prefix) e. Bộ định tuyến mạng con Anycast (Subnet router anycast)"
+            "Tiền tố định tuyến toàn cầu (Global routing prefix) / e. Bộ định tuyến mạng con Anycast (Subnet router anycast)"
           ],
           "explanation": "Theo RFC 4291, trường 64 bit ở phía bên phải của địa chỉ IPv6 unicast là ID giao diện (Interface ID).",
           "answer": [
@@ -12818,7 +12818,7 @@
           "num": 28
         },
         {
-          "question": "Đối với địa chỉ IPv6 FD00:1234:5678:9ABC:DEF1:2345:6789:ABCD, phần nào của địa chỉ ợc coi là đư ID toàn cầu của địa chỉ cục bộ duy nhất?",
+          "question": "Đối với địa chỉ IPv6 FD00:1234:5678:9ABC:DEF1:2345:6789:ABCD, phần nào của địa chỉ được coi là ID toàn cầu của địa chỉ cục bộ duy nhất?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -12857,8 +12857,8 @@
           "type": "mcq",
           "options": [
             "2000:1:1:1:52FF:FE55:4444:3333",
-            "2000:1:1:1:5255:44FF:FE44:3333 с. 2000:1:1:1:5255:4444:33FF:FE33",
-            "2000:1:1:1:200:FF:FE00:0 Giải: 2. B. Với tham số eui-64, bộ định tuyến sẽ tính toán phần ID giao diện của địa chỉ IPv6 dựa trên địa chỉ MAC của nó. Bắ ầu với 5055.4444.3333, bộ định tuyến đưa FF FE vào t đ giữa (5055.44FF.FE44.3333). Sau đó, bộ định tuyến đảo ngược bit thứ bảy trong byte đầu tiên. Về mặt tinh thần, điều này chuyển đổi hex 50 thành nhị phân 01010000, thay đổi bit 7 sao cho chuỗi là 0101 0010 và chuyển đổi trở lại hex 52. Giá trị ID giao diện cuối cùng là 5255:44FF:FE44:3333. Các câu trả lời sai chỉ đơn giản là liệt kê một giá trị khác."
+            "2000:1:1:1:5255:44FF:FE44:3333 / c. 2000:1:1:1:5255:4444:33FF:FE33",
+            "2000:1:1:1:200:FF:FE00:0"
           ],
           "explanation": "EUI-64: chèn FFFE giữa MAC, đảo bit thứ 7: 5055.4444.3333 → 5255:44FF:FE44:3333.",
           "answer": [
@@ -12868,13 +12868,13 @@
           "num": 31
         },
         {
-          "question": "Bộ định tuyến R1 hiện hỗ ợ IPv4, định tuyến các gói vào và ra trên tất cả các giao diện tr của nó. Cấu hình của R1 cần được di chuyển để hỗ trợ ạt động ngăn xếp kép, định tuyến ho cả IPv4 và IPv6. Nhiệm vụ nào sau đây phải được thực hiện trước khi bộ định tuyến có th tr ể hỗ ợ định tuyến các gói IPv6? (Chọhai câu trả lời.) n",
+          "question": "Bộ định tuyến R1 hiện hỗ trợ IPv4, định tuyến các gói vào và ra trên tất cả các giao diện của nó. Cấu hình của R1 cần được di chuyển để hỗ trợ hoạt động ngăn xếp kép, định tuyến cả IPv4 và IPv6. Nhiệm vụ nào sau đây phải được thực hiện trước khi bộ định tuyến có thể hỗ trợ định tuyến các gói IPv6? (Chọn hai câu trả lời.)",
           "images": [],
           "type": "mcq",
           "options": [
             "Kích hoạt IPv6 trên mỗi giao diện bằng lệnh phụ giao diện ipv6 address.",
-            "Cho phép hỗ ợ cho cả hai phiên bản bằng lệnh ip phiên bản 4 6 toàn cầ tr u.",
-            "Ngoài ra, còn kích hoạt định tuyến IPv6 bằng lệ toàn cầu ipv6 unicast-routing . nh",
+            "Cho phép hỗ trợ cho cả hai phiên bản bằng lệnh ip phiên bản 4 6 toàn cầu.",
+            "Ngoài ra, còn kích hoạt định tuyến IPv6 bằng lệnh toàn cầu ipv6 unicast-routing.",
             "Di chuyển sang định tuyến ngăn xếp kép bằng cách sử dụng lệnh toàn cầu xếp chồng kép định tuyến ip."
           ],
           "explanation": "Cần gán địa chỉ ipv6 trên các giao diện và bật ipv6 unicast-routing.",
@@ -12887,7 +12887,7 @@
           "num": 32
         },
         {
-          "question": "Bộ định tuyến R1 có giao diện có tên Gigabit Ethernet 0/1, có địa chỉ MAC được đặt thành 0200.0001.000A. Sau đó, giao diện được cấu hình với địa chỉ ipv6 2001:1:1:1:200:FF:FE01:B/64 giao diện tiểu ban; không có lệnh địa chỉ ipv6 nào khác được cấu hình trên giao diện. Câu trả lời nào sau đây liệt kê địa chỉ link- local được sử dụng trên giao diện?",
+          "question": "Bộ định tuyến R1 có giao diện có tên Gigabit Ethernet 0/1, có địa chỉ MAC được đặt thành 0200.0001.000A. Sau đó, giao diện được cấu hình với địa chỉ ipv6 2001:1:1:1:200:FF:FE01:B/64 ở chế độ giao diện; không có lệnh địa chỉ ipv6 nào khác được cấu hình trên giao diện. Câu trả lời nào sau đây liệt kê địa chỉ link-local được sử dụng trên giao diện?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -12943,7 +12943,7 @@
           "num": 35
         },
         {
-          "question": "Một bộ định tuyến đã được cấu hình với lệnh ipv6 3111:1:1:1::1/64 trên giao diện G0/1 và địa chỉ ipv6 3222:2:2:2::1/64 trên G0/2 của nó giao diện. Cả hai giao diện đều hoạt động. Bạn mong đợi thấy tuyến đường nào sau đây trong đầu ra của lệnh show ipv6 Routeconnected? (Chọn hai câu trả lời.)",
+          "question": "Một bộ định tuyến đã được cấu hình với lệnh ipv6 address 3111:1:1:1::1/64 trên giao diện G0/1 và ipv6 address 3222:2:2:2::1/64 trên giao diện G0/2. Cả hai giao diện đều hoạt động. Bạn mong đợi thấy tuyến đường nào sau đây trong đầu ra của lệnh show ipv6 route connected? (Chọn hai câu trả lời.)",
           "images": [
             "data/assets/images/de10_img012.png"
           ],
@@ -13004,8 +13004,8 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Lệnh nên sử dụng địa chỉ liên kết cục bộ ớc nhảy tiếp theo thay vì địa chỉ unicast bư toàn cầu.",
-            "Lệnh thiếu tham số giao diện gửi đi, vì vậy iOS đã từ ối lệnh đị ch nh tuyến ipv6.",
+            "Lệnh nên sử dụng địa chỉ liên kết cục bộ bước nhảy tiếp theo thay vì địa chỉ unicast toàn cầu.",
+            "Lệnh thiếu tham số giao diện gửi đi, vì vậy IOS đã từ chối lệnh định tuyến ipv6.",
             "Bộ định tuyến không có tuyến đường nào khớp với 2001:DB8:9:9::9.",
             "Đã tồn tại lộ trình cho 2001:DB8:8:8::/64 với khoảng cách hành chính 110."
           ],
@@ -13063,7 +13063,7 @@
           "options": [
             "Tên máy chủ của bộ định tuyến (Host name of the router)",
             "(Các) tiền tố IPv6 trên liên kết (IPv6 prefix(es) on the link)",
-            "Địa chỉ IPv6 của máy chủ DHCP (IPv6 address of DHCP serve)"
+            "Địa chỉ IPv6 của máy chủ DHCP (IPv6 address of DHCP server)"
           ],
           "explanation": "RA quảng bá tiền tố IPv6 của liên kết (và địa chỉ router làm gateway).",
           "answer": [
@@ -13093,7 +13093,7 @@
           "num": 43
         },
         {
-          "question": "Thiết bị sử dụng mạng LAN không dây phải hoạt động ở ế độ nào sau đây? ch",
+          "question": "Thiết bị sử dụng mạng LAN không dây phải hoạt động ở chế độ nào sau đây?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -13127,7 +13127,7 @@
           "num": 45
         },
         {
-          "question": "Điều nào sau đây được sử dụng để ận dạng duy nhất một AP và bộ dịch vụ cơ bản mà nó nh duy trì với các máy khách không dây liên quan của nó?",
+          "question": "Điều nào sau đây được sử dụng để nhận dạng duy nhất một AP và bộ dịch vụ cơ bản mà nó duy trì với các máy khách không dây liên quan của nó?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -13144,14 +13144,14 @@
           "num": 46
         },
         {
-          "question": "Điều nào sau đây có thể ợc sử dụng để ng cấp kết nối không dây cho thiết bị đư cu không dây?",
+          "question": "Điều nào sau đây có thể được sử dụng để cung cấp kết nối không dây cho thiết bị có dây?",
           "images": [],
           "type": "mcq",
           "options": [
             "Bộ lặp không dây (Wireless repeater)",
             "Cầu nhóm làm việc (Workgroup bridge)",
             "Cầu trong suốt (Transparent bridge)",
-            "Cầu thích ứ (Adaptive bridg ng e)"
+            "Cầu thích ứng (Adaptive bridge)"
           ],
           "explanation": "Workgroup bridge cấp kết nối không dây cho thiết bị chỉ có cổng có dây.",
           "answer": [
@@ -13217,11 +13217,11 @@
           "num": 50
         },
         {
-          "question": "Thuật ngữ nào sau đây mô tả ất về ểm truy cập không dây đúng nh đi của Cisco hoạt động độc lập, độc lập?",
+          "question": "Thuật ngữ nào sau đây mô tả đúng nhất về điểm truy cập không dây của Cisco hoạt động độc lập?",
           "images": [],
           "type": "mcq",
           "options": [
-            "AP tự ị (Autonomous AP) tr",
+            "AP tự trị (Autonomous AP)",
             "AP độc lập (Independent AP)",
             "AP nhẹ (Lightweight AP)",
             "AP nhúng (Embedded AP)"
@@ -13238,10 +13238,10 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Các AP tự ị đã tham gia vào WLC tr",
-            "AP tự ị ợc quản lý tập trung tr đư",
+            "Các AP tự trị đã tham gia vào WLC",
+            "AP tự trị được quản lý tập trung",
             "Các AP nhẹ đã tham gia vào WLC",
-            "Các AP nhẹ ợc quản lý tập trung đư"
+            "Các AP nhẹ được quản lý tập trung"
           ],
           "explanation": "Meraki là AP tự trị được quản lý tập trung trên cloud.",
           "answer": [
@@ -13259,7 +13259,7 @@
           "options": [
             "MAC ánh sáng (Light-MAC)",
             "Đường hầm-MAC (Tunnel-MAC)",
-            "Tách MAC (Split-",
+            "Tách MAC (Split-MAC)",
             "MA",
             "MAC lớn (Big-MAC)"
           ],
@@ -13271,7 +13271,7 @@
           "num": 53
         },
         {
-          "question": "Điểm truy cập hạng nhẹ (Lightweight) giao tiếp với bộ ều khiển mạng LAN không dây như thế nào? đi",
+          "question": "Điểm truy cập hạng nhẹ (Lightweight) giao tiếp với bộ điều khiển mạng LAN không dây như thế nào?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -13288,13 +13288,13 @@
           "num": 54
         },
         {
-          "question": "Điều nào sau đây là không cần thiết để một AP hạng nhẹ ở ế độ cục bộ mặc định có thể hỗ ợ ch tr ba SSID được liên kết với ba Vlan?",
+          "question": "Điều nào sau đây là không cần thiết để một AP hạng nhẹ ở chế độ cục bộ mặc định có thể hỗ trợ ba SSID được liên kết với ba VLAN?",
           "images": [],
           "type": "mcq",
           "options": [
             "Một liên kết trung kế mang ba VLAN",
             "Một liên kết truy cập được liên kết với một Vlan duy nhất",
-            "Một WLC được kế ối với ba Vlan t n",
+            "Một WLC được kết nối với ba VLAN",
             "Đường hầm (tunnel) CAPWAP tới WLC"
           ],
           "explanation": "LAP ở local mode chỉ cần access link; trunk thuộc về phía WLC.",
@@ -13311,7 +13311,7 @@
           "options": [
             "Cisco Mobility Express",
             "Đã nhúng (Embedded)",
-            "ống nhất (Unified) Th",
+            "Thống nhất (Unified)",
             "Dựa trên đám mây (Cloud-based)"
           ],
           "explanation": "Doanh nghiệp lớn (hàng nghìn AP) dùng WLC Unified.",
@@ -13329,9 +13329,9 @@
           "type": "mcq",
           "options": [
             "Địa phương (Local)",
-            "Bình thườ (Normal) ng",
+            "Bình thường (Normal)",
             "Màn hình (Monitor)",
-            "Khách hang (Client)"
+            "Khách hàng (Client)"
           ],
           "explanation": "Local mode là chế độ cung cấp BSS cho client.",
           "answer": [
@@ -13341,14 +13341,14 @@
           "num": 57
         },
         {
-          "question": "Về ế độ AP hạng nhẹ, câu nào sau đây đúng? ch",
+          "question": "Về chế độ AP hạng nhẹ, câu nào sau đây đúng?",
           "images": [],
           "type": "mcq",
           "options": [
-            "Một AP có thể ạt độ ở ều chế độ cùng một lúc. ho ng nhi",
+            "Một AP có thể hoạt động ở nhiều chế độ cùng một lúc.",
             "Một AP chỉ có một chế độ hoạt động duy nhất.",
             "Chế độ Run là chế độ mặc định.",
-            "Chế độ -Connect được sử dụng để phân tích phổ. SE"
+            "Chế độ SE-Connect được sử dụng để phân tích phổ."
           ],
           "explanation": "Mỗi thời điểm LAP chỉ chạy một chế độ.",
           "answer": [
@@ -13368,7 +13368,7 @@
             "Mã hóa (Encryption)",
             "MIC",
             "Xác thực (Authentication)",
-            "Tấ ả ững câu trả lời này là chính xác. t c nh"
+            "Tất cả những câu trả lời này là chính xác."
           ],
           "explanation": "Kết nối an toàn cần xác thực, mã hóa và MIC.",
           "answer": [
@@ -13378,7 +13378,7 @@
           "num": 59
         },
         {
-          "question": "Cách nào sau đây được sử dụng để bảo vệ tính toàn vẹn của dữ ệu trong khung không dây? li",
+          "question": "Cách nào sau đây được sử dụng để bảo vệ tính toàn vẹn của dữ liệu trong khung không dây?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -13431,7 +13431,7 @@
           "num": 62
         },
         {
-          "question": "Giả sử bạn muốn chọn một phương pháp bảo vệ ền riêng tư và tính toàn vẹn của dữ ệu không quy li dây. Bạn nên tránh phương pháp nào sau đây vì phương pháp này không còn được dùng nữa?",
+          "question": "Giả sử bạn muốn chọn một phương pháp bảo vệ quyền riêng tư và tính toàn vẹn của dữ liệu không dây. Bạn nên tránh phương pháp nào sau đây vì phương pháp này không còn được dùng nữa?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -13448,7 +13448,7 @@
           "num": 63
         },
         {
-          "question": "Phương pháp nào sau đây là phương pháp mã hóa và toàn vẹn dữ ệu được WPA2 sử dụng? li",
+          "question": "Phương pháp nào sau đây là phương pháp mã hóa và toàn vẹn dữ liệu được WPA2 sử dụng?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -13523,13 +13523,13 @@
           "num": 67
         },
         {
-          "question": "Một AP tự trị sẽ ợc cấu hình để hỗ đư trợ ba mạng WLAN tương ứng với ba Vlan. AP sẽ kết nối với mạng qua một trong những cách nào sau đây?",
+          "question": "Một AP tự trị sẽ được cấu hình để hỗ trợ ba mạng WLAN tương ứng với ba VLAN. AP sẽ kết nối với mạng qua một trong những cách nào sau đây?",
           "images": [],
           "type": "mcq",
           "options": [
             "Liên kết chế độ truy cập (Access mode link)",
             "Liên kết chế độ trung kế (Trunk mode link)",
-            "Liên kết chế độ G (LAG mode link) LA",
+            "Liên kết chế độ LAG (LAG mode link)",
             "Liên kết EtherChannel (EtherChannel link)"
           ],
           "explanation": "AP tự trị phục vụ 3 VLAN cần trunk link.",
@@ -13540,13 +13540,13 @@
           "num": 68
         },
         {
-          "question": "Giả sử bạn muốn kết nối với WLC để định cấu hình mộ ạng WLAN mới trên đó. t m Phương pháp nào sau đây là hợp lệ để sử dụng?",
+          "question": "Giả sử bạn muốn kết nối với WLC để định cấu hình một mạng WLAN mới trên đó. Phương pháp nào sau đây là hợp lệ để sử dụng?",
           "images": [],
           "type": "mcq",
           "options": [
             "SSH",
-            "HTTPS с. HTTP",
-            "Tấ ả ững câu trả lời này là chính xác. t c nh"
+            "HTTPS / c. HTTP",
+            "Tất cả những câu trả lời này là chính xác."
           ],
           "explanation": "Có thể cấu hình WLC qua SSH, HTTP, HTTPS.",
           "answer": [
@@ -13556,7 +13556,7 @@
           "num": 69
         },
         {
-          "question": "Câu nào sau đây mô tả chính xác liên kết logic duy nhất được hình thành bằng cách gộp tất cả các cổng hệ ống phân phối của bộ ều khiển lại với nhau? th đi a PHY .",
+          "question": "Câu nào sau đây mô tả chính xác liên kết logic duy nhất được hình thành bằng cách gộp tất cả các cổng hệ thống phân phối của bộ điều khiển lại với nhau?",
           "images": [
             "data/assets/images/de10_img022.png"
           ],
@@ -13574,14 +13574,14 @@
           "num": 70
         },
         {
-          "question": "Giao diện bộ ều khiển nào sau đây ánh xạ mạng WLAN sang VLAN? đi",
+          "question": "Giao diện bộ điều khiển nào sau đây ánh xạ mạng WLAN sang VLAN?",
           "images": [],
           "type": "mcq",
           "options": [
             "Giao diện cầu (Bridge interface)",
-            "Giao diệảo (Virtual interface) n",
+            "Giao diện ảo (Virtual interface)",
             "Giao diện mạng WLAN (WLAN interface)",
-            "Giao diện độ (Dynamic interface) ng"
+            "Giao diện động (Dynamic interface)"
           ],
           "explanation": "Dynamic interface ánh xạ WLAN sang VLAN.",
           "answer": [
@@ -13610,7 +13610,7 @@
           "num": 72
         },
         {
-          "question": "Số ợng mạng WLAN tối đa bạn có thể cấu hình trên bộ ều khiển không dây của Cisco lư đi là bao nhiêu?",
+          "question": "Số lượng mạng WLAN tối đa bạn có thể cấu hình trên bộ điều khiển không dây của Cisco là bao nhiêu?",
           "images": [],
           "type": "mcq",
           "options": [

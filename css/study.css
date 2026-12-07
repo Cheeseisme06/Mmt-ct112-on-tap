@@ -321,20 +321,35 @@ body.study-mode #main {
 }
 
 .study-face-front {
+  transform: rotateY(0deg);
   z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.01s linear 0.2s, visibility 0s linear 0.2s;
 }
 
 .study-face-back {
   transform: rotateY(180deg);
   z-index: 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.01s linear 0.2s, visibility 0s linear 0.2s;
 }
 
 .study-flip-inner.is-flipped .study-face-front {
+  z-index: 1;
+  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
-.study-flip-inner:not(.is-flipped) .study-face-back {
-  pointer-events: none;
+.study-flip-inner.is-flipped .study-face-back {
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .study-pdf-bar {
@@ -518,6 +533,63 @@ body.study-mode #main {
   box-shadow: var(--shadow-sm);
   overflow-x: auto;
   white-space: pre-wrap;
+}
+
+/* Alternative Easy-to-Understand Method Callout (.alt-method-box) */
+.alt-method-box {
+  margin: 16px 0;
+  padding: 14px 16px;
+  background: var(--ok-bg);
+  color: var(--ink);
+  border: var(--border-sm);
+  border-left: 6px solid var(--ok);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.94rem;
+  line-height: 1.68;
+}
+
+.alt-method-title {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ok-ink);
+  border-bottom: 2px dashed var(--ok-ink);
+}
+
+.alt-method-box p {
+  margin: 0.45rem 0;
+  line-height: 1.68;
+}
+
+.alt-method-box ul,
+.alt-method-box ol {
+  margin: 0.45rem 0 0.65rem;
+  padding-left: 1.35rem;
+}
+
+.alt-method-box li {
+  margin: 0.28rem 0;
+  line-height: 1.65;
+}
+
+.alt-method-box > *:last-child {
+  margin-bottom: 0;
+}
+
+.alt-method-src {
+  margin-top: 10px;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  border-top: 1.5px solid var(--ok);
 }
 
 /* --------------------------------------------------------------------------
