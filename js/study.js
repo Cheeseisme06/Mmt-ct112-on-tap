@@ -393,7 +393,7 @@
         const tag = state.tagsById[q.id];
         if (!tag) return;
         if (tag.category !== mode) return;
-        if (tag.dedupSkip || tag.hasImageOptions) return;
+        if (tag.dedupSkip) return; // câu có lựa chọn trong ảnh vẫn hiển thị: ảnh được vẽ bên dưới
         out.push(q);
       });
     });

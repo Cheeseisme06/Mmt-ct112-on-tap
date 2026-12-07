@@ -146,6 +146,15 @@ def compatible(qa, qb):
     return ratio(a, b) >= (0.6 if min(len(a), len(b)) <= 5 else 0.75)
 
 
+# Câu OCR (Đề 09) mà số trong thân câu bị lẫn số của các lựa chọn, đã đối chiếu tay.
+OCR_LINKS = {
+    "de09-2": "de04-147", "de09-3": "de04-102", "de09-9": "de04-125", "de09-11": "de04-208",
+    "de09-18": "de04-164", "de09-22": "de04-170", "de09-37": "de04-129", "de09-73": "de04-152",
+    "de09-80": "de04-144", "de09-87": "de04-98", "de09-88": "de04-167", "de09-89": "de04-190",
+    "de09-98": "de04-130",
+}
+
+
 def find_duplicate_groups(exams):
     order, Q, label = [], {}, {}
     for e in exams:
@@ -227,6 +236,28 @@ def find_duplicate_groups(exams):
             if compatible(Q[i], Q[j]):
                 union(i, j)
 
+    # 2b) câu chụp ảnh (OCR) có lựa chọn nằm trong ảnh: thân câu OCR lẫn rác nên
+    #     so phần đầu thân câu với câu dạng chữ, yêu cầu các số trong câu khớp.
+    text_ids = [i for i in order if not Q[i].get("optionsInImage")]
+    text_norm = {i: norm(Q[i].get("question")) for i in text_ids}
+    for i in order:
+        if not Q[i].get("optionsInImage"):
+            continue
+        s = norm(re.split(r"select one", Q[i].get("question", ""), flags=re.I)[0])
+        best = None
+        for j in text_ids:
+            o = text_norm[j]
+            if not o:
+                continue
+            r = ratio(s[: len(o) + 5], o)
+            if r >= 0.9 and re.findall(r"\d+", s[: len(o) + 5]) == re.findall(r"\d+", o):
+                if not best or r > best[0]:
+                    best = (r, j)
+        if not best and i in OCR_LINKS:
+            best = (1.0, OCR_LINKS[i])
+        if best:
+            union(i, best[1])
+
     groups = collections.defaultdict(list)
     for i in order:
         groups[find(i)].append(i)
@@ -237,9 +268,9 @@ def find_duplicate_groups(exams):
         if len(g) < 2:
             continue
         clusters = []
-        for x in g:
+        for x in sorted(g, key=lambda k: bool(Q[k].get("optionsInImage"))):
             for c in clusters:
-                if compatible(Q[c[0]], Q[x]):
+                if Q[x].get("optionsInImage") or compatible(Q[c[0]], Q[x]):
                     c.append(x)
                     break
             else:
