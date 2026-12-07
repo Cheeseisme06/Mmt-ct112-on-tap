@@ -4,12 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ôn tập Mạng máy tính CT112</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('ct112-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body>
 <header class="topbar">
-  <button class="icon-btn" id="menuBtn" aria-label="Mở danh sách đề">☰</button>
+  <button class="icon-btn" id="menuBtn" aria-label="Mở danh sách đề" aria-controls="sidebar" aria-expanded="false">☰</button>
   <h1>CT112 · Ôn tập</h1>
   <div class="search-wrap">
     <input id="search" type="search" placeholder="Tìm câu hỏi / đáp án…" autocomplete="off">
@@ -32,6 +37,7 @@
       <button id="resetAll" class="ghost danger-text">Xóa toàn bộ tiến độ</button>
     </div>
   </aside>
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
   <main id="main">
     <section id="searchResults" hidden></section>

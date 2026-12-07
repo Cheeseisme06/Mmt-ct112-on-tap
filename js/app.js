@@ -9,18 +9,49 @@
 
   function load() {
     try { return Object.assign({ answers: {}, review: {}, wrong: {}, pos: {}, last: null, autoRemove: true }, JSON.parse(localStorage.getItem(KEY) || '{}')); }
-    catch (e) { return { answers: {}, wrong: {}, pos: {}, last: null, autoRemove: true }; }
+    catch (e) { return { answers: {}, review: {}, wrong: {}, pos: {}, last: null, autoRemove: true }; }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  // Sidebar drawer (mobile)
+  function setSidebarOpen(open) {
+    const sb = $('#sidebar');
+    const bd = $('#sidebarBackdrop');
+    const btn = $('#menuBtn');
+    const isOpen = Boolean(open);
+    if (sb) sb.classList.toggle('open', isOpen);
+    if (bd) {
+      bd.classList.toggle('open', isOpen);
+      bd.setAttribute('aria-hidden', String(!isOpen));
+    }
+    if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+  }
+  setSidebarOpen(false);
+
+  // Theme toggle
+  function getTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+  function syncThemeBtn() {
+    const btn = $('#themeBtn');
+    if (!btn) return;
+    const isDark = getTheme() === 'dark';
+    btn.textContent = isDark ? '☀ LIGHT' : '☾ DARK';
+    btn.setAttribute('aria-label', isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
+    btn.setAttribute('title', isDark ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
+    btn.setAttribute('aria-pressed', String(isDark));
+  }
+  syncThemeBtn();
+
   fetch('data/exams.json').then((r) => r.json()).then((d) => {
     DATA = d.exams;
     DATA.forEach((ex) => ex.questions.forEach((q) => { byId[q.id] = q; deckOf[q.id] = ex; }));
-    $('#autoRemove').checked = state.autoRemove !== false;
+    const autoRemove = $('#autoRemove');
+    if (autoRemove) autoRemove.checked = state.autoRemove !== false;
     renderSidebar();
     openDeck(state.last && (state.last === '__wrong' || DATA.find((x) => x.id === state.last)) ? state.last : DATA[0].id);
-  }).catch(() => { $('#card').innerHTML = '<div class="empty">Không tải được data/exams.json. Hãy mở trang qua một web server (ví dụ Vercel hoặc <code>npx serve</code>).</div>'; });
+  }).catch(() => { const card = $('#card'); if (card) card.innerHTML = '<div class="empty">Không tải được data/exams.json. Hãy mở trang qua một web server (ví dụ Vercel hoặc <code>npx serve</code>).</div>'; });
 
   function deckProgress(ex) {
     let done = 0, ok = 0;
@@ -28,33 +59,48 @@
     return { done, ok, total: ex.questions.length };
   }
   function renderSidebar() {
+    if (!DATA) return;
     const html = DATA.map((ex) => {
       const p = deckProgress(ex), pct = Math.round((p.done / p.total) * 100);
-      return `<button class="deck${curDeck === ex.id ? ' active' : ''}" data-deck="${ex.id}">
+      const isCur = curDeck === ex.id;
+      return `<button class="deck${isCur ? ' active' : ''}" data-deck="${ex.id}"${isCur ? ' aria-current="true"' : ''}>
         <span class="deck-title">${esc(ex.title)}</span><span class="badge">${p.total}</span>
         <span class="meta"><span>Đã làm ${p.done}/${p.total}</span><span>Đúng ${p.ok}</span></span>
         <span class="mini"><span style="width:${pct}%"></span></span></button>`;
     }).join('');
-    $('#deckList').innerHTML = html;
-    $('#wrongCount').textContent = Object.keys(state.wrong).filter((id) => byId[id]).length;
-    document.querySelector('[data-deck="__wrong"]').classList.toggle('active', curDeck === '__wrong');
+    const deckList = $('#deckList');
+    if (deckList) deckList.innerHTML = html;
+    const wrongCount = $('#wrongCount');
+    if (wrongCount) wrongCount.textContent = Object.keys(state.wrong).filter((id) => byId[id]).length;
+    const wrongBtn = document.querySelector('[data-deck="__wrong"]');
+    if (wrongBtn) {
+      const isWrong = curDeck === '__wrong';
+      wrongBtn.classList.toggle('active', isWrong);
+      if (isWrong) wrongBtn.setAttribute('aria-current', 'true');
+      else wrongBtn.removeAttribute('aria-current');
+    }
   }
 
   function openDeck(id) {
+    if (!DATA) return;
     curDeck = id; state.last = id; save();
+    const resetDeck = $('#resetDeck');
     if (id === '__wrong') {
       state.review = {};
       list = Object.keys(state.wrong).filter((x) => byId[x]).map((x) => byId[x]);
       $('#deckTitle').textContent = 'Ôn lại câu sai';
-      $('#resetDeck').textContent = 'Làm lại lượt ôn'; $('#resetDeck').hidden = false;
+      if (resetDeck) { resetDeck.textContent = 'Làm lại lượt ôn'; resetDeck.hidden = false; }
     } else {
-      list = DATA.find((x) => x.id === id).questions;
-      $('#deckTitle').textContent = DATA.find((x) => x.id === id).title;
-      $('#resetDeck').textContent = 'Làm lại đề này'; $('#resetDeck').hidden = false;
+      const ex = DATA.find((x) => x.id === id);
+      if (!ex) return;
+      list = ex.questions;
+      $('#deckTitle').textContent = ex.title;
+      if (resetDeck) { resetDeck.textContent = 'Làm lại đề này'; resetDeck.hidden = false; }
     }
     idx = Math.min(state.pos[id] || 0, Math.max(list.length - 1, 0));
-    $('#searchResults').hidden = true; $('#quiz').hidden = false;
-    $('#sidebar').classList.remove('open');
+    const sr = $('#searchResults'); if (sr) sr.hidden = true;
+    const quiz = $('#quiz'); if (quiz) quiz.hidden = false;
+    setSidebarOpen(false);
     renderSidebar(); render();
   }
 
@@ -80,12 +126,13 @@
     let h = `<div class="q-meta">${tags.join('')}</div>`;
     const qText = q.ocr && q.optionsInImage ? 'Đọc câu hỏi và các lựa chọn trong ảnh, rồi chọn đáp án:' : q.question;
     h += `<p class="q-text">${esc(qText)}</p>`;
-    if (q.images && q.images.length) h += `<div class="q-imgs">${q.images.map((s) => `<img src="${esc(s)}" alt="Hình minh họa câu ${q.num}" loading="lazy">`).join('')}</div>`;
+    if (q.images && q.images.length) h += `<div class="q-imgs">${q.images.map((s) => `<img src="${esc(s)}" alt="Hình minh họa câu ${q.num}" loading="lazy" tabindex="0" role="button">`).join('')}</div>`;
     if (q.type === 'mcq') {
       h += '<div class="opts">' + q.options.map((o, i) => {
         let cls = '';
         if (a) { if (q.answer.includes(i)) cls = 'correct'; else if (a.sel.includes(i)) cls = 'wrong'; }
-        return `<button class="opt ${cls}" data-i="${i}" ${a ? 'disabled' : ''}><span class="letter">${L[i]}.</span><span>${esc(o)}</span></button>`;
+        const pressed = q.multi && !a ? ' aria-pressed="false"' : '';
+        return `<button class="opt ${cls}" data-i="${i}" ${a ? 'disabled' : ''}${pressed}><span class="letter">${L[i]}.</span><span>${esc(o)}</span></button>`;
       }).join('') + '</div>';
       if (q.multi && !a) h += '<div class="nav-row"><span class="muted">Chọn đủ các đáp án rồi bấm Kiểm tra</span><button id="checkBtn" class="primary">Kiểm tra</button></div>';
       if (a) h += explainBox(q, a.correct);
@@ -120,15 +167,25 @@
     const rec = Object.assign({ sel, correct, t: Date.now() }, extra || {});
     if (curDeck === '__wrong') { state.review[q.id] = rec; if (correct) state.answers[q.id] = rec; } else state.answers[q.id] = rec;
     if (!correct) state.wrong[q.id] = true;
-    else if (curDeck !== '__wrong' || $('#autoRemove').checked) delete state.wrong[q.id];
+    else if (curDeck !== '__wrong' || $('#autoRemove')?.checked) delete state.wrong[q.id];
     save(); renderSidebar();
   }
   function bindCard(q) {
-    document.querySelectorAll('.q-imgs img').forEach((img) => img.addEventListener('click', () => openLightbox(img.src)));
+    document.querySelectorAll('.q-imgs img').forEach((img) => {
+      img.addEventListener('click', () => openLightbox(img.src));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img.src); }
+      });
+    });
     if (q.type === 'mcq' && !ans(q)) {
       document.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
         const i = +b.dataset.i;
-        if (q.multi) { pending = pending.includes(i) ? pending.filter((x) => x !== i) : pending.concat(i); b.classList.toggle('sel'); return; }
+        if (q.multi) {
+          pending = pending.includes(i) ? pending.filter((x) => x !== i) : pending.concat(i);
+          const selected = b.classList.toggle('sel');
+          b.setAttribute('aria-pressed', String(selected));
+          return;
+        }
         record(q, [i], q.answer.length === 1 && q.answer[0] === i); render();
       }));
       const cb = $('#checkBtn');
@@ -146,58 +203,97 @@
   }
   function renderNav() {
     const done = list.filter((q) => ans(q)).length;
-    $('#progressBar').style.width = (list.length ? (done / list.length) * 100 : 0) + '%';
+    const progressBar = $('#progressBar');
+    if (progressBar) progressBar.style.width = (list.length ? (done / list.length) * 100 : 0) + '%';
     const ok = list.filter((q) => ans(q) && ans(q).correct).length;
-    $('#deckStats').textContent = `${list.length} câu · đã làm ${done} · đúng ${ok}`;
-    $('#pos').textContent = `${idx + 1} / ${list.length}`;
-    $('#qnav').innerHTML = list.map((q, i) => {
-      const a = ans(q);
-      const c = a ? (a.self === null ? '' : a.correct ? 'ok' : 'bad') : '';
-      return `<button class="${c}${i === idx ? ' cur' : ''}" data-j="${i}">${i + 1}</button>`;
-    }).join('');
-    $('#prevBtn').disabled = idx === 0; $('#nextBtn').disabled = idx >= list.length - 1;
-    if (curDeck === '__wrong' && list.length && done === list.length) $('#deckStats').textContent += ' · Xong lượt! Bấm “Làm lại lượt ôn” để gỡ câu đúng và làm lại câu sai';
+    const deckStats = $('#deckStats');
+    if (deckStats) deckStats.textContent = `${list.length} câu · đã làm ${done} · đúng ${ok}`;
+    const pos = $('#pos');
+    if (pos) pos.textContent = `${idx + 1} / ${list.length}`;
+    const qnav = $('#qnav');
+    if (qnav) {
+      qnav.innerHTML = list.map((q, i) => {
+        const a = ans(q);
+        const c = a ? (a.self === null ? '' : a.correct ? 'ok' : 'bad') : '';
+        const isCur = i === idx;
+        return `<button class="${c}${isCur ? ' cur' : ''}" data-j="${i}" aria-label="Câu ${i + 1}"${isCur ? ' aria-current="true"' : ''}>${i + 1}</button>`;
+      }).join('');
+      const curBtn = qnav.querySelector('button.cur');
+      if (curBtn) curBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    const prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn');
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx >= list.length - 1;
+    if (deckStats && curDeck === '__wrong' && list.length && done === list.length) deckStats.textContent += ' · Xong lượt! Bấm “Làm lại lượt ôn” để gỡ câu đúng và làm lại câu sai';
   }
-  $('#qnav').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { idx = +b.dataset.j; render(); } });
-  $('#prevBtn').addEventListener('click', () => { if (idx > 0) { idx--; render(); window.scrollTo({ top: 0 }); } });
-  $('#nextBtn').addEventListener('click', () => {
+  $('#qnav')?.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    idx = +b.dataset.j;
+    render();
+    $(`#qnav button[data-j="${idx}"]`)?.focus({ preventScroll: true });
+  });
+  $('#prevBtn')?.addEventListener('click', () => { if (idx > 0) { idx--; render(); window.scrollTo({ top: 0 }); } });
+  $('#nextBtn')?.addEventListener('click', () => {
     if (idx < list.length - 1) { idx++; render(); window.scrollTo({ top: 0 }); } else render();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT' || !$('#lightbox').hidden) return;
-    if (e.key === 'ArrowRight') $('#nextBtn').click();
-    if (e.key === 'ArrowLeft') $('#prevBtn').click();
+    const lb = $('#lightbox');
+    if (e.key === 'Escape') {
+      if (lb && !lb.hidden) { closeLightbox(); return; }
+      if ($('#sidebar')?.classList.contains('open')) {
+        setSidebarOpen(false);
+        $('#menuBtn')?.focus();
+      }
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = e.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return;
+    if ((lb && !lb.hidden) || $('#sidebar')?.classList.contains('open') || !$('#searchResults')?.hidden) return;
+    if (e.key === 'ArrowRight') $('#nextBtn')?.click();
+    if (e.key === 'ArrowLeft') $('#prevBtn')?.click();
     const k = '1234abcd'.indexOf(e.key.toLowerCase());
     if (k >= 0) { const b = document.querySelectorAll('.opt')[k % 4]; if (b && !b.disabled) b.click(); }
   });
-  document.querySelector('.sidebar').addEventListener('click', (e) => { const b = e.target.closest('[data-deck]'); if (b) openDeck(b.dataset.deck); });
-  $('#resetDeck').addEventListener('click', () => {
+  document.querySelector('.sidebar')?.addEventListener('click', (e) => { const b = e.target.closest('[data-deck]'); if (b) openDeck(b.dataset.deck); });
+  $('#sidebarBackdrop')?.addEventListener('click', () => {
+    setSidebarOpen(false);
+    $('#menuBtn')?.focus();
+  });
+  $('#resetDeck')?.addEventListener('click', () => {
+    if (!DATA || !curDeck) return;
     if (curDeck === '__wrong') { state.pos.__wrong = 0; openDeck('__wrong'); return; }
     if (!confirm('Làm lại đề này? Tiến độ của đề sẽ bị xóa (danh sách câu sai vẫn giữ).')) return;
     list.forEach((q) => delete state.answers[q.id]); state.pos[curDeck] = 0; idx = 0; save(); renderSidebar(); render();
   });
-  $('#resetAll').addEventListener('click', () => {
+  $('#resetAll')?.addEventListener('click', () => {
+    if (!DATA || !curDeck) return;
     if (!confirm('Xóa TOÀN BỘ tiến độ và danh sách câu sai?')) return;
-    state = { answers: {}, review: {}, wrong: {}, pos: {}, last: curDeck, autoRemove: $('#autoRemove').checked }; save(); openDeck(curDeck);
+    state = { answers: {}, review: {}, wrong: {}, pos: {}, last: curDeck, autoRemove: $('#autoRemove')?.checked ?? true }; save(); openDeck(curDeck);
   });
-  $('#autoRemove').addEventListener('change', (e) => { state.autoRemove = e.target.checked; save(); });
-  $('#menuBtn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
-  $('#themeBtn').addEventListener('click', () => {
-    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = t; try { localStorage.setItem('ct112-theme', t); } catch (e) {}
+  $('#autoRemove')?.addEventListener('change', (e) => { state.autoRemove = e.target.checked; save(); });
+  $('#menuBtn')?.addEventListener('click', () => setSidebarOpen(!$('#sidebar')?.classList.contains('open')));
+  $('#themeBtn')?.addEventListener('click', () => {
+    const t = getTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('ct112-theme', t); } catch (e) {}
+    syncThemeBtn();
   });
 
   // Search
   const strip = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   let st;
-  $('#search').addEventListener('input', () => { clearTimeout(st); st = setTimeout(doSearch, 180); });
-  $('#searchScope').addEventListener('change', doSearch);
+  $('#search')?.addEventListener('input', () => { clearTimeout(st); st = setTimeout(doSearch, 180); });
+  $('#searchScope')?.addEventListener('change', doSearch);
   function doSearch() {
-    const raw = $('#search').value.trim();
+    if (!DATA) return;
+    const raw = ($('#search')?.value || '').trim();
     const box = $('#searchResults');
-    if (raw.length < 2) { box.hidden = true; $('#quiz').hidden = false; return; }
+    if (!box) return;
+    if (raw.length < 2) { box.hidden = true; const quiz = $('#quiz'); if (quiz) quiz.hidden = false; return; }
     const terms = strip(raw).split(/\s+/);
-    const pool = $('#searchScope').value === 'current' && curDeck !== '__wrong' ? DATA.filter((x) => x.id === curDeck) : DATA;
+    const pool = $('#searchScope')?.value === 'current' && curDeck !== '__wrong' ? DATA.filter((x) => x.id === curDeck) : DATA;
     const hits = [];
     pool.forEach((ex) => ex.questions.forEach((q, i) => {
       const hay = strip(q.question + ' ' + (q.options || []).join(' ') + ' ' + (q.answerText || ''));
@@ -207,24 +303,56 @@
     box.innerHTML = `<p class="muted">${hits.length} kết quả cho “${esc(raw)}”${hits.length > 200 ? ' (hiển thị 200 đầu tiên)' : ''}</p>` +
       hits.slice(0, 200).map((h) => {
         const ans = h.q.type === 'mcq' ? h.q.answer.map((k) => L[k] + '. ' + h.q.options[k]).join(' | ') : h.q.answerText;
-        return `<div class="hit" data-deck="${h.ex.id}" data-i="${h.i}"><div class="muted">${esc(h.ex.title)} · Câu ${h.q.num}</div><div>${hl(h.q.question.slice(0, 260))}</div><div class="muted">Đáp án: ${hl((ans || '').slice(0, 200))}</div></div>`;
+        return `<div class="hit" data-deck="${h.ex.id}" data-i="${h.i}" tabindex="0" role="button"><div class="muted">${esc(h.ex.title)} · Câu ${h.q.num}</div><div>${hl(h.q.question.slice(0, 260))}</div><div class="muted">Đáp án: ${hl((ans || '').slice(0, 200))}</div></div>`;
       }).join('');
-    box.hidden = false; $('#quiz').hidden = true;
+    box.hidden = false; const quiz = $('#quiz'); if (quiz) quiz.hidden = true;
   }
-  $('#searchResults').addEventListener('click', (e) => {
-    const h = e.target.closest('.hit'); if (!h) return;
-    state.pos[h.dataset.deck] = +h.dataset.i; $('#search').value = ''; openDeck(h.dataset.deck);
+  function openSearchHit(h) {
+    if (!h) return;
+    state.pos[h.dataset.deck] = +h.dataset.i;
+    const search = $('#search'); if (search) search.value = '';
+    openDeck(h.dataset.deck);
+  }
+  $('#searchResults')?.addEventListener('click', (e) => openSearchHit(e.target.closest('.hit')));
+  $('#searchResults')?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const h = e.target.closest('.hit');
+    if (!h) return;
+    e.preventDefault();
+    openSearchHit(h);
   });
 
   // Lightbox
-  let zoom = 1;
-  function openLightbox(src) { $('#lbImg').src = src; zoom = 1; applyZoom(); $('#lightbox').hidden = false; }
-  function applyZoom() { const img = $('#lbImg'); img.style.width = img.naturalWidth ? img.naturalWidth * zoom + 'px' : ''; $('#zoomReset').textContent = Math.round(zoom * 100) + '%'; }
-  $('#lbImg').addEventListener('load', () => { const w = Math.min(window.innerWidth - 40, $('#lbImg').naturalWidth * 1.5); zoom = w / $('#lbImg').naturalWidth; applyZoom(); });
-  $('#zoomIn').addEventListener('click', () => { zoom = Math.min(zoom * 1.25, 6); applyZoom(); });
-  $('#zoomOut').addEventListener('click', () => { zoom = Math.max(zoom / 1.25, 0.2); applyZoom(); });
-  $('#zoomReset').addEventListener('click', () => { zoom = 1; applyZoom(); });
-  $('#lbClose').addEventListener('click', () => { $('#lightbox').hidden = true; });
-  $('#lightbox').addEventListener('click', (e) => { if (e.target.id === 'lightbox' || e.target.id === 'lbStage') $('#lightbox').hidden = true; });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#lightbox').hidden = true; });
+  let zoom = 1, lastFocus = null;
+  function openLightbox(src) {
+    const lb = $('#lightbox'), img = $('#lbImg');
+    if (!lb || !img) return;
+    lastFocus = document.activeElement;
+    img.src = src; zoom = 1; applyZoom(); lb.hidden = false;
+    $('#lbClose')?.focus();
+  }
+  function closeLightbox() {
+    const lb = $('#lightbox');
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') lastFocus.focus();
+    lastFocus = null;
+  }
+  function applyZoom() {
+    const img = $('#lbImg'), zr = $('#zoomReset');
+    if (img) img.style.width = img.naturalWidth ? img.naturalWidth * zoom + 'px' : '';
+    if (zr) zr.textContent = Math.round(zoom * 100) + '%';
+  }
+  $('#lbImg')?.addEventListener('load', () => {
+    const img = $('#lbImg');
+    if (!img || !img.naturalWidth) return;
+    const w = Math.min(window.innerWidth - 40, img.naturalWidth * 1.5);
+    zoom = w / img.naturalWidth;
+    applyZoom();
+  });
+  $('#zoomIn')?.addEventListener('click', () => { zoom = Math.min(zoom * 1.25, 6); applyZoom(); });
+  $('#zoomOut')?.addEventListener('click', () => { zoom = Math.max(zoom / 1.25, 0.2); applyZoom(); });
+  $('#zoomReset')?.addEventListener('click', () => { zoom = 1; applyZoom(); });
+  $('#lbClose')?.addEventListener('click', closeLightbox);
+  $('#lightbox')?.addEventListener('click', (e) => { if (e.target.id === 'lightbox' || e.target.id === 'lbStage') closeLightbox(); });
 })();

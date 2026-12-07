@@ -1,0 +1,97 @@
+/* ==========================================================================
+   CT112 Ôn Tập — Neo-Brutalism Design Tokens
+   Light (:root) & Dark ([data-theme="dark"]) palettes
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Surfaces & Canvas */
+  --bg: #FFFDF2;
+  --bg-grid: rgba(17, 17, 17, 0.14);
+  --surface: #FFFFFF;
+  --surface-alt: #F4EFE1;
+
+  /* Ink */
+  --ink: #111111;
+  --ink-muted: #4A4A4A;
+
+  /* Borders */
+  --border-color: #111111;
+  --border-w: 3px;
+  --border-w-sm: 2px;
+  --border: var(--border-w) solid var(--border-color);
+  --border-sm: var(--border-w-sm) solid var(--border-color);
+
+  /* Hard Offset Shadows */
+  --shadow-color: #111111;
+  --shadow-sm: 3px 3px 0 var(--shadow-color);
+  --shadow-md: 5px 5px 0 var(--shadow-color);
+  --shadow-lg: 8px 8px 0 var(--shadow-color);
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+
+  /* Vibrant Neo-Brutalist Accents */
+  --accent-yellow: #FFE500;
+  --accent-cyan: #00D9FF;
+  --accent-pink: #FF5E84;
+  --accent-purple: #B388FF;
+  --on-accent: #111111;
+
+  /* Semantic Status */
+  --ok: #2EE59D;
+  --ok-bg: #D8FCEB;
+  --ok-ink: #0B3D26;
+
+  --bad: #FF4D6D;
+  --bad-bg: #FFE0E6;
+  --bad-ink: #5C0A1B;
+
+  --warn: #FF9F1C;
+  --warn-bg: #FFF0D1;
+
+  /* Layout Dimensions & Motion */
+  --topbar-h: 68px;
+  --sidebar-w: 310px;
+  --ease-snap: cubic-bezier(0.2, 0.85, 0.25, 1);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* Surfaces & Canvas */
+  --bg: #121216;
+  --bg-grid: rgba(245, 245, 240, 0.11);
+  --surface: #1D1D24;
+  --surface-alt: #262630;
+
+  /* Ink */
+  --ink: #F5F5F0;
+  --ink-muted: #B8B8C2;
+
+  /* Borders */
+  --border-color: #F5F5F0;
+  --border: var(--border-w) solid var(--border-color);
+  --border-sm: var(--border-w-sm) solid var(--border-color);
+
+  /* Hard Offset Shadows */
+  --shadow-color: #000000;
+  --shadow-sm: 3px 3px 0 var(--shadow-color);
+  --shadow-md: 5px 5px 0 var(--shadow-color);
+  --shadow-lg: 8px 8px 0 var(--shadow-color);
+
+  /* Semantic Status */
+  --ok-bg: #163B2B;
+  --ok-ink: #7CFFC4;
+
+  --bad-bg: #451822;
+  --bad-ink: #FF94A8;
+
+  --warn-bg: #3E2B10;
+
+  color-scheme: dark;
+}
