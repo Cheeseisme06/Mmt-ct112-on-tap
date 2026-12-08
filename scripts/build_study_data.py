@@ -1020,28 +1020,146 @@ def build_study_calc():
             "title": "13. Địa chỉ IP, Netmask, Subnetting & Broadcast",
             "page": 5,
             "html": """<section>
-<div class="formula-box">
-  <strong>Network ID = IP AND Netmask</strong><br>
-  <strong>Số mạng con = 2<sup>m</sup></strong> &nbsp;|&nbsp; <strong>Số host khả dụng / subnet = 2<sup>h</sup> − 2</strong> &nbsp;(m + h = số bit phần Host ban đầu)
-</div>
-<h4>Mẹo tính nhanh Netmask &amp; Network ID</h4>
+<h3>1. Phân lớp IPv4 (A/B/C/D/E) &amp; Dải Private (RFC 1918)</h3>
+<p>Địa chỉ <strong>IPv4</strong> dài <code>32 bit</code>, chia làm 4 octet (mỗi octet 8 bit, giá trị <code>0–255</code>) gồm phần <strong>Network ID</strong> (nhận dạng mạng) và phần <strong>Host ID</strong> (nhận dạng máy trạm).</p>
+<div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table>
+  <thead><tr><th>Lớp</th><th>Bit đầu</th><th>Octet 1</th><th>Default Mask</th><th>CIDR</th></tr></thead>
+  <tbody>
+    <tr><td><strong>A</strong></td><td><code>0</code></td><td><code>1 – 126</code></td><td><code>255.0.0.0</code></td><td><code>/8</code></td></tr>
+    <tr><td><strong>B</strong></td><td><code>10</code></td><td><code>128 – 191</code></td><td><code>255.255.0.0</code></td><td><code>/16</code></td></tr>
+    <tr><td><strong>C</strong></td><td><code>110</code></td><td><code>192 – 223</code></td><td><code>255.255.255.0</code></td><td><code>/24</code></td></tr>
+    <tr><td><strong>D</strong></td><td><code>1110</code></td><td><code>224 – 239</code></td><td>Multicast</td><td>—</td></tr>
+    <tr><td><strong>E</strong></td><td><code>1111</code></td><td><code>240 – 255</code></td><td>Dự phòng (nghiên cứu)</td><td>—</td></tr>
+  </tbody>
+</table></div>
 <ul>
-  <li>Octet nào có Netmask là <code>255</code> → khi AND với IP thì giữ nguyên octet đó của IP.</li>
-  <li>Octet nào có Netmask là <code>0</code> → khi AND với IP thì octet đó bằng <code>0</code>.</li>
-  <li><strong>Chuyển Netmask nhị phân sang thập phân:</strong> Nhóm theo từng 8 bit (octet), ví dụ <code>/24</code> = <code>255.255.255.0</code>, <code>/26</code> = <code>255.255.255.192</code>.</li>
-  <li><strong>Địa chỉ Broadcast:</strong> Giữ nguyên phần Network, đặt tất cả các bit phần Host bằng <code>1</code>.</li>
-  <li><strong>Tìm mạng chung (Supernetting / Route Aggregation):</strong> Chuyển danh sách IP sang nhị phân, tìm tiền tố chung dài nhất (longest common prefix).</li>
+  <li><strong>Dải Private (RFC 1918 — dùng trong LAN, không định tuyến trực tiếp trên Internet):</strong>
+    <ul>
+      <li>Lớp A: <code>10.0.0.0/8</code> (<code>10.0.0.0 – 10.255.255.255</code>)</li>
+      <li>Lớp B: <code>172.16.0.0/12</code> (<code>172.16.0.0 – 172.31.255.255</code>)</li>
+      <li>Lớp C: <code>192.168.0.0/16</code> (<code>192.168.0.0 – 192.168.255.255</code>)</li>
+    </ul>
+  </li>
+  <li><strong>Loopback (tự kiểm tra TCP/IP nội bộ):</strong> <code>127.0.0.0/8</code> (phổ biến nhất là <code>127.0.0.1</code> — vì vậy lớp A dừng ở <code>126</code>; dải <code>0.0.0.0/8</code> dành riêng cho định tuyến mặc định / mạng hiện tại).</li>
+  <li><strong>Phân biệt 3 khái niệm cốt lõi:</strong> <strong>Network ID</strong> = giữ phần Network, bit Host toàn <code>0</code>; <strong>Broadcast</strong> = giữ phần Network, bit Host toàn <code>1</code>; <strong>Subnet Mask</strong> = bit Network toàn <code>1</code>, bit Host toàn <code>0</code>.</li>
 </ul>
-<div class="tip-box"><strong>Lưu ý:</strong> Địa chỉ đầu tiên của subnet là <strong>Network ID</strong>, địa chỉ cuối cùng là <strong>Broadcast</strong> — cả hai không gán cho host nên phải trừ 2.</div>
+
+<h3>2. Công thức cốt lõi Subnetting &amp; CIDR</h3>
+<div class="formula-box"><strong>Network ID = IP AND Subnet Mask</strong>
+<strong>Bit host:</strong> h = 32 − n &nbsp;|&nbsp; <strong>Bit mượn:</strong> s = n − n<sub>gốc</sub>
+<strong>Số host dùng được:</strong> 2<sup>h</sup> − 2 &nbsp;(ngoại lệ /31 = 2 host P2P; /32 = 1 host)
+<strong>Số mạng con:</strong> 2<sup>s</sup> (CIDR, RFC 4632) &nbsp;|&nbsp; 2<sup>s</sup> − 2 (phân lớp hoàn toàn, RFC 950)
+<strong>Bước nhảy (Block Size):</strong> B = 256 − octet_mask_lẻ</div>
+<ul>
+  <li><strong>Prefix <code>/n</code>:</strong> Số bit <code>1</code> ở phần mạng (<code>n<sub>gốc</sub></code> là prefix ban đầu: lớp A = <code>8</code>, lớp B = <code>16</code>, lớp C = <code>24</code>, hoặc tiền tố mạng đề cho).</li>
+  <li><strong>Quy đổi số bit <code>1</code> lẻ trong 1 octet sang thập phân:</strong> <code>1→128</code>, <code>2→192</code>, <code>3→224</code>, <code>4→240</code>, <code>5→248</code>, <code>6→252</code>, <code>7→254</code>, <code>8→255</code>.</li>
+  <li><strong>Octet thú vị (interesting octet):</strong> Là octet của Subnet Mask khác <code>255</code> và khác <code>0</code> (giá trị từ <code>128</code> đến <code>254</code>). Bước nhảy <code>B = 256 − octet_mask_lẻ</code> áp dụng tại đúng octet đó.</li>
+  <li><strong>Chọn prefix khi thiết kế mạng (Subnetting / VLSM):</strong>
+    <ul>
+      <li>Cần <code>H</code> host dùng được → chọn <code>h</code> nhỏ nhất sao cho <code>2<sup>h</sup> − 2 ≥ H</code> ⇒ <code>n = 32 − h</code>.</li>
+      <li>Cần <code>S</code> mạng con → chọn <code>s</code> nhỏ nhất sao cho <code>2<sup>s</sup> ≥ S</code> (hoặc <code>2<sup>s</sup> − 2 ≥ S</code> nếu đề ghi <em>theo chuẩn phân lớp hoàn toàn</em>) ⇒ <code>n = n<sub>gốc</sub> + s</code>.</li>
+    </ul>
+  </li>
+</ul>
+<div class="tip-box"><strong>Lưu ý &amp; ngoại lệ chuẩn RFC:</strong> Với mỗi subnet từ <code>/0</code> đến <code>/30</code>, địa chỉ đầu tiên là <strong>Network ID</strong> và địa chỉ cuối cùng là <strong>Broadcast</strong> — cả hai không gán cho host nên phải trừ 2 (<code>2<sup>h</sup> − 2</code>). Ngoại lệ: <code>/31</code> (RFC 3021, liên kết Point-to-Point không cần Broadcast) dùng được cả <strong>2</strong> IP; <code>/32</code> (RFC 4632, host route) đại diện cho <strong>1</strong> host duy nhất.</div>
+
+<h3>3. Bảng tra nhanh <code>/24</code> → <code>/30</code></h3>
+<div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table>
+  <thead><tr><th>Prefix</th><th>Subnet Mask</th><th>Bước nhảy (B)</th><th>Tổng IP</th><th>Host dùng được</th></tr></thead>
+  <tbody>
+    <tr><td><strong><code>/24</code></strong></td><td><code>255.255.255.0</code></td><td><code>256</code></td><td><code>256</code></td><td><code>254</code></td></tr>
+    <tr><td><strong><code>/25</code></strong></td><td><code>255.255.255.128</code></td><td><code>128</code></td><td><code>128</code></td><td><code>126</code></td></tr>
+    <tr><td><strong><code>/26</code></strong></td><td><code>255.255.255.192</code></td><td><code>64</code></td><td><code>64</code></td><td><code>62</code></td></tr>
+    <tr><td><strong><code>/27</code></strong></td><td><code>255.255.255.224</code></td><td><code>32</code></td><td><code>32</code></td><td><code>30</code></td></tr>
+    <tr><td><strong><code>/28</code></strong></td><td><code>255.255.255.240</code></td><td><code>16</code></td><td><code>16</code></td><td><code>14</code></td></tr>
+    <tr><td><strong><code>/29</code></strong></td><td><code>255.255.255.248</code></td><td><code>8</code></td><td><code>8</code></td><td><code>6</code></td></tr>
+    <tr><td><strong><code>/30</code></strong></td><td><code>255.255.255.252</code></td><td><code>4</code></td><td><code>4</code></td><td><code>2</code></td></tr>
+  </tbody>
+</table></div>
+<p><strong>Mở rộng nhanh cho <code>/17</code>–<code>/23</code> (bước nhảy ở octet 3):</strong> <code>/19 = 255.255.224.0</code> (<code>B = 32</code>, <code>8.190</code> host) • <code>/20 = 255.255.240.0</code> (<code>B = 16</code>, <code>4.094</code> host) • <code>/21 = 255.255.248.0</code> (<code>B = 8</code>, <code>2.046</code> host) • <code>/22 = 255.255.252.0</code> (<code>B = 4</code>, <code>1.022</code> host) • <code>/23 = 255.255.254.0</code> (<code>B = 2</code>, <code>510</code> host).</p>
+
+<h3>4. 4 Ví dụ giải chi tiết từng bước</h3>
+
+<h4>Ví dụ 1 (Octet 4 — <code>/26</code> và <code>/29</code>): Tìm Network, Broadcast, First Host, Last Host</h4>
+<p><strong>a) Cho địa chỉ <code>192.168.10.75/26</code>:</strong></p>
+<ol>
+  <li><strong>Subnet Mask:</strong> <code>/26 = 24 + 2</code> bit <code>1</code> → <code>255.255.255.192</code> (octet thú vị là <strong>octet 4</strong> = <code>192</code>).</li>
+  <li><strong>Bước nhảy:</strong> <code>B = 256 − 192 = 64</code> → các mốc subnet ở octet 4: <code>0, 64, 128, 192</code>.</li>
+  <li><strong>Xác định khối chứa <code>.75</code>:</strong> Vì <code>64 ≤ 75 &lt; 128</code> nên rơi vào khối <code>[64 .. 127]</code>.</li>
+  <li><strong>Kết quả:</strong> Network ID = <code>192.168.10.64</code> • Broadcast = <code>192.168.10.127</code> • First Host = <code>192.168.10.65</code> • Last Host = <code>192.168.10.126</code> (gồm <code>2<sup>6</sup> − 2 = 62</code> host dùng được).</li>
+</ol>
+<p><strong>b) Cho mạng con <code>181.16.21.8/29</code>:</strong></p>
+<ol>
+  <li><strong>Subnet Mask:</strong> <code>/29 = 24 + 5</code> bit <code>1</code> → <code>255.255.255.248</code>.</li>
+  <li><strong>Bước nhảy:</strong> <code>B = 256 − 248 = 8</code> → các mốc ở octet 4: <code>0, 8, 16, 24…</code></li>
+  <li><strong>Xác định khối:</strong> <code>.8</code> là đầu khối <code>[8 .. 15]</code> (mốc kế tiếp là <code>16</code>, trừ 1 ra <code>15</code>).</li>
+  <li><strong>Kết quả:</strong> Network ID = <code>181.16.21.8</code> • Broadcast = <code>181.16.21.15</code> • First Host = <code>181.16.21.9</code> • Last Host = <code>181.16.21.14</code> (gồm <code>2<sup>3</sup> − 2 = 6</code> host dùng được).</li>
+</ol>
+
+<h4>Ví dụ 2 (Octet 3 — <code>/20</code>): Bước nhảy nằm ở octet thứ 3</h4>
+<p><strong>Đề bài:</strong> Cho địa chỉ <code>10.1.20.5/20</code>. Tìm Subnet Mask, Network ID, Broadcast, dải Host và số host dùng được.</p>
+<ol>
+  <li><strong>Subnet Mask:</strong> <code>/20 = 16 + 4</code> bit <code>1</code> → <code>255.255.240.0</code> (octet thú vị là <strong>octet 3</strong> = <code>240</code>; octet 4 = <code>0</code>).</li>
+  <li><strong>Bước nhảy tại octet 3:</strong> <code>B = 256 − 240 = 16</code> → các mốc ở octet 3: <code>0, 16, 32, 48…</code></li>
+  <li><strong>Xác định khối chứa octet 3 = <code>20</code>:</strong> Vì <code>16 ≤ 20 &lt; 32</code> nên octet 3 trải từ <code>16</code> đến <code>31</code> (<code>32 − 1</code>).</li>
+  <li><strong>Xử lý octet 4:</strong> Với Network ID đặt octet 4 = <code>0</code>; với Broadcast đặt octet 4 = <code>255</code>.</li>
+  <li><strong>Kết quả:</strong>
+    <ul>
+      <li>Network ID: <code>10.1.16.0</code> &nbsp;|&nbsp; Broadcast: <code>10.1.31.255</code></li>
+      <li>Dải Host dùng được: <code>10.1.16.1 – 10.1.31.254</code></li>
+      <li>Số host dùng được: <code>h = 32 − 20 = 12</code> bit → <code>2<sup>12</sup> − 2 = 4.094</code> host.</li>
+    </ul>
+  </li>
+</ol>
+
+<h4>Ví dụ 3 (Chia mạng theo số host / VLSM): Phòng 50 host &amp; Liên kết Point-to-Point</h4>
+<p><strong>a) Phòng thực hành cần cấp IP cho 50 máy tính (kèm 1 cổng Gateway của Router = 51 IP):</strong></p>
+<ol>
+  <li>Tìm số bit host <code>h</code> nhỏ nhất sao cho <code>2<sup>h</sup> − 2 ≥ 51</code>: thử <code>h = 5 → 30</code> (thiếu); thử <code>h = 6 → 2<sup>6</sup> − 2 = 62 ≥ 51</code> (vừa đủ, tiết kiệm nhất).</li>
+  <li>Tính prefix &amp; mask: <code>n = 32 − 6 = /26</code> → Subnet Mask = <code>255.255.255.192</code> (<code>B = 64</code>).</li>
+  <li>Nếu chia từ mạng <code>192.168.100.0/24</code> (mượn <code>s = 26 − 24 = 2</code> bit → <code>2<sup>2</sup> = 4</code> mạng con): lấy mạng con đầu tiên <code>192.168.100.0/26</code> (host <code>192.168.100.1 – 192.168.100.62</code>, broadcast <code>192.168.100.63</code>).</li>
+</ol>
+<p><strong>b) Liên kết Point-to-Point giữa 2 Router (cần đúng 2 IP host):</strong></p>
+<ol>
+  <li>Chọn <code>h</code> nhỏ nhất sao cho <code>2<sup>h</sup> − 2 ≥ 2</code> ⇒ <code>h = 2</code> (<code>2<sup>2</sup> − 2 = 2</code> host).</li>
+  <li>Prefix: <code>n = 32 − 2 = /30</code> → Subnet Mask = <code>255.255.255.252</code> (<code>B = 4</code>).</li>
+  <li>Cắt tiếp từ vùng còn trống theo VLSM: <code>192.168.100.64/30</code> → Network <code>192.168.100.64</code>, 2 IP cho 2 cổng Router là <code>192.168.100.65</code> và <code>192.168.100.66</code>, Broadcast <code>192.168.100.67</code>.</li>
+</ol>
+
+<h4>Ví dụ 4 (Kiểm tra 2 IP có cùng mạng con không &amp; AND nhị phân)</h4>
+<p><strong>Đề bài:</strong> Hai máy tính <code>A: 192.168.1.60/26</code> và <code>B: 192.168.1.70/26</code> nối chung vào một Switch. Hai máy có cùng mạng con (ping trực tiếp không cần Router) không?</p>
+<ol>
+  <li><strong>Cách 1 — So sánh nhanh bằng Bước nhảy:</strong> Prefix <code>/26</code> có <code>B = 64</code>, các khối ở octet 4 là <code>[0..63]</code>, <code>[64..127]</code>, <code>[128..191]</code>, <code>[192..255]</code>.
+    <ul>
+      <li>Máy A (<code>.60</code>) thuộc khối <code>[0..63]</code> ⇒ Network ID = <code>192.168.1.0/26</code>.</li>
+      <li>Máy B (<code>.70</code>) thuộc khối <code>[64..127]</code> ⇒ Network ID = <code>192.168.1.64/26</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Cách 2 — Kiểm chứng bằng phép AND nhị phân tại octet 4 (<code>Mask = 192 = 11000000<sub>2</sub></code>):</strong>
+    <ul>
+      <li>Máy A: <code>60 = 00111100<sub>2</sub></code> AND <code>11000000<sub>2</sub></code> = <code>00000000<sub>2</sub></code> = <code>0</code> ⇒ <code>192.168.1.0</code>.</li>
+      <li>Máy B: <code>70 = 01000110<sub>2</sub></code> AND <code>11000000<sub>2</sub></code> = <code>01000000<sub>2</sub></code> = <code>64</code> ⇒ <code>192.168.1.64</code>.</li>
+    </ul>
+  </li>
+  <li><strong>Kết luận:</strong> Hai Network ID khác nhau (<code>192.168.1.0 ≠ 192.168.1.64</code>) ⇒ <strong>KHÔNG cùng mạng con</strong>; Switch tầng 2 không định tuyến được giữa hai máy, bắt buộc phải đi qua <strong>Router</strong>.</li>
+</ol>
+
 <div class="alt-method-box">
-  <div class="alt-method-title">💡 Cách giải khác dễ hiểu &amp; mẹo kiểm tra nhanh (Phương pháp Block Size / Magic Number)</div>
+  <div class="alt-method-title">💡 Mẹo tính nhẩm 10 giây bằng Block Size &amp; Các bẫy đi thi hay gặp</div>
   <ol>
-    <li><strong>Tìm octet "nhạy cảm" (interesting octet):</strong> Là octet đầu tiên của Netmask khác <code>255</code> (ví dụ <code>/26 = 255.255.255.192</code> → octet thứ 4 là <code>192</code>).</li>
-    <li><strong>Tính bước nhảy (Block Size):</strong> <code>B = 256 − giá_trị_mask_octet</code>. Với <code>192</code>: <code>B = 256 − 192 = 64</code>.</li>
-    <li><strong>Liệt kê các subnet bằng bội số của <code>B</code>:</strong> <code>0, 64, 128, 192</code>. Ví dụ IP <code>192.168.1.135/26</code> nằm trong khoảng <code>[128, 191]</code> ⇒ <strong>Network ID</strong> = <code>.128</code>, <strong>Broadcast</strong> = <code>.191</code> (số kế tiếp trừ 1), <strong>Host khả dụng</strong> = <code>.129 – .190</code>. Không cần đổi sang nhị phân!</li>
-    <li><strong>⚠️ Bẫy hay gặp &amp; ngoại lệ chuẩn RFC:</strong> Công thức <code>2<sup>h</sup> − 2</code> áp dụng cho <code>/0</code> đến <code>/30</code>. Riêng <code>/31</code> (RFC 3021, liên kết point-to-point) dùng được cả <strong>2</strong> địa chỉ; <code>/32</code> (RFC 4632, host route) đại diện cho <strong>1</strong> host duy nhất.</li>
+    <li><strong>Quy trình nhẩm 10 giây không cần đổi nhị phân:</strong>
+      <ul>
+        <li><em>Bước 1 — Chia đôi lấy bước nhảy <code>B</code>:</em> Nhớ mốc <code>/24 = 256</code> rồi chia đôi dần: <code>/25 → 128</code>, <code>/26 → 64</code>, <code>/27 → 32</code>, <code>/28 → 16</code>, <code>/29 → 8</code>, <code>/30 → 4</code> (suy ra ngay octet mask = <code>256 − B</code>).</li>
+        <li><em>Bước 2 — Khoanh khối chứa IP:</em> Tìm bội số lớn nhất của <code>B</code> nhỏ hơn hoặc bằng giá trị tại octet thú vị → đó là <strong>Network ID</strong>; lấy mốc kế tiếp trừ <code>1</code> → đó là <strong>Broadcast</strong>.</li>
+        <li><em>Bước 3 — Suy ra Host:</em> <strong>First Host</strong> = Network + <code>1</code>; <strong>Last Host</strong> = Broadcast − <code>1</code>.</li>
+      </ul>
+    </li>
+    <li><strong>⚠️ Bẫy 1 — Classful <code>2<sup>s</sup> − 2</code> vs CIDR <code>2<sup>s</sup></code>:</strong> Nếu câu hỏi ghi rõ <em>"theo chuẩn phân lớp hoàn toàn"</em> (RFC 950) thì trừ 2 mạng con toàn <code>0</code> và toàn <code>1</code> (ví dụ mượn <code>3</code> bit → <code>2<sup>3</sup> − 2 = 6</code> mạng con). Ngược lại, bài chia mạng CIDR hiện đại (RFC 4632) dùng trọn <code>2<sup>s</sup></code> (<code>3</code> bit → <code>8</code> mạng con).</li>
+    <li><strong>⚠️ Bẫy 2 — Nhầm Broadcast với Last Host (hoặc gán Network ID cho máy):</strong> Trong khối <code>192.168.1.0/26</code> (<code>.0 .. .63</code>), địa chỉ <code>.0</code> là Network ID và <code>.63</code> là Broadcast — cả hai <strong>không hợp lệ</strong> cho máy trạm; dải gán được chỉ là <code>.1 – .62</code>.</li>
+    <li><strong>⚠️ Bẫy 3 — Quên đổi octet 3 &amp; đặt octet 4 khi <code>/17</code>–<code>/23</code>:</strong> Với <code>/20</code> (<code>255.255.240.0</code>), bước nhảy <code>B = 16</code> nằm ở <strong>octet 3</strong>, còn octet 4 của Network phải bằng <code>0</code> và của Broadcast phải bằng <code>255</code> (<code>10.1.16.0 – 10.1.31.255</code>, không phải <code>10.1.16.255</code>!).</li>
+    <li><strong>⚠️ Bẫy 4 — Thiếu cổng Gateway khi chia VLSM:</strong> Nếu đề nói "50 máy tính + 1 cổng Router Gateway", tổng IP cần dùng là <code>51</code> (vẫn vừa <code>/26 = 62</code> host, nhưng nếu là <code>62</code> máy + <code>1</code> Gateway = <code>63</code> IP thì <code>/26</code> sẽ thiếu và phải lên <code>/25</code>!).</li>
   </ol>
-  <p class="alt-method-src">Nguồn đối chiếu: RFC 4632 (CIDR), RFC 3021 (/31 Point-to-Point); Kurose &amp; Ross — Ch. 4.</p>
+  <p class="alt-method-src">Nguồn đối chiếu: RFC 1918 (Private IPv4), RFC 950 (Classful Subnetting), RFC 4632 (CIDR), RFC 3021 (/31 Point-to-Point); Kurose &amp; Ross — Computer Networking, Ch. 4.</p>
 </div>
 </section>""",
         },
