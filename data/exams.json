@@ -6255,9 +6255,9 @@
             "K=109, Z=121",
             "K=109, Z=120"
           ],
-          "explanation": "Theo hình: K = 109, Z = 120 (Ack = Seq + số byte nhận).",
+          "explanation": "'helloKiwi' dài 9 byte → B gửi ack = 100 + 9 = 109 (nên K = 109); 'helloCherry' dài 11 byte → A gửi ack Z = 120 + 11 = 131.",
           "answer": [
-            3
+            1
           ],
           "id": "de05-9",
           "num": 9
@@ -10338,7 +10338,7 @@
           "answer": [
             0
           ],
-          "explanation": "10Base-5 tối đa 500 m.",
+          "explanation": "10Base-2 (Thin coax): chiều dài tối đa mỗi đoạn cáp là 185 m.",
           "ocr": true,
           "id": "de09-9",
           "num": 9
@@ -10804,7 +10804,7 @@
           "answer": [
             3
           ],
-          "explanation": "UDP không cần thiết lập nối kết → b sai.",
+          "explanation": "UDP là giao thức không nối kết (connectionless), không cần thiết lập nối kết trước khi truyền nhận → D sai.",
           "ocr": true,
           "id": "de09-31",
           "num": 31,
@@ -10892,7 +10892,7 @@
           "answer": [
             3
           ],
-          "explanation": "POP3 110, POP3S 995.",
+          "explanation": "SMTP dùng cổng 25 (hoặc 587), SMTPS dùng cổng 465.",
           "ocr": true,
           "id": "de09-35",
           "num": 35,
@@ -11044,7 +11044,7 @@
           "answer": [
             1
           ],
-          "explanation": "10Base5 (Thick coax): đoạn cáp tối đa 500 m.",
+          "explanation": "Chuẩn IEEE 802.3ae (10GBASE-LR) trên cáp quang đơn mode đạt khoảng cách tối đa 10 km (10.000 m).",
           "ocr": true,
           "id": "de09-42",
           "num": 42,
@@ -11831,7 +11831,7 @@
           "answer": [
             1
           ],
-          "explanation": "Không nối kết CÓ báo nhận dùng cho kênh kém tin cậy như mạng không dây.",
+          "explanation": "Dịch vụ không nối kết không báo nhận (unacknowledged connectionless) thích hợp cho kênh truyền có tỷ lệ lỗi thấp như mạng LAN có dây (Ethernet).",
           "ocr": true,
           "id": "de09-78",
           "num": 78,
@@ -18479,7 +18479,7 @@
             "Giao thức",
             "Dịch vụ"
           ],
-          "explanation": "Trong mạng dạng vòng (Ring Topology), mỗi nút mạng được kết nối với đúng hai nút kế cận, tạo thành một vòng khép kín truyền tín hiệu theo một chiều.",
+          "explanation": "Dịch vụ (Service) mô tả tập các thao tác/chức năng mà một tầng (hoặc thành phần mạng) cung cấp cho các thành phần giao tiếp với nó, không lộ chi tiết cài đặt bên trong.",
           "answer": [
             3
           ],
@@ -18496,7 +18496,7 @@
             "Logical Area Network",
             "Local Area Network"
           ],
-          "explanation": "Trong mạng dạng sao (Star Topology), tất cả các máy trạm đều kết nối tập trung về một thiết bị trung tâm (Hub hoặc Switch).",
+          "explanation": "LAN là viết tắt của Local Area Network (Mạng cục bộ), kết nối các máy tính và thiết bị trong phạm vi địa lý nhỏ như văn phòng, trường học hoặc tòa nhà.",
           "answer": [
             3
           ],
@@ -18513,7 +18513,7 @@
             "Không kết nối",
             "Bán kết nối"
           ],
-          "explanation": "Trong topo dạng lưới hoàn toàn (Full Mesh), giữa mỗi cặp máy tính bất kỳ đều có một liên kết chuyên dụng trực tiếp. Công thức tính số đường liên kết: N*(N-1)/2.",
+          "explanation": "Dịch vụ không kết nối (Connectionless) vận hành theo mô hình thư tín bưu điện: mỗi gói tin mang đầy đủ địa chỉ đích và được gửi độc lập không cần thiết lập nối kết trước (khác với định hướng kết nối giống cuộc gọi điện thoại).",
           "answer": [
             2
           ],
@@ -18530,7 +18530,7 @@
             "Giao thức",
             "Giao diện"
           ],
-          "explanation": "Mô hình tham chiếu OSI gồm 7 tầng: Vật lý (Physical), Liên kết dữ liệu (Data Link), Mạng (Network), Giao vận (Transport), Phiên (Session), Trình diễn (Presentation), Ứng dụng (Application).",
+          "explanation": "Giao diện (Interface) nằm giữa hai tầng liền kề, mô tả cách thức và các thao tác cơ bản để thành phần phía trên truy cập và sử dụng dịch vụ do tầng dưới cung cấp.",
           "answer": [
             3
           ],
@@ -18547,7 +18547,7 @@
             "WiMAX Area Netwoke",
             "Wireless Area Network"
           ],
-          "explanation": "Mô hình TCP/IP gồm 4 tầng: Tầng truy nhập mạng (Network Access), Tầng mạng/Internet (Internet), Tầng giao vận (Transport), và Tầng ứng dụng (Application).",
+          "explanation": "WAN là viết tắt của Wide Area Network (Mạng diện rộng), kết nối nhiều mạng LAN trên phạm vi địa lý rộng lớn giữa các thành phố, quốc gia hoặc châu lục.",
           "answer": [
             1
           ],
@@ -18583,7 +18583,7 @@
             "Xác định ai sẽ nhận thông tin trước",
             "Xác định cách thức các máy tính xử lý dữ liệu bên trong"
           ],
-          "explanation": "Đơn vị dữ liệu giao thức (PDU) tại tầng Network được gọi là Gói tin (Packet hoặc Datagram).",
+          "explanation": "Giao thức (Protocol) cung cấp tập hợp các quy tắc và quy ước (khuôn dạng, thứ tự thông điệp và hành động xử lý) cho sự giao tiếp giữa các máy tính trên mạng.",
           "answer": [
             0
           ],
@@ -18600,7 +18600,7 @@
             "Start (sao)",
             "Tree (cây)"
           ],
-          "explanation": "Đơn vị dữ liệu giao thức (PDU) tại tầng Transport được gọi là Segment (với TCP) hoặc Datagram (với UDP).",
+          "explanation": "Trong hình trạng mạng dạng sao (Star Topology), mỗi máy tính được nối trực tiếp đến một thiết bị trung tâm (Hub hoặc Switch) thông qua một đường liên kết riêng biệt.",
           "answer": [
             2
           ],
@@ -18617,7 +18617,7 @@
             "Dữ liệu của khung chưa dữ liệu cùng với tất cả các Header của tầng bên trên",
             "Các khung bao gồm Header và Trailer"
           ],
-          "explanation": "Quá trình đóng gói dữ liệu (Encapsulation) diễn ra từ trên xuống dưới: dữ liệu từ tầng trên sẽ được thêm phần thông tin điều khiển tiêu đề (Header) tại mỗi tầng khi đi xuống.",
+          "explanation": "Trong quá trình đóng gói (Encapsulation), phần dữ liệu (payload) của khung ở tầng liên kết dữ liệu chứa toàn bộ gói tin tầng mạng — gồm dữ liệu gốc kèm header của tất cả các tầng phía trên — chứ không chỉ chứa riêng dữ liệu của tầng ngay trên nó.",
           "answer": [
             1
           ],
@@ -18632,7 +18632,7 @@
             "Sai",
             "Đúng"
           ],
-          "explanation": "Phát biểu đúng: Quá trình mở gói dữ liệu (Decapsulation) diễn ra tại bên nhận, khi dữ liệu đi từ tầng dưới lên tầng trên và phần header tương ứng của mỗi tầng được gỡ bỏ.",
+          "explanation": "Đúng: Tổ chức mạng thành chồng (stack) các tầng độc lập giúp chia nhỏ bài toán truyền thông phức tạp, giảm độ phức tạp khi thiết kế, xây dựng và bảo trì hệ thống.",
           "answer": [
             1
           ],
@@ -18649,7 +18649,7 @@
             "Sao",
             "Cây"
           ],
-          "explanation": "Tầng chịu trách nhiệm mã hóa dữ liệu, nén dữ liệu và định dạng dữ liệu (như ASCII, JPEG, MPEG) trong mô hình OSI là tầng Trình diễn (Presentation Layer).",
+          "explanation": "Trong thực tế hiện nay, mạng LAN Ethernet phổ biến nhất sử dụng hình trạng dạng sao (Star Topology) với thiết bị trung tâm là Switch (hoặc Hub) vì dễ lắp đặt, quản lý và cô lập lỗi trên từng nhánh cáp.",
           "answer": [
             2
           ],
@@ -18666,7 +18666,7 @@
             "Truyền tải các khung (frame) trên một kênh truyền vật lý",
             "Truyền tải các thông điệp (message) từ tiến trình đến tiến trình"
           ],
-          "explanation": "Tầng chịu trách nhiệm thiết lập, duy trì và đồng bộ hóa phiên giao dịch giữa hai ứng dụng là tầng Phiên (Session Layer).",
+          "explanation": "Chức năng chính của tầng vận chuyển (Transport Layer) là truyền tải các thông điệp (message/segment) từ tiến trình ứng dụng này đến tiến trình ứng dụng khác giữa các máy đầu cuối (process-to-process).",
           "answer": [
             3
           ],
@@ -18683,7 +18683,7 @@
             "Unicst traffic, Multicast traffic, Broadcast traffic",
             "Normal traffic, Broadcast traffic, Unicast traffic"
           ],
-          "explanation": "Kiểm soát luồng (Flow Control) và kiểm soát lỗi (Error Control) từ đầu cuối đến đầu cuối (End-to-End) là nhiệm vụ chính của tầng Giao vận (Transport Layer).",
+          "explanation": "Các dạng truyền tải (traffic) cơ bản trên mạng gồm: Unicast (một-tới-một), Multicast (một-tới-nhóm) và Broadcast (một-tới-tất-cả trong miền quảng bá).",
           "answer": [
             2
           ],
@@ -18700,7 +18700,7 @@
             "5",
             "8"
           ],
-          "explanation": "Giao thức IP, ICMP, ARP, RARP hoạt động ở tầng Mạng (Network / Internet Layer).",
+          "explanation": "Mô hình tham chiếu OSI gồm 7 tầng: (1) Vật lý, (2) Liên kết dữ liệu, (3) Mạng, (4) Vận chuyển, (5) Phiên, (6) Trình diễn và (7) Ứng dụng.",
           "answer": [
             0
           ],
@@ -18717,7 +18717,7 @@
             "Truyền tải các bits trên các kênh truyền vật lý",
             "Truyền tải các thông điệp (message) từ tiến trình đến tiến trình"
           ],
-          "explanation": "Giao thức TCP và UDP hoạt động ở tầng Giao vận (Transport Layer).",
+          "explanation": "Chức năng chính của tầng liên kết dữ liệu (Data Link Layer) là đóng gói và truyền tải các khung (frame) giữa hai nút kế cận trên một kênh truyền vật lý.",
           "answer": [
             1
           ],
@@ -18734,7 +18734,7 @@
             "Tầng vận chuyển (Transport layer)",
             "Tâng liên kết dữ liệu (Data link layer)"
           ],
-          "explanation": "Giao thức HTTP, FTP, SMTP, DNS, DHCP, Telnet hoạt động ở tầng Ứng dụng (Application Layer).",
+          "explanation": "Tầng liên kết dữ liệu (Data Link Layer) đảm nhận việc phát hiện và xử lý lỗi phát sinh trên kênh truyền vật lý thông qua mã kiểm tra lỗi (Parity, CRC) và cơ chế truyền lại (ARQ).",
           "answer": [
             3
           ],
@@ -18751,7 +18751,7 @@
             "Không hoạt động nếu thiết lập tập trung (Hub) bị lỗi",
             "Mạng vẫn hoạt động khi thêm hoặc bớt các máy tính"
           ],
-          "explanation": "Ưu điểm của mạng dạng Star: Dễ lắp đặt, dễ cấu hình và mở rộng; khi một liên kết của một máy trạm bị đứt thì các máy trạm khác vẫn hoạt động bình thường.",
+          "explanation": "Mạng hình sao (Star) dễ cài đặt, dễ phát hiện lỗi, thêm/bớt máy không làm gián đoạn mạng, nhưng toàn mạng ngừng hoạt động nếu Hub trung tâm hỏng. Khẳng định “không xảy ra đụng độ khung, hiệu suất đạt 100%” là sai (đặc biệt khi dùng Hub vẫn xảy ra đụng độ).",
           "answer": [
             0
           ],
@@ -18768,7 +18768,7 @@
             "4",
             "5"
           ],
-          "explanation": "Nhược điểm lớn nhất của mạng dạng Star: Nếu thiết bị trung tâm (Hub/Switch) bị hỏng thì toàn bộ hệ thống mạng sẽ tê liệt (Single Point of Failure).",
+          "explanation": "Mô hình TCP/IP chuẩn gồm 4 tầng: Truy cập mạng (Network Access/Link), Internet (Mạng), Giao vận (Transport) và Ứng dụng (Application).",
           "answer": [
             2
           ],
@@ -18857,7 +18857,7 @@
             "RZ (Return-to-zero)",
             "Lưỡng cực RNZ"
           ],
-          "explanation": "Mã hóa Manchester: Bit 0 được biểu diễn bằng sự chuyển biến mức điện thế từ cao xuống thấp (hoặc thấp lên cao tùy quy ước), bit 1 chuyển ngược lại ở giữa mỗi chu kỳ bit.",
+          "explanation": "Trong mã hóa lưỡng cực quay về không (Bipolar RZ — đề ghi \"Lưỡng cực NZ\"), mỗi bit 1 bắt đầu ở mức điện thế khác 0 (đảo dấu luân phiên + và − giữa các bit 1 liên tiếp) rồi quay về mức 0 ở giữa chu kỳ bit.",
           "answer": [
             0
           ],
@@ -18874,7 +18874,7 @@
             "RZ (Return-to-zero)",
             "Lưỡng cực RNZ"
           ],
-          "explanation": "Cáp xoắn đôi UTP (Unshielded Twisted Pair) không có lớp kim loại bọc chống nhiễu, trong khi STP (Shielded Twisted Pair) có lớp bọc kim loại chống nhiễu điện từ (EMI).",
+          "explanation": "Trong mã hóa NRZ (Non-Return-to-Zero, đơn cực), bit 0 được biểu diễn bằng mức điện thế 0 và bit 1 giữ nguyên mức điện thế V0 suốt chu kỳ bit mà không quay về 0.",
           "answer": [
             1
           ],
@@ -18891,7 +18891,7 @@
             "32",
             "8"
           ],
-          "explanation": "Đầu nối chuẩn thường dùng cho cáp xoắn đôi mạng Ethernet là đầu nối RJ-45 (8 chân).",
+          "explanation": "Ảnh 256 mức xám (từ 0 đến 255) cần log₂(256) = 8 bit để số hóa mỗi điểm ảnh (vì 2⁸ = 256).",
           "answer": [
             3
           ],
@@ -18908,7 +18908,7 @@
             "32",
             "8"
           ],
-          "explanation": "Khoảng cách truyền tối đa của một đoạn cáp xoắn đôi UTP Cat5/Cat6 theo tiêu chuẩn 100Base-TX/1000Base-T là 100 mét.",
+          "explanation": "Ảnh màu chuẩn RGB sử dụng 3 kênh màu (Đỏ, Xanh lục, Xanh lam), mỗi kênh 8 bit → tổng cộng 3 × 8 = 24 bit (3 byte) để số hóa mỗi điểm ảnh.",
           "answer": [
             0
           ],
@@ -18925,7 +18925,7 @@
             "1",
             "4"
           ],
-          "explanation": "Cáp đồng trục mỏng (10BASE-2 - Thinnet) có khoảng cách truyền tối đa là 185 mét (thường làm tròn xấp xỉ 200m).",
+          "explanation": "Ảnh đen trắng (nhị phân) chỉ gồm 2 trạng thái màu là đen hoặc trắng → cần 1 bit cho mỗi điểm ảnh (2¹ = 2).",
           "answer": [
             2
           ],
@@ -18942,7 +18942,7 @@
             "128",
             "1024"
           ],
-          "explanation": "Cáp đồng trục dày (10BASE-5 - Thicknet) có khoảng cách truyền tối đa là 500 mét.",
+          "explanation": "Bộ mã ANSI sử dụng 8 bit (1 byte) cho mỗi ký tự nên có thể mã hóa tối đa 2⁸ = 256 ký tự.",
           "answer": [
             1
           ],
@@ -18959,7 +18959,7 @@
             "128",
             "1024"
           ],
-          "explanation": "Đầu nối dùng cho cáp đồng trục mỏng 10BASE-2 là đầu nối BNC (BNC T-connector và Terminator 50 Ohm).",
+          "explanation": "Bộ mã ASCII chuẩn sử dụng 7 bit cho mỗi ký tự nên có thể mã hóa được 2⁷ = 128 ký tự (từ 0 đến 127).",
           "answer": [
             2
           ],
@@ -18976,7 +18976,7 @@
             "UTF-8",
             "UTF-16"
           ],
-          "explanation": "Cáp sợi quang Single-mode (đơn mốt) có đường kính lõi rất nhỏ (khoảng 8-10 micromet), cho phép ánh sáng truyền theo một tia duy nhất, khoảng cách truyền xa hàng chục km và băng thông rất lớn.",
+          "explanation": "UTF-8 là bảng mã Unicode độ dài biến thiên (1–4 byte) được sử dụng rộng rãi nhất hiện nay vì tương thích ngược với ASCII, hỗ trợ hầu hết ngôn ngữ và tiết kiệm dung lượng.",
           "answer": [
             2
           ],
@@ -18993,7 +18993,7 @@
             "Tần số lấy mẫu",
             "Dung lượng tập tin sau khi mã hoá"
           ],
-          "explanation": "Cáp sợi quang Multi-mode (đa mốt) có đường kính lõi lớn hơn (50-62.5 micromet), ánh sáng truyền theo nhiều tia (tia phản xạ liên tục), thích hợp truyền cự ly ngắn (dưới 2km).",
+          "explanation": "Tần số lấy mẫu (sampling rate) càng cao thì tín hiệu sau số hóa càng giữ được trung thực hình dạng gốc (theo định lý Nyquist cần lấy mẫu ít nhất gấp đôi tần số cực đại), còn dung lượng tệp chỉ là hệ quả.",
           "answer": [
             2
           ],
@@ -19010,7 +19010,7 @@
             "5184",
             "10368"
           ],
-          "explanation": "Biến điệu biên độ (ASK - Amplitude Shift Keying): Biên độ sóng mang thay đổi theo bit dữ liệu trong khi tần số và pha giữ nguyên.",
+          "explanation": "Tổng số điểm ảnh là 72 × 72 = 5.184 pixel; mỗi điểm ảnh màu cần 24 bit = 3 byte → dung lượng cần dùng = 5.184 × 3 = 15.552 byte.",
           "answer": [
             0
           ],
@@ -19027,7 +19027,7 @@
             "150m",
             "185m"
           ],
-          "explanation": "Biến điệu tần số (FSK - Frequency Shift Keying): Tần số sóng mang thay đổi theo bit dữ liệu trong khi biên độ và pha giữ nguyên.",
+          "explanation": "Chuẩn Ethernet 10Base-2 (cáp đồng trục mảnh Thinnet, 10 Mbps) cho phép chiều dài tối đa mỗi đoạn cáp là 185 m.",
           "answer": [
             3
           ],
@@ -19044,7 +19044,7 @@
             "500m",
             "185m"
           ],
-          "explanation": "Biến điệu pha (PSK - Phase Shift Keying): Pha của sóng mang thay đổi theo bit dữ liệu trong khi biên độ và tần số giữ nguyên.",
+          "explanation": "Chuẩn Ethernet 10Base-5 (cáp đồng trục dày Thicknet, 10 Mbps) cho phép chiều dài tối đa mỗi đoạn cáp là 500 m.",
           "answer": [
             2
           ],
@@ -19061,7 +19061,7 @@
             "150m",
             "185m"
           ],
-          "explanation": "Định lý Nyquist về băng thông kênh truyền không nhiễu: Tốc độ truyền dữ liệu tối đa C = 2 * B * log2(M) (bps), với B là băng thông (Hz), M là số mức tín hiệu.",
+          "explanation": "Chuẩn Ethernet 10Base-T (cáp xoắn đôi UTP, 10 Mbps) cho phép chiều dài tối đa mỗi đoạn cáp là 100 m.",
           "answer": [
             1
           ],
@@ -19078,7 +19078,7 @@
             "Cho biết được mức độ nhiễu của kênh truyền",
             "Xác định được tốc độ bit tối đa có thể chấp nhận được bởi kênh truyền"
           ],
-          "explanation": "Định lý Shannon về dung lượng kênh truyền có nhiễu: C = B * log2(1 + S/N) (bps), với S/N là tỷ số tín hiệu trên nhiễu.",
+          "explanation": "Giao thông hay lưu lượng (Traffic) của kênh truyền cho biết cường độ tải và mức độ sử dụng kênh truyền trong một khoảng thời gian.",
           "answer": [
             0
           ],
@@ -19095,7 +19095,7 @@
             "Biến điệu biên độ",
             "Tất cả phương án"
           ],
-          "explanation": "Sóng điện từ tần số cao truyền theo đường thẳng, có thể bị chặn bởi vật cản và bị ảnh hưởng bởi điều kiện thời tiết (mưa, sương mù).",
+          "explanation": "Khi dùng tín hiệu tương tự (sóng mang) để mã hóa đường truyền, có thể áp dụng cả 3 kỹ thuật biến điệu: biến điệu biên độ (ASK), biến điệu tần số (FSK) và biến điệu pha (PSK).",
           "answer": [
             3
           ],
@@ -19112,7 +19112,7 @@
             "Cáp xoắn đôi (UTP)",
             "Cáp quang"
           ],
-          "explanation": "Vệ tinh địa tĩnh (GEO) quay đồng bộ với Trái Đất ở độ cao khoảng 35,786 km so với xích đạo, độ trễ truyền dẫn (propagation delay) xấp xỉ 250 - 270 ms.",
+          "explanation": "ST (Straight Tip), SC (Subscriber Connector) và LC (Lucent Connector) là các chuẩn đầu nối phổ biến của cáp sợi quang (Fiber Optic).",
           "answer": [
             3
           ],
@@ -19129,7 +19129,7 @@
             "Cáp xoắn đôi (UTP)",
             "Cáp điện thoại"
           ],
-          "explanation": "Cáp Cat5e và Cat6 hỗ trợ tốc độ truyền lên tới 1000 Mbps (Gigabit Ethernet 1000BASE-T) trên khoảng cách tối đa 100 mét.",
+          "explanation": "Cáp quang truyền xa hàng km, băng thông rất lớn và không bị nhiễu điện từ hay ảnh hưởng sét lan truyền nên được sử dụng ngoài trời để kết nối hệ thống mạng giữa các tòa nhà.",
           "answer": [
             0
           ],
@@ -19146,7 +19146,7 @@
             "Cáp xoắn đôi (UTP)",
             "Cáp điện thoại"
           ],
-          "explanation": "Tốc độ lan truyền của tín hiệu điện trong cáp đồng và ánh sáng trong sợi thủy tinh xấp xỉ bằng 2/3 tốc độ ánh sáng trong chân không (khoảng 2 * 10^8 m/s).",
+          "explanation": "Đầu nối RJ45 (8 chân) là chuẩn đầu nối dùng cho cáp xoắn đôi (UTP/STP) trong mạng Ethernet (cáp điện thoại dùng RJ11, cáp đồng trục dùng BNC).",
           "answer": [
             2
           ],
@@ -19163,7 +19163,7 @@
             "Cáp đồng trục",
             "Cáp quang"
           ],
-          "explanation": "Độ suy hao (Attenuation) là hiện tượng tín hiệu bị giảm dần năng lượng và biên độ khi truyền đi xa dọc theo đường truyền.",
+          "explanation": "Mạng LAN hình sao (Star Topology) chuẩn 10Base-T/100Base-TX/1000Base-T sử dụng cáp xoắn đôi (UTP/STP) nối trực tiếp từ từng máy trạm đến Hub/Switch (khác với cáp đồng trục dùng cho mạng Bus).",
           "answer": [
             0
           ],
@@ -19180,7 +19180,7 @@
             "Khi truyền tín hiệu, công suất của tín hiệu nên bằng hoặc nhỏ hơn nhiều công suất của nhiễu",
             "Nhiễu có thể sinh ra do điều kiện môi trường bên ngoài"
           ],
-          "explanation": "Bộ lặp (Repeater) hoạt động ở tầng vật lý, có chức năng nhận tín hiệu bị suy hao, khuếch đại và tái tạo lại hình dạng tín hiệu gốc để kéo dài cự ly truyền.",
+          "explanation": "Để bên nhận khôi phục dữ liệu chính xác và đạt dung lượng kênh cao (tỷ số S/N lớn), công suất tín hiệu phải lớn hơn nhiều công suất nhiễu; mệnh đề nói công suất tín hiệu nên bằng hoặc nhỏ hơn nhiều công suất nhiễu là sai.",
           "answer": [
             2
           ],
@@ -19197,7 +19197,7 @@
             "Băng thông càng lớn thì càng có nhiều tín hiệu được truyền đến nơi nhận",
             "Kênh truyền có băng thông càng lớn khả năng (tốc độ) truyền tải càng lớn"
           ],
-          "explanation": "Hub hoạt động như một bộ lặp nhiều cổng (multi-port repeater) ở tầng 1, tín hiệu nhận từ một cổng sẽ được khuếch đại và phát đồng thời ra tất cả các cổng còn lại.",
+          "explanation": "Băng thông (W) là khoảng tần số kênh truyền cho phép tín hiệu truyền qua; băng thông càng lớn thì khả năng (tốc độ) truyền tải càng cao. Nói băng thông càng lớn càng dễ xảy ra nhiễu là không đúng.",
           "answer": [
             0
           ],
@@ -19231,7 +19231,7 @@
             "Tất cả các câu trên đều sai",
             "Tín hiệu có biên độ thay đổi liên tục theo thời gian"
           ],
-          "explanation": "Cáp chéo (Crossover cable) dùng để nối trực tiếp 2 thiết bị cùng loại (ví dụ: PC nối PC, Switch nối Switch, Router nối PC).",
+          "explanation": "Tín hiệu tương tự (analog — đề ghi \"tín hiệu tuần tự\") là tín hiệu có biên độ thay đổi liên tục theo thời gian, khác với tín hiệu số có các mức rời rạc.",
           "answer": [
             3
           ],
@@ -19248,7 +19248,7 @@
             "Thể hiện nhịp chúng ta đưa các tín hiệu lên kênh truyền",
             "Thể hiện nhịp chúng ta đưa các bit lên kênh truyền"
           ],
-          "explanation": "Cáp thẳng (Straight-through cable) dùng để nối 2 thiết bị khác loại (ví dụ: PC nối Switch, Switch nối Router).",
+          "explanation": "Tốc độ bit (Bit rate, đơn vị bps) thể hiện số lượng bit hay nhịp đưa các bit lên kênh truyền trong một giây (khác với tốc độ baud là nhịp đưa các tín hiệu lên kênh).",
           "answer": [
             3
           ],
@@ -19265,7 +19265,7 @@
             "03",
             "06"
           ],
-          "explanation": "Kiến thức chuẩn trong giáo trình Mạng Máy Tính CTU (CT112) - Chương 3: Đáp án A là đáp án chính xác theo lý thuyết và chuẩn kỹ thuật mạng.",
+          "explanation": "Mỗi mẫu tín hiệu mang 3 bit dữ liệu nhị phân nên số mẫu tín hiệu khác nhau cần dùng là 2³ = 8 mẫu.",
           "answer": [
             0
           ],
@@ -19316,7 +19316,7 @@
             "Phản hồi (Feedback based)",
             "Tần số (Rate based)"
           ],
-          "explanation": "Phương pháp nhồi byte (Byte Stuffing): Sử dụng một byte cờ đặc biệt (Flag byte - ví dụ 0x7E) để đánh dấu đầu và đuôi khung; nếu trong dữ liệu xuất hiện ký tự trùng Flag thì chèn thêm ký tự thoát (ESC).",
+          "explanation": "Điều khiển luồng dựa trên phản hồi (Feedback-based flow control) là cơ chế bên nhận gửi thông tin phản hồi cho bên gửi để cấp phép gửi thêm dữ liệu và báo trạng thái tiếp nhận hiện tại.",
           "answer": [
             2
           ],
@@ -19333,7 +19333,7 @@
             "88%",
             "12%"
           ],
-          "explanation": "Phương pháp nhồi bit (Bit Stuffing): Sử dụng cờ 01111110 (6 bit 1 liên tiếp). Bất cứ khi nào bên gửi thấy xuất hiện 5 bit 1 liên tiếp trong dữ liệu, nó tự động chèn thêm một bit 0 vào sau.",
+          "explanation": "Theo giáo trình CT112, phương pháp kiểm tra chẵn lẻ (Parity check) giúp phát hiện/khắc phục khoảng 88% các lỗi thường xảy ra trên đường truyền (phát hiện được mọi lỗi đảo số lẻ bit).",
           "answer": [
             2
           ],
@@ -19350,7 +19350,7 @@
             "Go-Back-N",
             "Phản hồi (Feedback based)"
           ],
-          "explanation": "Kỹ thuật kiểm tra chẵn lẻ (Parity Check) chỉ phát hiện được các lỗi làm thay đổi một số lẻ các bit, không phát hiện được nếu số bit bị đảo là số chẵn.",
+          "explanation": "Điều khiển luồng dựa trên tần số/tốc độ (Rate-based flow control) cài sẵn giới hạn tốc độ mà bên gửi được phép truyền tin trong giao thức, không cần chờ phản hồi từng bước từ bên nhận.",
           "answer": [
             0
           ],
@@ -19384,7 +19384,7 @@
             "Sử dụng khung báo nhận (Acknowledgement)",
             "Gán số thự cho khung"
           ],
-          "explanation": "Số bit kiểm tra FCS (Frame Check Sequence) trong mã CRC bằng bậc của đa thức sinh G(x). Ví dụ G(x) có bậc r thì chuỗi bit CRC có độ dài r bit.",
+          "explanation": "Gán số thứ tự (Sequence number) cho mỗi khung giúp bên nhận kiểm soát trình tự, sắp xếp lại đúng thứ tự gửi trước khi chuyển lên tầng mạng và phát hiện khung mất hoặc trùng lặp.",
           "answer": [
             3
           ],
@@ -19401,7 +19401,7 @@
             "Nhận khung số 2, gửi báo nhận về cho bên gửi, di chuyển cửa sổ để chứa các số 3, 4, 5, 6",
             "Nhận khung số 2, gửi báo nhận về cho bên gửi, di chuyển cửa sổ để chứa các số 3, 4, 5"
           ],
-          "explanation": "Trong giao thức Stop-and-Wait, bên gửi chỉ gửi đi 1 khung và phải dừng lại đợi gói tin xác nhận (ACK) từ bên nhận trước khi gửi khung tiếp theo.",
+          "explanation": "Khung số 2 đúng là khung đầu tiên của cửa sổ nhận {2, 3, 4, 5} và không bị lỗi, nên bên nhận tiếp nhận khung 2, gửi báo nhận (ACK) về bên gửi và trượt cửa sổ tiến 1 vị trí (modulo 2³ = 8) để chứa {3, 4, 5, 6}.",
           "answer": [
             2
           ],
@@ -19437,7 +19437,7 @@
             "Mã hoá đường truyền",
             "Điều khiển luồng"
           ],
-          "explanation": "Nếu trường số thứ tự (Sequence number) có m bit thì không gian số thứ tự là 2^m. Với Go-Back-N, kích thước cửa sổ gửi tối đa là Ws = 2^m - 1.",
+          "explanation": "Định khung, xử lý lỗi và điều khiển luồng đều là chức năng của tầng liên kết dữ liệu; còn mã hóa đường truyền (chuyển bit thành tín hiệu vật lý) thuộc tầng vật lý (Physical Layer).",
           "answer": [
             2
           ],
@@ -19454,7 +19454,7 @@
             "Sự khác biệt giữa tốc độ truyền và nhận của bên truyền và bên nhận",
             "Cùng một khung được nhận nhiều lần ở bên nhận như là những khung khác nhau"
           ],
-          "explanation": "Với Selective Repeat, kích thước cửa sổ gửi tối đa Ws và cửa sổ nhận Wr phải thỏa mãn: Ws + Wr <= 2^m. Thông thường Ws = Wr <= 2^(m-1).",
+          "explanation": "Điều khiển luồng (Flow Control) giải quyết sự chênh lệch giữa tốc độ gửi của bên truyền và tốc độ xử lý của bên nhận, ngăn chặn tình trạng làm tràn bộ đệm bên nhận.",
           "answer": [
             2
           ],
@@ -19471,7 +19471,7 @@
             "Mạng tuyến tính (BUS)",
             "Mạng cục bộ (LAN)"
           ],
-          "explanation": "HDLC (High-level Data Link Control) là giao thức tầng liên kết dữ liệu hướng bit chuẩn quốc tế của ISO, sử dụng cờ 01111110 (0x7E) để định khung.",
+          "explanation": "Dịch vụ không nối kết có báo nhận (acknowledged connectionless) thích hợp cho kênh truyền có tỷ lệ lỗi cao như mạng không dây (Wireless / Wi-Fi) để phát hiện và truyền lại khung lỗi kịp thời ở tầng liên kết.",
           "answer": [
             1
           ],
@@ -19488,7 +19488,7 @@
             "Mạng tuyến tính (BUS)",
             "Mạng cục bộ (LAN)"
           ],
-          "explanation": "Các loại khung trong HDLC gồm: I-frame (Information frame mang dữ liệu), S-frame (Supervisory frame điều khiển giám sát), và U-frame (Unnumbered frame quản lý kết nối).",
+          "explanation": "Dịch vụ không nối kết không báo nhận (unacknowledged connectionless) thích hợp cho kênh truyền có tỷ lệ lỗi rất thấp như mạng cục bộ LAN có dây (Ethernet) để giảm chi phí xử lý.",
           "answer": [
             3
           ],
@@ -19505,7 +19505,7 @@
             "11010110111101",
             "110101101111001"
           ],
-          "explanation": "Trong HDLC, khung S-frame có các lệnh/phản hồi: RR (Receive Ready - sẵn sàng nhận), RNR (Receive Not Ready - bận, dừng gửi), REJ (Reject - từ chối, yêu cầu GBN).",
+          "explanation": "P = 10011 (5 bit) → r = 4. Thêm 4 bit 0 vào M được 11010110110000; chia XOR modulo-2 cho 10011 thu được số dư F = 1110 → T = MF = 11010110111110.",
           "answer": [
             0
           ],
@@ -19522,7 +19522,7 @@
             "16",
             "3"
           ],
-          "explanation": "Piggybacking (Ghép cõng xác nhận) là kỹ thuật ghép thông tin xác nhận ACK vào trong một khung dữ liệu đang chuẩn bị gửi đi theo chiều ngược lại để tiết kiệm băng thông.",
+          "explanation": "Với 3 bit đánh số thứ tự, không gian số thứ tự là 2³ = 8 → kích thước cửa sổ tối đa theo số thứ tự là 8 / 2 = 4. Vì bộ đệm nhận chứa được 5 khung > 4 nên kích thước cửa sổ trượt là min(4, 5) = 4.",
           "answer": [
             0
           ],
@@ -19539,7 +19539,7 @@
             "16",
             "5"
           ],
-          "explanation": "Giao thức PPP (Point-to-Point Protocol) là giao thức tầng liên kết dữ liệu dùng cho liên kết điểm-nối-điểm qua đường dây điện thoại, ADSL, cáp quang.",
+          "explanation": "Với 4 bit đánh số thứ tự, không gian số thứ tự là 2⁴ = 16 → kích thước cửa sổ tối đa theo số thứ tự là 16 / 2 = 8. Vì bộ đệm nhận chỉ chứa được 5 khung nên kích thước cửa sổ trượt là min(8, 5) = 5.",
           "answer": [
             3
           ],
@@ -19556,7 +19556,7 @@
             "4",
             "3"
           ],
-          "explanation": "PPP gồm 3 thành phần chính: Cơ chế đóng khung HDLC, Giao thức điều khiển liên kết LCP (Link Control Protocol), và Giao thức điều khiển mạng NCP (Network Control Protocol).",
+          "explanation": "Ở định dạng cơ bản (trường Control 8 bit) của giao thức HDLC, mỗi trường số thứ tự khung N(S) và N(R) dài 3 bit (đánh số thứ tự từ 0 đến 7).",
           "answer": [
             3
           ],
@@ -19573,9 +19573,9 @@
             "2",
             "1"
           ],
-          "explanation": "Giao thức LCP trong PPP có nhiệm vụ thiết lập, cấu hình, kiểm tra và giải phóng liên kết dữ liệu.",
+          "explanation": "Theo chuẩn ISO/IEC 13239, giao thức HDLC sử dụng 3 loại khung: I-frame (Information), S-frame (Supervisory) và U-frame (Unnumbered).",
           "answer": [
-            3
+            1
           ],
           "id": "ct112-html-222",
           "num": 222
@@ -19590,7 +19590,7 @@
             "Đếm ký tự",
             "Sử dụng byte làm cờ hiệu và byte độn"
           ],
-          "explanation": "PPP hỗ trợ các cơ chế chứng thực người dùng gồm PAP (Password Authentication Protocol - truyền mật khẩu dạng rõ) và CHAP (Challenge Handshake Authentication Protocol - mã hóa băm an toàn).",
+          "explanation": "HDLC là giao thức hướng bit, sử dụng mẫu cờ 01111110 để đánh dấu bắt đầu và kết thúc khung kết hợp kỹ thuật độn bit (bit stuffing — chèn bit 0 sau mỗi 5 bit 1 liên tiếp trong dữ liệu).",
           "answer": [
             1
           ],
@@ -19607,7 +19607,7 @@
             "Phương pháp đếm bit",
             "Cờ bắt đầu, kết thúc và độn bit"
           ],
-          "explanation": "Cơ chế kiểm soát luồng (Flow Control) nhằm ngăn chặn việc bên gửi truyền dữ liệu quá nhanh làm tràn ngập bộ đệm của bên nhận.",
+          "explanation": "PPP (Point-to-Point Protocol, RFC 1662 dạng hướng byte) sử dụng byte cờ 0x7E đánh dấu bắt đầu và kết thúc khung, kết hợp kỹ thuật độn byte (byte stuffing) bằng byte thoát 0x7D.",
           "answer": [
             1
           ],
@@ -19624,7 +19624,7 @@
             "Các khung gửi đi được gọi là các trả lời",
             "Các khung gửi đi được gọi là các lệnh"
           ],
-          "explanation": "Trong mô hình Stop-and-Wait, hiệu suất sử dụng kênh truyền U = t_trans / (t_trans + 2 * t_prop) rất thấp khi khoảng cách truyền xa (t_prop lớn).",
+          "explanation": "Trong HDLC, trạm chính (Primary Station) điều khiển đường truyền và duy trì liên kết logic với các trạm phụ; các khung Primary gửi đi được gọi là lệnh (Commands), còn các trả lời (Responses) là khung do Secondary Station gửi về.",
           "answer": [
             2
           ],
@@ -19641,7 +19641,7 @@
             "p=1",
             "p=00"
           ],
-          "explanation": "Để tăng hiệu suất kênh truyền khi trễ truyền dẫn lớn, người ta sử dụng kỹ thuật đường ống dẫn (Pipelining) với cơ chế cửa sổ trượt (Sliding Window: Go-Back-N hoặc Selective Repeat).",
+          "explanation": "Chuỗi G = 111000111001100 có 8 bit 1 (số chẵn). Với kiểm tra chẵn (even parity), tổng số bit 1 kể cả bit kiểm tra p phải là số chẵn nên chọn p = 0.",
           "answer": [
             0
           ],
@@ -19657,7 +19657,7 @@
             "Gồm một Primary Station và nhiều Secondary Station",
             "Gồm hai Combined Stations"
           ],
-          "explanation": "Chế độ truyền bất đối xứng (Asynchronous Balanced Mode - ABM) trong HDLC sử dụng hai trạm kết hợp (Combined Stations), mỗi trạm đều có quyền khởi tạo và truyền lệnh/phản hồi.",
+          "explanation": "Cấu hình không cân bằng (Unbalanced) trong HDLC gồm một trạm chính (Primary Station) và một hoặc nhiều trạm phụ (Secondary Station), hỗ trợ cả full-duplex và half-duplex; còn cấu hình gồm hai trạm kết hợp (Combined Stations) là cấu hình cân bằng (Balanced — chế độ cân bằng bất đồng bộ ABM / Asynchronous Balanced Mode).",
           "answer": [
             2
           ],
@@ -19674,7 +19674,7 @@
             "Switch và Bridge",
             "Switch"
           ],
-          "explanation": "Khi bên nhận gửi bản tin RNR(N), điều đó có nghĩa là bên nhận đã nhận tốt các khung trước N nhưng hiện tại đang bận, yêu cầu bên gửi tạm ngừng truyền.",
+          "explanation": "Switch và Bridge hoạt động ở tầng 2 (Liên kết dữ liệu) của mô hình OSI, chuyển tiếp khung dựa trên địa chỉ MAC (Hub/Repeater ở tầng 1, Router ở tầng 3).",
           "answer": [
             2
           ],
@@ -19691,7 +19691,7 @@
             "Router",
             "Switch"
           ],
-          "explanation": "Nếu một khung dữ liệu bị lỗi trong quá trình truyền và bị bên nhận hủy bỏ, bộ đếm thời gian (Timer) tại bên gửi hết hạn (Time-out) sẽ kích hoạt việc truyền lại khung.",
+          "explanation": "Hub và Repeater hoạt động ở tầng 1 (Vật lý) của mô hình OSI, làm nhiệm vụ khuếch đại và tái tạo tín hiệu vật lý trên đường truyền.",
           "answer": [
             0
           ],
@@ -19708,7 +19708,7 @@
             "HUB và Repeater",
             "Switch"
           ],
-          "explanation": "Khi bên nhận gửi bản tin RNR(N), điều đó có nghĩa là bên nhận đã nhận tốt các khung trước N nhưng hiện tại đang bận, yêu cầu bên gửi tạm ngừng truyền.",
+          "explanation": "Router hoạt động ở tầng 3 (Mạng) của mô hình OSI, thực hiện chọn đường và chuyển tiếp gói tin dựa trên địa chỉ IP.",
           "answer": [
             0
           ],
@@ -19725,7 +19725,7 @@
             "Xác định số thứ tự các khung được phép gửi",
             "Theo dõi các khung không được phép gửi đi"
           ],
-          "explanation": "Khi bên nhận gửi bản tin RR(N), điều đó có nghĩa là bên nhận xác nhận đã nhận thành công tất cả các khung đến N-1 và đang sẵn sàng mong chờ khung thứ N.",
+          "explanation": "Trong giao thức cửa sổ trượt, cửa sổ gửi (Sending Window) theo dõi tập các khung đã gửi đi và đang chờ báo nhận (ACK) từ bên nhận để quản lý truyền lại nếu quá hạn hoặc lỗi.",
           "answer": [
             0
           ],
@@ -19742,7 +19742,7 @@
             "Xác định các khung đã nhận và được hồi báo về bên gửi",
             "Xác định các khung đã nhận tốt"
           ],
-          "explanation": "Nếu một khung dữ liệu bị lỗi trong quá trình truyền và bị bên nhận hủy bỏ, bộ đếm thời gian (Timer) tại bên gửi hết hạn (Time-out) sẽ kích hoạt việc truyền lại khung.",
+          "explanation": "Trong giao thức cửa sổ trượt, cửa sổ nhận (Receiving Window) xác định tập số thứ tự các khung được phép nhận tại thời điểm hiện tại; khung nằm ngoài cửa sổ này sẽ bị loại bỏ.",
           "answer": [
             1
           ],
@@ -19759,7 +19759,7 @@
             "Kích thước tối đa của cửa sổ nhận bằng một phần tư khoảng đánh số thứ tự cửa khung",
             ". Kích thước tối đa của cửa sổ nhận bằng hai lần khoảng đánh số thứ tự cửa khung"
           ],
-          "explanation": "Khoảng cách Hamming giữa hai từ mã là số lượng vị trí bit mà tại đó các bit tương ứng khác nhau.",
+          "explanation": "Trong giao thức cửa sổ trượt, kích thước tối đa của cửa sổ nhận (và gửi ở Selective Repeat) bằng một nửa khoảng đánh số thứ tự khung (2^m / 2 = 2^(m−1)) để tránh nhầm lẫn khung mới với khung cũ truyền lại.",
           "answer": [
             0
           ],
@@ -19776,7 +19776,7 @@
             "5",
             "2"
           ],
-          "explanation": "Để phát hiện được d bit lỗi, khoảng cách Hamming tối thiểu của bộ mã phải đạt d_min >= d + 1.",
+          "explanation": "Giao thức HDLC định nghĩa 2 cấu hình kết nối: cấu hình không cân bằng (Unbalanced — 1 Primary và nhiều Secondary) và cấu hình cân bằng (Balanced — 2 Combined Stations).",
           "answer": [
             3
           ],
@@ -19793,7 +19793,7 @@
             "1100111111100011100011111110000000",
             "1100111111110011100011111111000000"
           ],
-          "explanation": "Để sửa được t bit lỗi, khoảng cách Hamming tối thiểu của bộ mã phải đạt d_min >= 2t + 1.",
+          "explanation": "Với cờ 01111110, áp dụng độn bit (Bit Stuffing) chèn bit 0 ngay sau mỗi 5 bit 1 liên tiếp: 1100[11111]01100111000[11111]011000000 → 1100111110110011100011111011000000.",
           "answer": [
             0
           ],
@@ -19810,7 +19810,7 @@
             "Khung (Frame)",
             "Gói tin (Packet)"
           ],
-          "explanation": "Đa thức sinh chuẩn CRC-32 được sử dụng rộng rãi trong chuẩn mạng Ethernet IEEE 802.3 để kiểm tra lỗi khung dữ liệu.",
+          "explanation": "Đơn vị dữ liệu giao thức (PDU) của tầng liên kết dữ liệu (Data Link Layer) là Khung (Frame).",
           "answer": [
             2
           ],
@@ -19827,7 +19827,7 @@
             "Byte",
             "Khung (Frame)"
           ],
-          "explanation": "Đa thức sinh chuẩn CRC-32 được sử dụng rộng rãi trong chuẩn mạng Ethernet IEEE 802.3 để kiểm tra lỗi khung dữ liệu.",
+          "explanation": "Đơn vị truyền tải dữ liệu của tầng vật lý (Physical Layer) là Bit.",
           "answer": [
             0
           ],
@@ -19844,7 +19844,7 @@
             "Byte",
             "Gói tin (Packet)"
           ],
-          "explanation": "Đa thức sinh chuẩn CRC-32 được sử dụng rộng rãi trong chuẩn mạng Ethernet IEEE 802.3 để kiểm tra lỗi khung dữ liệu.",
+          "explanation": "Đơn vị dữ liệu giao thức (PDU) của tầng mạng (Network Layer) là Gói tin (Packet).",
           "answer": [
             3
           ],
@@ -19895,7 +19895,7 @@
             "01010101",
             "01111110"
           ],
-          "explanation": "Trong 1-persistent CSMA, trạm liên tục lắng nghe kênh truyền; ngay khi thấy kênh truyền rảnh, trạm lập tức phát gói tin với xác suất bằng 1.",
+          "explanation": "Trong khung Ethernet IEEE 802.3, sau 7 byte Preamble (10101010) là 1 byte SFD/SOF (Start Frame Delimiter) có giá trị 10101011 báo hiệu bắt đầu phần địa chỉ MAC đích.",
           "answer": [
             1
           ],
@@ -19912,7 +19912,7 @@
             "CDMA",
             "FDMA kết hợp với TDMA"
           ],
-          "explanation": "Trong p-persistent CSMA (dùng cho kênh chia khe), khi kênh rỗi, trạm truyền với xác suất p và hoãn lại khe kế tiếp với xác suất (1 - p).",
+          "explanation": "Mạng điện thoại di động GSM sử dụng phương pháp chia kênh kết hợp FDMA (chia phổ tần thành các kênh sóng mang 200 kHz) với TDMA (chia mỗi sóng mang thành 8 khe thời gian).",
           "answer": [
             3
           ],
@@ -19948,7 +19948,7 @@
             "4B/5B",
             "3B/4B"
           ],
-          "explanation": "Nếu xảy ra va chạm lần thứ 16 liên tiếp, trạm sẽ hủy bỏ việc truyền khung và báo lỗi lên tầng trên (truyền thất bại).",
+          "explanation": "Chuẩn Gigabit Ethernet 1000BASE-X (IEEE 802.3z) sử dụng phương pháp mã hóa đường truyền 8B/10B (ánh xạ mỗi 8 bit dữ liệu thành 10 bit ký hiệu để cân bằng DC và đồng bộ xung nhịp).",
           "answer": [
             1
           ],
@@ -19982,7 +19982,7 @@
             "500m",
             "200m"
           ],
-          "explanation": "Kích thước khung Ethernet tối đa (MTU của tầng Data Link) là 1518 byte (chưa kể preamble/SFD), bao gồm 1500 byte dữ liệu và 18 byte header/trailer.",
+          "explanation": "Chuẩn Ethernet 10Base-2 (cáp đồng trục mảnh Thinnet) cho phép khoảng cách tối đa mỗi đoạn cáp là 185 m.",
           "answer": [
             1
           ],
@@ -19999,7 +19999,7 @@
             "100m",
             "5000m"
           ],
-          "explanation": "Trong mạng không dây Wi-Fi (IEEE 802.11), người ta không thể sử dụng CSMA/CD vì vấn đề nút ẩn (hidden terminal) và việc vừa truyền vừa thu tín hiệu rất khó khăn, thay vào đó dùng CSMA/CA (Collision Avoidance).",
+          "explanation": "Chuẩn Ethernet 10Base-5 (cáp đồng trục dày Thicknet) cho phép khoảng cách tối đa mỗi đoạn cáp là 500 m.",
           "answer": [
             1
           ],
@@ -20016,7 +20016,7 @@
             "185m",
             "100m"
           ],
-          "explanation": "CSMA/CA sử dụng các khung điều khiển ngắn RTS (Request to Send) và CTS (Clear to Send) để đặt chỗ kênh truyền trước khi gửi gói dữ liệu thực sự.",
+          "explanation": "Chuẩn Ethernet 10Base-T (cáp xoắn đôi UTP) cho phép kết nối trực tiếp hai nút mạng với khoảng cách tối đa 100 m.",
           "answer": [
             3
           ],
@@ -20033,7 +20033,7 @@
             "500m",
             "5000m"
           ],
-          "explanation": "Địa chỉ MAC quảng bá (Broadcast MAC address) gồm toàn bộ các bit 1, biểu diễn ở hệ hexa là: FF-FF-FF-FF-FF-FF.",
+          "explanation": "Chuẩn IEEE 802.3ae (10GBASE-LR) trên cáp quang đơn mode đạt khoảng cách tối đa 10 km (10.000 m).",
           "answer": [
             0
           ],
@@ -20050,7 +20050,7 @@
             "1",
             "2"
           ],
-          "explanation": "Một card mạng NIC hoạt động ở chế độ bình thường chỉ nhận các khung có địa chỉ MAC đích trùng với MAC của nó hoặc địa chỉ Broadcast/Multicast. Ở chế độ Promiscuous mode, nó sẽ bắt toàn bộ mọi khung đi qua dây.",
+          "explanation": "Có 3 nhóm phương pháp chia sẻ đường truyền chung: (1) Chia kênh (Channel Partitioning), (2) Truy cập ngẫu nhiên (Random Access) và (3) Phân lượt truy cập (Taking-Turns).",
           "answer": [
             0
           ],
@@ -20067,7 +20067,7 @@
             "802.3",
             "802.5"
           ],
-          "explanation": "Hub là thiết bị hoạt động ở tầng 1 (Physical), chia sẻ chung 1 miền xung đột (Collision Domain) và 1 miền quảng bá (Broadcast Domain) cho tất cả các cổng.",
+          "explanation": "Trong dự án IEEE 802, chuẩn mạng Ethernet được định nghĩa ở chuẩn IEEE 802.3 (802.2 là LLC, 802.4 là Token Bus, 802.5 là Token Ring).",
           "answer": [
             2
           ],
@@ -20084,7 +20084,7 @@
             "FDDI",
             "Ethernet"
           ],
-          "explanation": "Switch hoạt động ở tầng 2 (Data Link), mỗi cổng của Switch là một miền xung đột (Collision Domain) riêng biệt, nhưng toàn bộ Switch mặc định vẫn thuộc chung 1 miền quảng bá (Broadcast Domain).",
+          "explanation": "Giao thức CSMA/CD (Carrier Sense Multiple Access with Collision Detection) được sử dụng trong chuẩn mạng Ethernet (IEEE 802.3).",
           "answer": [
             3
           ],
@@ -20101,7 +20101,7 @@
             "Tích trong của chúng bằng +1",
             "Tích trong của chúng bằng -1"
           ],
-          "explanation": "Router hoạt động ở tầng 3 (Network), mỗi cổng của Router vừa là một miền xung đột riêng biệt, vừa là một miền quảng bá (Broadcast Domain) riêng biệt.",
+          "explanation": "Trong CDMA, hai mã lưỡng cực S và T cùng độ dài m bit là trực giao khi tích trong (tích vô hướng chuẩn hóa) của chúng bằng 0: (1/m) · (S · T) = 0.",
           "answer": [
             1
           ],
@@ -20118,7 +20118,7 @@
             "802.4",
             "802.2"
           ],
-          "explanation": "Switch học địa chỉ MAC nguồn (Source MAC) từ các khung nhận được tại mỗi cổng để tự động xây dựng và cập nhật bảng chuyển tiếp MAC (MAC Address Table).",
+          "explanation": "Tầng con LLC (Logical Link Control) được IEEE định nghĩa trong chuẩn IEEE 802.2.",
           "answer": [
             3
           ],
@@ -20135,7 +20135,7 @@
             "Sau thời gian đặt chỗ, các trạm không đặt chỗ thì không được phép truyền dữ liệu dù đang có dữ liệu muốn truyền",
             "Tới khe đặt chỗ thứ I, trạm thứ I nếu muốn truyền dữ liệu sẽ phát tín hiệu đặt chỗ của mình lên kệnh truyền"
           ],
-          "explanation": "Khi Switch nhận được một khung có địa chỉ MAC đích chưa có trong bảng MAC (Unknown Unicast), nó sẽ phát khung đó ra tất cả các cổng còn lại ngoại trừ cổng nhận (Flooding).",
+          "explanation": "Trong phương pháp thăm dò phân tán (đặt chỗ theo khe), mỗi chu kỳ mở đầu bằng N khe đặt chỗ cho N trạm; sau giai đoạn đặt chỗ, trạm không đặt chỗ không được phép truyền dữ liệu trong chu kỳ đó → mệnh đề nói trạm không đặt chỗ vẫn truyền được ở khe sau cùng là sai.",
           "answer": [
             0
           ],
@@ -20152,7 +20152,7 @@
             "GSM",
             "FDMA"
           ],
-          "explanation": "Giao thức Spanning Tree Protocol (STP - chuẩn IEEE 802.1D) được sử dụng để chống lặp vòng lặp mạng (Loop) trong topo mạng có liên kết dự phòng giữa các Switch.",
+          "explanation": "CDMA (Code Division Multiple Access) phân chia kênh bằng các chuỗi mã trực giao riêng cho từng người dùng (dùng chung toàn bộ tần số và thời gian), không dựa trên chia tần số (FDMA) hay chia thời gian (TDMA).",
           "answer": [
             1
           ],
@@ -20169,7 +20169,7 @@
             "TDMA (Time Division Multiple Access)",
             "CDMA (Code Division Multiple Access)"
           ],
-          "explanation": "VLAN (Virtual Local Area Network - Mạng LAN ảo) cho phép phân chia một switch vật lý thành nhiều mạng cục bộ logic riêng biệt, giúp thu hẹp miền quảng bá và tăng cường bảo mật.",
+          "explanation": "FDMA, TDMA và CDMA đều là các phương pháp chia kênh (Channel Partitioning); còn CSMA thuộc nhóm phương pháp truy cập ngẫu nhiên (Random Access).",
           "answer": [
             0
           ],
@@ -20186,7 +20186,7 @@
             "Slotted ALOHA",
             "CDMA (Code Division Multiple Access)"
           ],
-          "explanation": "Để truyền dữ liệu thuộc nhiều VLAN khác nhau qua một đường liên kết nối giữa hai Switch (Trunk link), người ta sử dụng chuẩn gắn nhãn VLAN IEEE 802.1Q (gắn thêm thẻ VLAN Tag 4 byte).",
+          "explanation": "Pure ALOHA, Slotted ALOHA và CSMA/CD là các phương pháp truy cập ngẫu nhiên (Random Access); còn CDMA thuộc nhóm phương pháp chia kênh (Channel Partitioning).",
           "answer": [
             3
           ],
@@ -20203,7 +20203,7 @@
             "Polling",
             "Pure ALOHA"
           ],
-          "explanation": "Để các thiết bị thuộc hai VLAN khác nhau có thể truyền thông được với nhau, bắt buộc phải sử dụng một thiết bị định tuyến tầng 3 (Router hoặc Layer 3 Switch).",
+          "explanation": "Polling (thăm dò) là phương pháp phân lượt truy cập (Taking-Turns), trong đó trạm điều khiển lần lượt cấp quyền truyền cho từng trạm (Pure/Slotted ALOHA là truy cập ngẫu nhiên, Ring là hình trạng mạng).",
           "answer": [
             2
           ],
@@ -20220,7 +20220,7 @@
             "Phương pháp chia kênh",
             "Phương pháp truy cập ngẫu nhiên"
           ],
-          "explanation": "Cáp quang sử dụng nguyên lý phản xạ toàn phần (Total Internal Reflection) để dẫn truyền chùm tia sáng bên trong lõi sợi thủy tinh.",
+          "explanation": "Pure ALOHA thuộc nhóm phương pháp truy cập ngẫu nhiên (Random Access): trạm có khung cần gửi sẽ truyền ngay lập tức và chờ ngẫu nhiên để gửi lại nếu xảy ra đụng độ.",
           "answer": [
             3
           ],
@@ -20237,7 +20237,7 @@
             "Vận chuyển",
             "Vật lý"
           ],
-          "explanation": "Mạng Token Ring (IEEE 802.5) sử dụng một thẻ bài (Token) luân chuyển tuần tự qua các trạm; chỉ trạm nào nắm giữ Token mới có quyền truyền dữ liệu, do đó hoàn toàn không xảy ra xung đột.",
+          "explanation": "IEEE 802 chia tầng Liên kết dữ liệu (Data Link Layer — tầng 2 OSI) thành hai tầng con: LLC (802.2) và MAC.",
           "answer": [
             1
           ],
@@ -20254,7 +20254,7 @@
             "Phương pháp truy cập trực tiếp",
             "Phương pháp truy cập phân lượt"
           ],
-          "explanation": "Fast Ethernet hoạt động ở tốc độ 100 Mbps (chuẩn IEEE 802.3u), Gigabit Ethernet hoạt động ở tốc độ 1000 Mbps (chuẩn IEEE 802.3z / 802.3ab).",
+          "explanation": "TDMA (Time Division Multiple Access) thuộc nhóm phương pháp chia kênh (Channel Partitioning), chia thời gian thành các khe cố định cấp phát cho từng trạm.",
           "answer": [
             0
           ],
@@ -20271,7 +20271,7 @@
             "5",
             "2"
           ],
-          "explanation": "Chế độ Full-Duplex (Song công toàn phần) cho phép hai thiết bị truyền và nhận dữ liệu đồng thời trên hai kênh riêng biệt, do đó loại bỏ hoàn toàn khả năng xảy ra va chạm (Collision-free).",
+          "explanation": "Trong mô hình IEEE 802, tầng liên kết dữ liệu được chia thành 2 tầng con là LLC (Logical Link Control) và MAC (Media Access Control).",
           "answer": [
             3
           ],
@@ -20286,7 +20286,7 @@
             "Không",
             "Có"
           ],
-          "explanation": "Bridge trong mạng LAN là thiết bị nối hai đoạn mạng ở tầng 2, có khả năng lọc và chuyển tiếp khung dựa vào địa chỉ MAC để giảm tải lưu lượng giữa các phân đoạn.",
+          "explanation": "Với mã 8 bit gốc A = 11101000 và B = 10111011 (đề gõ dư một bit 1 ở cuối mã B), đổi sang lưỡng cực (1→+1, 0→−1): S_A = (+1,+1,+1,−1,+1,−1,−1,−1), S_B = (+1,−1,+1,+1,+1,−1,+1,+1). Tích trong S_A · S_B = 1 − 1 + 1 − 1 + 1 + 1 − 1 − 1 = 0 → hai mã trực giao.",
           "answer": [
             1
           ],
@@ -20303,7 +20303,7 @@
             "2 0 2 0 2 -2 0 2",
             "0 -2 0 2 0 0 2 2"
           ],
-          "explanation": "Thời gian truyền một khe (Slot time) trong Ethernet 10 Mbps là 51.2 micro giây (tương đương 512 bit hoặc 64 byte).",
+          "explanation": "Với mã 8 bit gốc A = 11101000 → S_A = (+1,+1,+1,−1,+1,−1,−1,−1) và B = 10111011 → S_B = (+1,−1,+1,+1,+1,−1,+1,+1) (đề gõ dư bit 1 cuối mã B và thiếu số \"1\" ở bit B gửi): A gửi bit 0 phát −S_A = (−1,−1,−1,+1,−1,+1,+1,+1), B gửi bit 1 phát +S_B; cộng từng chip thu được: 0, −2, 0, 2, 0, 0, 2, 2.",
           "answer": [
             3
           ],
@@ -20320,7 +20320,7 @@
             "60",
             "55m"
           ],
-          "explanation": "Trong CSMA/CD, khi một trạm phát hiện va chạm, nó lập tức ngừng truyền dữ liệu và phát ra một chuỗi tín hiệu làm nhiễu (Jamming Signal 32-48 bit) để báo động cho tất cả các trạm khác trên mạng.",
+          "explanation": "Theo chuẩn IEEE 802.3an, 10GBASE-T chạy trên cáp UTP Cat 6 hỗ trợ khoảng cách kết nối trực tiếp tối đa 55 m (cần cáp Cat 6A mới đạt 100 m).",
           "answer": [
             3
           ],
@@ -20337,7 +20337,7 @@
             "50m",
             "60m Đáp án chính xác là 100m, nhưng do thầy đánh lộn nên đáp án là 55m"
           ],
-          "explanation": "Khi sử dụng Hub, nếu có 12 máy tính cùng cắm vào một Hub 10 Mbps thì tổng băng thông 10 Mbps sẽ được chia sẻ cho toàn bộ 12 máy (chế độ chia sẻ băng thông).",
+          "explanation": "Theo chuẩn IEEE 802.3an, 10GBASE-T sử dụng cáp UTP Cat 6A cho phép khoảng cách kết nối trực tiếp tối đa 100 m.",
           "answer": [
             0
           ],
@@ -20354,7 +20354,7 @@
             "8",
             "6"
           ],
-          "explanation": "Khi sử dụng Switch 10 Mbps có 12 cổng, mỗi máy tính cắm vào một cổng sẽ được hưởng trọn vẹn băng thông 10 Mbps riêng biệt (Dedicated Bandwidth) và hoạt động ở chế độ Full-duplex.",
+          "explanation": "Địa chỉ MAC nguồn và địa chỉ MAC đích trong khung Ethernet mỗi địa chỉ dài 48 bit, tương đương 6 byte.",
           "answer": [
             3
           ],
@@ -20403,7 +20403,7 @@
             "Chọn đường động",
             "Chọn đường phân tán"
           ],
-          "explanation": "Địa chỉ IPv4 gồm 32 bit, được chia thành 4 octet (mỗi octet 8 bit), viết dưới dạng số thập phân cách nhau bằng dấu chấm (Dotted-decimal notation).",
+          "explanation": "Trong giải thuật chọn đường phân tán (Distributed Routing), mỗi router tự thu thập thông tin mạng và tự tính toán bảng chọn đường cho riêng mình (khác với chọn đường tập trung do một nút trung tâm tính toán).",
           "answer": [
             3
           ],
@@ -20439,7 +20439,7 @@
             "10.0.0.0",
             "10.1.32.0"
           ],
-          "explanation": "Địa chỉ IP lớp B có 2 bit đầu là 10, dải octet đầu từ 128 đến 191, subnet mask mặc định là 255.255.0.0 (/16).",
+          "explanation": "Thực hiện phép AND theo bit giữa 10.1.20.1 và 255.255.240.0: ở octet thứ 3, 20 (00010100₂) AND 240 (11110000₂) = 16 (00010000₂) (bước nhảy 256 − 240 = 16) → địa chỉ mạng con là 10.1.16.0.",
           "answer": [
             0
           ],
@@ -20473,7 +20473,7 @@
             "ICMP",
             "UDP"
           ],
-          "explanation": "Địa chỉ IP lớp D có 4 bit đầu là 1110 (224.0.0.0 đến 239.255.255.255) dùng cho truyền thông đa hướng (Multicast), không gán cho máy trạm cá nhân.",
+          "explanation": "UDP (User Datagram Protocol) hoạt động ở tầng giao vận (Transport Layer), không thuộc tầng mạng của bộ giao thức TCP/IP (tầng mạng gồm IP, ICMP, ARP, IGMP — đề ghi nhầm thành \"IDMP\").",
           "answer": [
             3
           ],
@@ -20490,7 +20490,7 @@
             "10.0.0.1",
             "127.0.0.1"
           ],
-          "explanation": "Các dải địa chỉ IP Private theo chuẩn RFC 1918: Lớp A: 10.0.0.0 - 10.255.255.255 (/8); Lớp B: 172.16.0.0 - 172.31.255.255 (/12); Lớp C: 192.168.0.0 - 192.168.255.255 (/16).",
+          "explanation": "Khi cài đặt giao thức IP, mọi máy tính mặc nhiên được gán địa chỉ vòng lặp nội bộ (Loopback / localhost) là 127.0.0.1 để kiểm tra nội bộ chồng giao thức TCP/IP.",
           "answer": [
             3
           ],
@@ -20507,7 +20507,7 @@
             "255.255.255.252",
             "255.255.255.224"
           ],
-          "explanation": "Dải địa chỉ IP 127.0.0.0/8 (điển hình là 127.0.0.1) được dành riêng cho mục đích kiểm tra vòng lặp nội bộ (Loopback Address).",
+          "explanation": "Tiền tố /27 gồm 27 bit 1 ở phần mạng (8 + 8 + 8 + 3 bit 1): octet thứ 4 là 11100000₂ = 128 + 64 + 32 = 224 → Subnet Mask là 255.255.255.224.",
           "answer": [
             3
           ],
@@ -20524,7 +20524,7 @@
             "Là dịa chỉ IP mà giá trị của các bits ở phần nhận dạng mạng đều là 0, các bits ở phần nhận dạng mạng máy tính đêu là 1",
             "Là địa chỉ IP mà các giá trị của tất cả các bits ở phần nhận dạng mạng máy tính đều là 0, được sử dụng để xác định một mạng"
           ],
-          "explanation": "Dải địa chỉ APIPA (Automatic Private IP Addressing) từ 169.254.0.1 đến 169.254.255.254 được hệ điều hành tự động gán khi máy trạm không thể liên lạc được với máy chủ DHCP.",
+          "explanation": "Mặt nạ mạng (Subnet Mask) là chuỗi 32 bit có toàn bộ các bit thuộc phần nhận dạng mạng (NetID/SubnetID) bằng 1 và toàn bộ các bit thuộc phần nhận dạng máy tính (HostID) bằng 0.",
           "answer": [
             0
           ],
@@ -20558,7 +20558,7 @@
             "Là địa chỉ IP mà giá trị của các bits ở phần nhận dạng mạng đều là 0, các bits ở phần nhận dạng mạng máy tính đều là 1",
             "Là địa chỉ IP mà giá trị của tất cả các bits ở phần nhận dạng máy tính đều là 0, được sử dụng để xác định một mạng"
           ],
-          "explanation": "Với số bit phần HostID là h, số lượng địa chỉ IP khả dụng có thể gán cho các máy trạm (host) trong một mạng con được tính theo công thức: N = 2^h - 2 (trừ 1 địa chỉ mạng và 1 địa chỉ quảng bá).",
+          "explanation": "Địa chỉ mạng quảng bá (Broadcast Address) có tất cả các bit ở phần nhận dạng máy tính (HostID) đều bằng 1, dùng để gửi gói tin tới mọi máy tính trong mạng đó.",
           "answer": [
             1
           ],
@@ -20575,7 +20575,7 @@
             "3 bit trong phần nhận dạng máy tính để chia mạng con",
             "4 bit trong phần nhận dạng máy tính để chia mạng con"
           ],
-          "explanation": "Mạng có Subnet Mask 255.255.255.240 (/28) có số bit Host h = 32 - 28 = 4 bit -> Số host dùng được trên mỗi mạng con = 2^4 - 2 = 14 host.",
+          "explanation": "Theo chuẩn phân lớp mạng hoàn toàn (RFC 950), mượn n bit từ phần HostID tạo được 2ⁿ − 2 mạng con dùng được: n = 2 chỉ được 2² − 2 = 2 < 5; n = 3 được 2³ − 2 = 6 ≥ 5 → cần dùng 3 bit.",
           "answer": [
             2
           ],
@@ -20592,9 +20592,9 @@
             "Tối da 12 mạng con",
             "Tối da 3 mạng con"
           ],
-          "explanation": "Mạng có Subnet Mask 255.255.255.224 (/27) có bước nhảy Delta = 256 - 224 = 32 -> Các mạng con lần lượt là: .0, .32, .64, .96, .128, .160, .192, .224.",
+          "explanation": "Theo chuẩn phân lớp hoàn toàn (RFC 950), loại bỏ 2 mạng con toàn bit 0 và toàn bit 1: 2³ − 2 = 6 mạng con dùng được.",
           "answer": [
-            1
+            0
           ],
           "id": "ct112-html-282",
           "num": 282
@@ -20609,7 +20609,7 @@
             "B",
             "A"
           ],
-          "explanation": "Giao thức ICMP (Internet Control Message Protocol) hoạt động ở tầng mạng, được dùng để truyền thông báo lỗi và thông tin điều khiển giữa các router và host (như trong lệnh Ping và Tracert).",
+          "explanation": "Theo lược đồ phân lớp địa chỉ IPv4, mặt nạ mạng mặc định 255.255.0.0 (/16 — 16 bit NetID, 16 bit HostID) là của lớp B.",
           "answer": [
             2
           ],
@@ -20626,7 +20626,7 @@
             "B",
             "A"
           ],
-          "explanation": "Trường TTL (Time to Live) trong header gói tin IPv4 có kích thước 8 bit, mỗi khi gói tin đi qua một router thì giá trị TTL sẽ giảm đi 1; khi TTL = 0, router sẽ hủy gói tin và gửi lại thông báo lỗi ICMP Time Exceeded.",
+          "explanation": "Theo lược đồ phân lớp địa chỉ IPv4, mặt nạ mạng mặc định 255.255.255.0 (/24 — 24 bit NetID, 8 bit HostID) là của lớp C.",
           "answer": [
             1
           ],
@@ -20643,7 +20643,7 @@
             "204.0.0.1",
             "128.19.1.5"
           ],
-          "explanation": "Trường TTL giúp ngăn ngừa gói tin bị lặp vô tận (Routing Loop) trên mạng khi có sự cố định tuyến.",
+          "explanation": "Địa chỉ IP lớp A có bit đầu là 0 (octet đầu từ 1 đến 126). Do đó 121.18.0.1 thuộc lớp A (128.19.1.5 thuộc lớp B; 203.x và 204.x thuộc lớp C).",
           "answer": [
             0
           ],
@@ -20660,7 +20660,7 @@
             "126.172.18.3",
             "191.16.123.1"
           ],
-          "explanation": "Địa chỉ IPv6 có độ dài 128 bit, được viết dưới dạng 8 nhóm số thập lục phân (Hexa) 16 bit, phân tách nhau bởi dấu hai chấm ':'.",
+          "explanation": "Địa chỉ IP lớp B có 2 bit đầu là 10 (octet đầu từ 128 đến 191). Do đó 191.16.123.1 thuộc lớp B (98.x và 126.x thuộc lớp A; 199.x thuộc lớp C).",
           "answer": [
             3
           ],
@@ -20677,7 +20677,7 @@
             "190.12.33.2",
             "224.0.0.10"
           ],
-          "explanation": "Địa chỉ Loopback trong IPv6 là ::1 (tương đương 127.0.0.1 trong IPv4).",
+          "explanation": "Địa chỉ IP lớp C có 3 bit đầu là 110 (octet đầu từ 192 đến 223). Do đó 192.168.10.1 thuộc lớp C (190.x và 191.x thuộc lớp B; 224.x thuộc lớp D).",
           "answer": [
             0
           ],
@@ -20694,7 +20694,7 @@
             "11",
             "10"
           ],
-          "explanation": "NAT (Network Address Translation) là kỹ thuật dịch đổi địa chỉ IP Private trong mạng nội bộ thành địa chỉ IP Public khi truyền thông ra Internet, giúp tiết kiệm không gian địa chỉ IPv4.",
+          "explanation": "Theo phân lớp địa chỉ IPv4, địa chỉ thuộc lớp B luôn có 2 bit đầu tiên là 10 (tương ứng octet đầu từ 128 đến 191).",
           "answer": [
             3
           ],
@@ -20711,7 +20711,7 @@
             "110",
             "111"
           ],
-          "explanation": "Quá trình cấp phát IP của DHCP gồm 4 bước (DORA): DHCP Discover (Broadcast) -> DHCP Offer (Unicast/Broadcast) -> DHCP Request (Broadcast) -> DHCP Acknowledge (Unicast/Broadcast).",
+          "explanation": "Theo phân lớp địa chỉ IPv4, địa chỉ thuộc lớp C luôn có 3 bit đầu tiên là 110 (tương ứng octet đầu từ 192 đến 223).",
           "answer": [
             2
           ],
@@ -20728,7 +20728,7 @@
             "Số bít được sử dụng cho phần nhận dạng mạng",
             "Số lượng mạng con"
           ],
-          "explanation": "Để tìm địa chỉ MAC khi đã biết địa chỉ IP, máy tính gửi bản tin ARP Request bằng hình thức phát quảng bá (Broadcast) đến toàn bộ mạng LAN.",
+          "explanation": "Trong ký pháp CIDR (X.X.X.X/Y), tiền tố Y cho biết số bit được sử dụng cho phần nhận dạng mạng (NetID), còn 32 − Y bit còn lại dùng cho phần nhận dạng máy tính (HostID).",
           "answer": [
             2
           ],
@@ -20745,7 +20745,7 @@
             "5",
             "4"
           ],
-          "explanation": "Thiết bị có địa chỉ IP trùng với IP trong ARP Request sẽ gửi lại bản tin ARP Reply bằng hình thức đơn hướng (Unicast) trực tiếp cho máy yêu cầu.",
+          "explanation": "Thiết bị chọn đường (Router) hoạt động ở tầng 3 (Tầng mạng — Network Layer) trong mô hình OSI.",
           "answer": [
             1
           ],
@@ -20762,7 +20762,7 @@
             "Chọn đường tập trung",
             "Chọn đường động"
           ],
-          "explanation": "Default Gateway là địa chỉ IP của cổng router nội bộ mà các máy tính trong mạng LAN gửi gói tin tới khi muốn truyền thông ra ngoài mạng con của nó.",
+          "explanation": "Chọn đường động (Dynamic Routing) cho phép các router tự động trao đổi thông tin và cập nhật bảng chọn đường khi hình trạng mạng thay đổi (như RIP, OSPF), khác với chọn đường tĩnh phải cấu hình thủ công.",
           "answer": [
             3
           ],
@@ -20779,7 +20779,7 @@
             "Tổ chức một mạng có tối đa 510 host",
             "Tổ chức một mạng có tối đa 254 host"
           ],
-          "explanation": "Nếu hai máy tính có cùng địa chỉ IP trên cùng một mạng cục bộ (xung đột IP - IP Conflict), hệ điều hành sẽ cảnh báo và card mạng của máy cắm sau sẽ bị vô hiệu hóa liên lạc IP.",
+          "explanation": "Địa chỉ mạng 10.16.1.0/23 có số bit phần host h = 32 − 23 = 9 bit → số host tối đa dùng được = 2⁹ − 2 = 512 − 2 = 510 host.",
           "answer": [
             2
           ],
@@ -20796,7 +20796,7 @@
             "Tổ chức một mạng có tói đa 4 host",
             "Tổ chức một mạng có tói đa 30 host"
           ],
-          "explanation": "Khi chia một mạng lớp C (/24) thành 4 mạng con, ta cần mượn 2 bit (2^2 = 4) -> Subnet mask mới là /26 (255.255.255.192), mỗi mạng con có 2^6 - 2 = 62 host khả dụng.",
+          "explanation": "Địa chỉ mạng con 192.168.0.0/30 có số bit phần host h = 32 − 30 = 2 bit → số host tối đa dùng được = 2² − 2 = 4 − 2 = 2 host.",
           "answer": [
             1
           ],
@@ -20911,7 +20911,7 @@
             "Bên nhận không thể thay đổi buffer nhận",
             "Bên nhận chỉ có thể nhận từng segment"
           ],
-          "explanation": "Cơ chế cửa sổ trượt ở tầng giao vận (TCP) hoạt động từ đầu cuối đến đầu cuối (End-to-End giữa 2 máy trạm), trong khi ở tầng liên kết dữ liệu nó hoạt động giữa 2 nút mạng kế cận (Point-to-Point).",
+          "explanation": "Ở tầng vận chuyển (TCP), cửa sổ trượt có kích thước thay đổi động thông qua trường Window Size (rwnd) tùy theo dung lượng bộ đệm (buffer) nhận còn trống; khác với tầng liên kết dữ liệu thường dùng cửa sổ kích thước cố định.",
           "answer": [
             1
           ],
@@ -20960,7 +20960,7 @@
             "ACK trong header của TCP segment",
             "PUSH trong header của TCP segment"
           ],
-          "explanation": "Trạng thái này liên quan đến thuật toán Nagle (Nagle's Algorithm) trong TCP, gom các mẩu dữ liệu nhỏ thành một segment kích thước lớn trước khi truyền để giảm tiêu hao băng thông header.",
+          "explanation": "Cờ PSH (PUSH) trong header TCP yêu cầu bên gửi đóng gói và gửi ngay dữ liệu đang có trong bộ đệm gửi (không chờ đủ một segment đầy) đồng thời yêu cầu bên nhận đẩy ngay dữ liệu lên tầng ứng dụng thay vì chờ đầy bộ đệm.",
           "answer": [
             3
           ],
