@@ -236,11 +236,13 @@
     return h;
   }
   function ans(q) { return curDeck === '__wrong' ? state.review[q.id] : state.answers[q.id]; }
-  function record(q, sel, correct, extra) {
+  // inReview: ghi vào lượt ôn "Câu sai" (state.review). Mặc định theo deck đang mở;
+  // phần "Thực hành nóng" (study.js) luôn truyền false vì nó đọc state.answers.
+  function record(q, sel, correct, extra, inReview = curDeck === '__wrong') {
     const rec = Object.assign({ sel, correct, t: Date.now() }, extra || {});
-    if (curDeck === '__wrong') { state.review[q.id] = rec; if (correct) state.answers[q.id] = rec; } else state.answers[q.id] = rec;
+    if (inReview) { state.review[q.id] = rec; if (correct) state.answers[q.id] = rec; } else state.answers[q.id] = rec;
     if (!correct) state.wrong[q.id] = true;
-    else if (curDeck !== '__wrong' || $('#autoRemove')?.checked) delete state.wrong[q.id];
+    else if (!inReview || $('#autoRemove')?.checked) delete state.wrong[q.id];
     save(); renderSidebar();
   }
   function bindCard(q) {

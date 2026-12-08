@@ -463,7 +463,9 @@
   function recordAnswer(q, sel, correct, extra) {
     const a = api();
     if (a && typeof a.record === 'function') {
-      a.record(q, sel, correct, extra);
+      // false: không ghi vào lượt ôn "Câu sai" kể cả khi deck đó đang mở,
+      // nếu không câu trả lời sai sẽ không hiện ở đây (getAnswer đọc state.answers).
+      a.record(q, sel, correct, extra, false);
       return;
     }
     const st = getProgressState();
