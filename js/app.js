@@ -1,10 +1,12 @@
 (() => {
   'use strict';
   const KEY = 'ct112-progress-v1';
+  const SLIDES_KEY = 'ct112-slides-only';
   const L = 'ABCDEF';
   const $ = (s) => document.querySelector(s);
-  let DATA = null, byId = {}, deckOf = {};
+  let DATA = null, TAGS = null, byId = {}, deckOf = {};
   let state = load();
+  let slidesOnly = loadSlidesOnly();
   let curDeck = null, list = [], idx = 0, pending = [];
   const AUTO_NEXT_DELAY = 2000;
   let autoNextTimer = null;
@@ -42,6 +44,20 @@
     catch (e) { return { answers: {}, review: {}, wrong: {}, pos: {}, qOrder: {}, optOrder: {}, last: null, autoRemove: true }; }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function loadSlidesOnly() {
+    try {
+      const v = localStorage.getItem(SLIDES_KEY);
+      if (v === null) return true;
+      return v !== 'false' && v !== '0';
+    } catch (e) { return true; }
+  }
+  function saveSlidesOnly() { try { localStorage.setItem(SLIDES_KEY, String(slidesOnly)); } catch (e) {} }
+  function isInSlides(q) {
+    if (!slidesOnly) return true;
+    if (!q) return false;
+    const id = typeof q === 'string' ? q : q.id;
+    return TAGS?.byId?.[id]?.inSlides !== false;
+  }
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   function shuffle(arr) {
@@ -102,25 +118,72 @@
   }
   syncThemeBtn();
 
-  fetch('data/exams.json').then((r) => r.json()).then((d) => {
+  // Slides-only filter toggle
+  function syncSlidesBtn() {
+    const btn = $('#slidesOnlyBtn');
+    if (!btn) return;
+    btn.classList.toggle('active', slidesOnly);
+    btn.setAttribute('aria-pressed', String(slidesOnly));
+    btn.textContent = slidesOnly ? '✓ CHỈ SLIDE' : 'TẤT CẢ ĐỀ';
+    btn.setAttribute(
+      'title',
+      slidesOnly
+        ? 'Đang lọc: chỉ ôn các câu có trong Slide bài giảng (bấm để xem tất cả đề)'
+        : 'Đang hiện tất cả đề kể cả ngoài Slide (bấm để lọc chỉ trong Slide)'
+    );
+  }
+  syncSlidesBtn();
+
+  function getDeckList(id) {
+    if (!DATA) return [];
+    if (id === '__wrong') {
+      return Object.keys(state.wrong)
+        .filter((x) => byId[x] && isInSlides(byId[x]))
+        .map((x) => byId[x]);
+    }
+    const ex = DATA.find((x) => x.id === id);
+    if (!ex) return [];
+    return ex.questions.filter((q) => isInSlides(q));
+  }
+
+  function pickValidDeck(preferredId) {
+    if (!DATA || !DATA.length) return null;
+    if (preferredId === '__wrong') return '__wrong';
+    if (preferredId && getDeckList(preferredId).length > 0) return preferredId;
+    const firstNonEmpty = DATA.find((ex) => getDeckList(ex.id).length > 0);
+    return firstNonEmpty ? firstNonEmpty.id : DATA[0].id;
+  }
+
+  Promise.all([
+    fetch('data/exams.json').then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }),
+    fetch('data/question-tags.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]).then(([d, tags]) => {
     DATA = d.exams;
+    TAGS = tags;
     DATA.forEach((ex) => ex.questions.forEach((q) => { byId[q.id] = q; deckOf[q.id] = ex; }));
     const autoRemove = $('#autoRemove');
     if (autoRemove) autoRemove.checked = state.autoRemove !== false;
     renderSidebar();
-    openDeck(state.last && (state.last === '__wrong' || DATA.find((x) => x.id === state.last)) ? state.last : DATA[0].id);
+    const initialDeck = pickValidDeck(state.last);
+    if (initialDeck) openDeck(initialDeck);
     window.dispatchEvent(new CustomEvent('ct112:data-ready'));
   }).catch(() => { const card = $('#card'); if (card) card.innerHTML = '<div class="empty">Không tải được data/exams.json. Hãy mở trang qua một web server (ví dụ Vercel hoặc <code>npx serve</code>).</div>'; });
 
   function deckProgress(ex) {
+    const qs = getDeckList(ex.id);
     let done = 0, ok = 0;
-    ex.questions.forEach((q) => { const a = state.answers[q.id]; if (a) { done++; if (a.correct) ok++; } });
-    return { done, ok, total: ex.questions.length };
+    qs.forEach((q) => { const a = state.answers[q.id]; if (a) { done++; if (a.correct) ok++; } });
+    return { done, ok, total: qs.length };
   }
   function renderSidebar() {
     if (!DATA) return;
     const html = DATA.map((ex) => {
-      const p = deckProgress(ex), pct = Math.round((p.done / p.total) * 100);
+      const p = deckProgress(ex);
+      if (p.total === 0) return '';
+      const pct = Math.round((p.done / p.total) * 100);
       const isCur = curDeck === ex.id;
       return `<button class="deck${isCur ? ' active' : ''}" data-deck="${ex.id}"${isCur ? ' aria-current="true"' : ''}>
         <span class="deck-title">${esc(ex.title)}</span><span class="badge">${p.total}</span>
@@ -130,7 +193,7 @@
     const deckList = $('#deckList');
     if (deckList) deckList.innerHTML = html;
     const wrongCount = $('#wrongCount');
-    if (wrongCount) wrongCount.textContent = Object.keys(state.wrong).filter((id) => byId[id]).length;
+    if (wrongCount) wrongCount.textContent = getDeckList('__wrong').length;
     const wrongBtn = document.querySelector('[data-deck="__wrong"]');
     if (wrongBtn) {
       const isWrong = curDeck === '__wrong';
@@ -143,18 +206,23 @@
   function openDeck(id) {
     if (!DATA) return;
     clearAutoNext();
+    if (id !== '__wrong') {
+      const valid = pickValidDeck(id);
+      if (!valid) return;
+      id = valid;
+    }
     curDeck = id; state.last = id; save();
     const resetDeck = $('#resetDeck');
     if (id === '__wrong') {
       state.review = {};
-      const base = Object.keys(state.wrong).filter((x) => byId[x]).map((x) => byId[x]);
+      const base = getDeckList('__wrong');
       list = applyDeckOrder('__wrong', base);
       $('#deckTitle').textContent = 'Ôn lại câu sai';
       if (resetDeck) { resetDeck.textContent = 'Làm lại lượt ôn'; resetDeck.hidden = false; }
     } else {
       const ex = DATA.find((x) => x.id === id);
       if (!ex) return;
-      list = applyDeckOrder(id, ex.questions);
+      list = applyDeckOrder(id, getDeckList(id));
       $('#deckTitle').textContent = ex.title;
       if (resetDeck) { resetDeck.textContent = 'Làm lại đề này'; resetDeck.hidden = false; }
     }
@@ -350,7 +418,7 @@
     state.qOrder = state.qOrder || {};
     state.optOrder = state.optOrder || {};
     if (curDeck === '__wrong') {
-      const wrongIds = Object.keys(state.wrong).filter((x) => byId[x]);
+      const wrongIds = getDeckList('__wrong').map((q) => q.id);
       state.qOrder.__wrong = shuffle(wrongIds);
       wrongIds.forEach((qid) => {
         const q = byId[qid];
@@ -390,6 +458,43 @@
     syncThemeBtn();
   });
 
+  function applySlidesFilterChange() {
+    syncSlidesBtn();
+    if (!DATA) return;
+    const sr = $('#searchResults');
+    const searchActive = sr && !sr.hidden && ($('#search')?.value || '').trim().length >= 2;
+    if (curDeck && curDeck !== '__wrong') {
+      const valid = pickValidDeck(curDeck);
+      if (valid && valid !== curDeck) {
+        openDeck(valid);
+      } else {
+        const prevQId = list[idx]?.id;
+        list = applyDeckOrder(curDeck, getDeckList(curDeck));
+        const keepIdx = prevQId ? list.findIndex((q) => q.id === prevQId) : -1;
+        idx = keepIdx >= 0 ? keepIdx : Math.min(idx, Math.max(list.length - 1, 0));
+        renderSidebar();
+        render();
+      }
+    } else if (curDeck === '__wrong') {
+      const prevQId = list[idx]?.id;
+      list = applyDeckOrder('__wrong', getDeckList('__wrong'));
+      const keepIdx = prevQId ? list.findIndex((q) => q.id === prevQId) : -1;
+      idx = keepIdx >= 0 ? keepIdx : Math.min(idx, Math.max(list.length - 1, 0));
+      renderSidebar();
+      render();
+    } else {
+      renderSidebar();
+    }
+    if (searchActive) doSearch();
+  }
+
+  $('#slidesOnlyBtn')?.addEventListener('click', () => {
+    slidesOnly = !slidesOnly;
+    saveSlidesOnly();
+    applySlidesFilterChange();
+    window.dispatchEvent(new CustomEvent('ct112:slides-filter-change', { detail: { slidesOnly } }));
+  });
+
   // Search
   const strip = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   let st;
@@ -405,6 +510,7 @@
     const pool = $('#searchScope')?.value === 'current' && curDeck !== '__wrong' ? DATA.filter((x) => x.id === curDeck) : DATA;
     const hits = [];
     pool.forEach((ex) => ex.questions.forEach((q, i) => {
+      if (!isInSlides(q)) return;
       const hay = strip(q.question + ' ' + (q.options || []).join(' ') + ' ' + (q.answerText || ''));
       if (terms.every((t) => hay.includes(t))) hits.push({ ex, q, i });
     }));
@@ -423,7 +529,7 @@
     const ex = DATA.find((x) => x.id === deckId);
     let targetIdx = +h.dataset.i;
     if (ex && h.dataset.qid) {
-      const ordered = applyDeckOrder(deckId, ex.questions);
+      const ordered = applyDeckOrder(deckId, getDeckList(deckId));
       const found = ordered.findIndex((q) => q.id === h.dataset.qid);
       if (found >= 0) targetIdx = found;
     }
@@ -477,6 +583,7 @@
 
   window.CT112 = {
     getData: () => DATA,
+    getTags: () => TAGS,
     getState: () => state,
     saveState: save,
     record,
@@ -486,5 +593,7 @@
     AUTO_NEXT_DELAY,
     esc,
     getDeckOf: (id) => deckOf[id],
+    isSlidesOnly: () => slidesOnly,
+    isInSlides,
   };
 })();

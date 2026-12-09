@@ -3,6 +3,10 @@
 
   const L = 'ABCDEF';
   const $ = (s) => document.querySelector(s);
+  const OUTSIDE_SLIDE_TOPICS = {
+    theory: new Set(['ch9']),
+    calc: new Set(['c19']),
+  };
 
   const state = {
     mode: 'quiz', // 'quiz' | 'theory' | 'calc'
@@ -27,6 +31,25 @@
 
   function api() {
     return window.CT112 || null;
+  }
+
+  function isSlidesOnly() {
+    const a = api();
+    return Boolean(a && typeof a.isSlidesOnly === 'function' && a.isSlidesOnly());
+  }
+
+  function isQuestionInSlides(q) {
+    const a = api();
+    if (a && typeof a.isInSlides === 'function') return a.isInSlides(q);
+    return true;
+  }
+
+  function getVisibleTopics(doc, mode = state.mode) {
+    const topics = Array.isArray(doc?.topics) ? doc.topics : [];
+    if (!isSlidesOnly()) return topics;
+    const hidden = OUTSIDE_SLIDE_TOPICS[mode];
+    if (!hidden) return topics;
+    return topics.filter((t) => !hidden.has(t.id));
   }
 
   function esc(s) {
@@ -117,6 +140,13 @@
     if (state.loaded) return Promise.resolve();
     if (state.loadingPromise) return state.loadingPromise;
     state.loadError = null;
+    const existingTags = api()?.getTags?.();
+    const tagsPromise = existingTags
+      ? Promise.resolve(existingTags)
+      : fetch('data/question-tags.json').then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status} (question-tags.json)`);
+          return r.json();
+        });
     state.loadingPromise = Promise.all([
       fetch('data/study-theory.json').then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status} (study-theory.json)`);
@@ -126,20 +156,19 @@
         if (!r.ok) throw new Error(`HTTP ${r.status} (study-calc.json)`);
         return r.json();
       }),
-      fetch('data/question-tags.json').then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status} (question-tags.json)`);
-        return r.json();
-      }),
+      tagsPromise,
     ])
       .then(([theory, calc, tags]) => {
         state.docs.theory = theory;
         state.docs.calc = calc;
         state.tagsById = (tags && tags.byId) || {};
-        if (!state.topicByMode.theory && theory?.topics?.length) {
-          state.topicByMode.theory = theory.topics[0].id;
+        const theoryTopics = getVisibleTopics(theory, 'theory');
+        const calcTopics = getVisibleTopics(calc, 'calc');
+        if (!state.topicByMode.theory && theoryTopics.length) {
+          state.topicByMode.theory = theoryTopics[0].id;
         }
-        if (!state.topicByMode.calc && calc?.topics?.length) {
-          state.topicByMode.calc = calc.topics[0].id;
+        if (!state.topicByMode.calc && calcTopics.length) {
+          state.topicByMode.calc = calcTopics[0].id;
         }
         state.loaded = true;
         state.loadingPromise = null;
@@ -272,7 +301,7 @@
   }
 
   function getCurrentTopic(doc) {
-    const topics = Array.isArray(doc?.topics) ? doc.topics : [];
+    const topics = getVisibleTopics(doc);
     const curTopicId = state.topicByMode[state.mode];
     return topics.find((t) => t.id === curTopicId) || topics[0] || null;
   }
@@ -356,6 +385,17 @@
     syncPdfViewer();
   }
 
+  function renderToc(topics, curTopic) {
+    const tocEl = $('#studyToc');
+    if (!tocEl) return;
+    tocEl.innerHTML = topics
+      .map((t) => {
+        const isCur = curTopic && t.id === curTopic.id;
+        return `<button type="button" class="toc-btn${isCur ? ' active' : ''}" data-topic="${esc(t.id)}"${isCur ? ' aria-current="true"' : ''}>${esc(t.short || t.title)}</button>`;
+      })
+      .join('');
+  }
+
   function renderStudyView() {
     const doc = state.docs[state.mode];
     if (!doc) return;
@@ -363,7 +403,7 @@
     const titleEl = $('#studyTitle');
     if (titleEl) titleEl.textContent = doc.title || (state.mode === 'theory' ? 'Lý Thuyết' : 'Tính Toán');
 
-    const topics = Array.isArray(doc.topics) ? doc.topics : [];
+    const topics = getVisibleTopics(doc);
     if (!state.topicByMode[state.mode] && topics.length) {
       state.topicByMode[state.mode] = topics[0].id;
     }
@@ -372,16 +412,7 @@
     if (curTopic) state.topicByMode[state.mode] = curTopic.id;
 
     syncPdfViewer();
-
-    const tocEl = $('#studyToc');
-    if (tocEl) {
-      tocEl.innerHTML = topics
-        .map((t) => {
-          const isCur = curTopic && t.id === curTopic.id;
-          return `<button type="button" class="toc-btn${isCur ? ' active' : ''}" data-topic="${esc(t.id)}"${isCur ? ' aria-current="true"' : ''}>${esc(t.short || t.title)}</button>`;
-        })
-        .join('');
-    }
+    renderToc(topics, curTopic);
 
     const contentEl = $('#studyContent');
     if (contentEl) {
@@ -409,6 +440,7 @@
     const out = [];
     exams.forEach((ex) => {
       (ex.questions || []).forEach((q) => {
+        if (!isQuestionInSlides(q)) return;
         const tag = state.tagsById[q.id];
         if (!tag) return;
         if (tag.category !== mode) return;
@@ -810,9 +842,25 @@
   });
 
   window.addEventListener('ct112:data-ready', () => {
+    const tags = api()?.getTags?.();
+    if (tags && tags.byId && !Object.keys(state.tagsById).length) {
+      state.tagsById = tags.byId;
+    }
     if (state.mode !== 'quiz' && state.loaded) {
-      rebuildPracticeList();
-      renderPractice();
+      renderStudyView();
+    }
+  });
+
+  window.addEventListener('ct112:slides-filter-change', () => {
+    clearAutoNext();
+    if (state.mode !== 'quiz' && state.loaded) {
+      const contentEl = $('#studyContent');
+      const prevTopicId = state.topicByMode[state.mode];
+      const prevScroll = contentEl ? contentEl.scrollTop : 0;
+      renderStudyView();
+      if (contentEl && state.topicByMode[state.mode] === prevTopicId) {
+        contentEl.scrollTop = prevScroll;
+      }
     }
   });
 

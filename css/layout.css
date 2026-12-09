@@ -170,6 +170,51 @@ button {
   color: var(--on-accent);
 }
 
+.topbar .slides-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 42px;
+  padding: 0 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: var(--border-sm);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  transition: transform 0.1s var(--ease-snap), box-shadow 0.1s var(--ease-snap), background-color 0.12s ease, color 0.12s ease;
+}
+
+.topbar .slides-btn:hover {
+  background: var(--accent-cyan);
+  color: var(--on-accent);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-md);
+}
+
+.topbar .slides-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--shadow-color);
+}
+
+.topbar .slides-btn.active {
+  background: var(--accent-yellow);
+  color: var(--on-accent);
+}
+
+.topbar .slides-btn.active:hover {
+  background: var(--accent-yellow);
+  color: var(--on-accent);
+}
+
 /* Search Bar + Scope Select */
 .search-wrap {
   flex: 1;
@@ -666,17 +711,34 @@ button {
 @media (max-width: 540px) {
   .topbar {
     flex-wrap: wrap;
-    gap: 0.55rem;
-    padding: 0.6rem 0.75rem;
+    gap: 0.42rem;
+    padding: 0.55rem 0.65rem;
   }
 
   .topbar h1 {
-    font-size: 0.92rem;
-    padding: 0.3rem 0.6rem;
+    font-size: 0.84rem;
+    padding: 0.28rem 0.5rem;
+  }
+
+  #menuBtn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 0.45rem;
+  }
+
+  .topbar .slides-btn {
+    height: 38px;
+    padding: 0 0.52rem;
+    font-size: 0.72rem;
+    margin-left: auto;
   }
 
   #themeBtn {
-    margin-left: auto;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 0.5rem;
+    font-size: 0.74rem;
+    margin-left: 0;
   }
 
   .search-wrap {

@@ -16,7 +16,7 @@ tả/dấu), cộng thêm liên kết `duplicates` có sẵn nếu đáp án kh�
 1 câu (ưu tiên trắc nghiệm, đề gốc sạch, có giải thích); các câu còn lại
 dedupSkip=true nên không lặp lại trong phần ôn theo chương. Tab Đề thi vẫn đủ.
 
-Chỉ đổi theoryTopics, dedupSkip, category và calcTopics; hasImageOptions giữ nguyên.
+Chỉ đổi theoryTopics, dedupSkip, category, calcTopics, inSlides và slideScope; hasImageOptions giữ nguyên.
 Chạy: python3 scripts/build_question_tags.py
 """
 import collections, difflib, json, os, re, unicodedata
@@ -504,6 +504,75 @@ def find_duplicate_groups(exams):
     return final, Q, order
 
 
+# ---------------------------------------------------------------- phạm vi Slide bài giảng (Slides/)
+# Danh sách đối chiếu tay với 10 file PDF trong Slides/ (EN-1..EN-9):
+#   - SLIDE_OUT_CAT_A (229 câu): hoàn toàn ngoài Slide (Wi-Fi 802.11, IPv6, OSPF, Linux/Kathará,
+#     HTTPS/TLS ports, VLAN/STP, RIP/BGP, DHCP, NAT/PAT, UDP pseudo-header, v.v.) -> slideScope="out", inSlides=False
+#   - SLIDE_PARTIAL_CAT_B (100 câu): chỉ nhắc thoáng qua hoặc chi tiết nâng cao vượt Slide -> slideScope="partial", inSlides=False
+#   - SLIDE_OUT_CAT_C (1 câu): ảnh/OCR không đọc được (de09-84) -> slideScope="out", inSlides=False
+#   - Các câu còn lại (1,055 câu): nằm trong Slide -> slideScope="in", inSlides=True
+SLIDE_OUT_CAT_A = {
+    "ct112-html-1", "ct112-html-3", "ct112-html-13", "ct112-html-16", "ct112-html-22", "ct112-html-27", "ct112-html-29", "ct112-html-35",
+    "ct112-html-43", "ct112-html-44", "ct112-html-52", "ct112-html-67", "ct112-html-77", "ct112-html-90", "ct112-html-100", "ct112-html-101",
+    "ct112-html-103", "ct112-html-108", "ct112-html-110", "ct112-html-112", "ct112-html-121", "ct112-html-126", "ct112-html-133", "ct112-html-243",
+    "ct112-html-272", "ct112-html-307", "ct112-html-320", "ct112-html-321", "ct112-html-324", "ct112-html-325", "ct112-html-326", "ct112-html-327",
+    "ct112-html-328", "ct112-html-337", "ct112-html-338", "ct112-html-342", "ct112-html-345", "ct112-html-359", "ct112-html-368", "ct112-html-376",
+    "ct112-html-378", "ct112-html-382", "ct112-html-387", "ct112-html-388", "ct112-html-389", "ct112-html-390", "ct112-html-392", "ct112-html-393",
+    "ct112-html-394", "ct112-html-395", "ct112-html-396", "ct112-html-397", "ct112-html-398", "ct112-html-399", "ct112-html-400", "ct112-html-401",
+    "ct112-html-402", "ct112-html-403", "ct112-html-404", "ct112-html-405", "ct112-html-406", "ct112-html-407", "ct112-html-408", "ct112-html-409",
+    "ct112-html-410", "ct112-html-411", "ct112-html-412", "ct112-html-413", "ct112-html-414", "ct112-html-416", "ct112-html-417", "ct112-html-418",
+    "ct112-html-419", "ct112-html-420", "ct112-html-421", "ct112-html-422", "ct112-html-423", "ct112-html-424", "ct112-html-425", "ct112-html-426",
+    "ct112-html-427", "ct112-html-428", "ct112-html-429", "ct112-html-430", "ct112-html-435", "ct112-html-436", "ct112-html-437", "ct112-html-438",
+    "ct112-html-439", "ct112-html-441", "ct112-html-447", "ct112-html-461", "ct112-html-463", "ct112-html-466", "ct112-html-468", "ct112-html-469",
+    "ct112-html-471", "ct112-html-472", "ct112-html-473", "ct112-html-474", "ct112-html-475", "ct112-html-476", "ct112-html-477", "ct112-html-478",
+    "ct112-html-479", "ct112-html-480", "ct112-html-483", "ct112-html-486", "de02-31", "de04-42", "de04-122", "de04-151",
+    "de04-188", "de04-201", "de04-202", "de04-205", "de04-206", "de04-207", "de04-208", "de04-209",
+    "de04-218", "de04-219", "de04-223", "de04-226", "de05-5", "de05-6", "de05-10", "de05-13",
+    "de05-16", "de05-17", "de05-30", "de05-37", "de05-38", "de06-13", "de06-29", "de06-35",
+    "de06-37", "de07-76", "de09-11", "de09-35", "de09-58", "de09-67", "de10-1", "de10-2",
+    "de10-3", "de10-4", "de10-5", "de10-6", "de10-7", "de10-8", "de10-9", "de10-10",
+    "de10-11", "de10-12", "de10-13", "de10-14", "de10-15", "de10-16", "de10-17", "de10-18",
+    "de10-19", "de10-20", "de10-21", "de10-22", "de10-23", "de10-24", "de10-25", "de10-26",
+    "de10-27", "de10-28", "de10-29", "de10-30", "de10-31", "de10-32", "de10-33", "de10-34",
+    "de10-35", "de10-36", "de10-37", "de10-38", "de10-39", "de10-40", "de10-41", "de10-42",
+    "de10-43", "de10-44", "de10-45", "de10-46", "de10-47", "de10-48", "de10-49", "de10-50",
+    "de10-51", "de10-52", "de10-53", "de10-54", "de10-55", "de10-56", "de10-57", "de10-58",
+    "de10-59", "de10-60", "de10-61", "de10-62", "de10-63", "de10-64", "de10-65", "de10-66",
+    "de10-67", "de10-68", "de10-69", "de10-70", "de10-71", "de10-72", "de10-73", "de10-74",
+    "thapcam-8", "thapcam-19", "thapcam-20", "thapcam-21", "thapcam-28", "thapcam-34", "thapcam-48", "thapcam-50",
+    "thapcam-141", "thapcam-152", "thapcam-154", "thapcam-161", "thapcam-167",
+}
+
+SLIDE_PARTIAL_CAT_B = {
+    "ct112-html-17", "ct112-html-18", "ct112-html-28", "ct112-html-33", "ct112-html-40", "ct112-html-51", "ct112-html-53", "ct112-html-92",
+    "ct112-html-97", "ct112-html-116", "ct112-html-120", "ct112-html-122", "ct112-html-170", "ct112-html-185", "ct112-html-187", "ct112-html-190",
+    "ct112-html-191", "ct112-html-192", "ct112-html-197", "ct112-html-242", "ct112-html-245", "ct112-html-246", "ct112-html-247", "ct112-html-248",
+    "ct112-html-249", "ct112-html-266", "ct112-html-267", "ct112-html-335", "ct112-html-336", "ct112-html-353", "ct112-html-355", "ct112-html-358",
+    "ct112-html-361", "ct112-html-383", "ct112-html-384", "ct112-html-431", "ct112-html-440", "ct112-html-459", "ct112-html-460", "ct112-html-470",
+    "ct112-html-484", "de01-21", "de01-28", "de02-17", "de02-27", "de04-34", "de04-48", "de04-50",
+    "de04-59", "de04-61", "de04-64", "de04-65", "de04-66", "de04-70", "de04-71", "de04-100",
+    "de04-121", "de04-124", "de04-125", "de04-126", "de04-127", "de04-128", "de04-145", "de04-146",
+    "de04-181", "de04-216", "de04-217", "de05-9", "de05-15", "de05-24", "de05-29", "de05-33",
+    "de06-1", "de06-14", "de07-35", "de07-39", "de07-40", "de07-41", "de07-43", "de07-85",
+    "de08-1", "de08-31", "de09-9", "de09-12", "de09-21", "de09-26", "de09-42", "de09-68",
+    "de09-75", "de09-76", "de09-92", "thapcam-18", "thapcam-23", "thapcam-86", "thapcam-90", "thapcam-102",
+    "thapcam-103", "thapcam-105", "thapcam-151", "thapcam-156",
+}
+
+SLIDE_OUT_CAT_C = {
+    "de09-84",
+}
+
+
+def get_slide_coverage(qid):
+    """Trả về (inSlides: bool, slideScope: 'in' | 'partial' | 'out')."""
+    if qid in SLIDE_OUT_CAT_A or qid in SLIDE_OUT_CAT_C:
+        return False, "out"
+    if qid in SLIDE_PARTIAL_CAT_B:
+        return False, "partial"
+    return True, "in"
+
+
 def main():
     exams = json.load(open(os.path.join(DATA, "exams.json"), encoding="utf-8"))["exams"]
     tags_path = os.path.join(DATA, "question-tags.json")
@@ -563,6 +632,9 @@ def main():
             ch = next((t for cs, t in calc_fallback if any(c in ctopics for c in cs)), "ch1")
         by_id[i]["theoryTopics"] = [ch]
         by_id[i]["dedupSkip"] = i in rep_of and rep_of[i] != i
+        in_slides, slide_scope = get_slide_coverage(i)
+        by_id[i]["inSlides"] = in_slides
+        by_id[i]["slideScope"] = slide_scope
 
     with open(tags_path, "w", encoding="utf-8") as f:
         json.dump(tags, f, ensure_ascii=False, indent=2)
@@ -577,7 +649,10 @@ def main():
             cnt[v["theoryTopics"][0]] += 1
         elif v["category"] == "calc":
             calc_cnt[v["calcTopics"][0] if v["calcTopics"] else "EMPTY"] += 1
+    scope_cnt = collections.Counter(by_id[i]["slideScope"] for i in order)
+    in_slides_cnt = sum(1 for i in order if by_id[i]["inSlides"])
     print(f"nhóm trùng: {len(groups)}, câu bị ẩn do trùng: {sum(len(g) - 1 for g in groups)}")
+    print(f"phạm vi Slides: inSlides=True {in_slides_cnt}, False {len(order) - in_slides_cnt} ({dict(scope_cnt)})")
     print("câu lý thuyết (không trùng) theo chương:", dict(sorted(cnt.items())))
     print("câu tính toán (không trùng) theo chủ đề:", dict(sorted(calc_cnt.items(), key=lambda kv: int(kv[0][1:]) if kv[0].startswith("c") and kv[0][1:].isdigit() else 999)))
 
