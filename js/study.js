@@ -7,6 +7,21 @@
     theory: new Set(['ch9']),
     calc: new Set(['c19']),
   };
+  const DECK_SHORT_BY_ID = {
+    De01: 'Đề 01',
+    'De01-ver2': 'Đề 01 (ver2)',
+    De02: 'Đề 02',
+    De03: 'Đề 03',
+    De04: 'Đề 04',
+    De05: 'Đề 05',
+    De06: 'Đề 06',
+    de07: 'Đề 07',
+    de08: 'Đề 08',
+    De09: 'Đề 09',
+    de10: 'Đề 10',
+    ThapCam: 'Thập cẩm',
+    'CT112-HTML': 'CT112-HTML',
+  };
 
   const state = {
     mode: 'quiz', // 'quiz' | 'theory' | 'calc'
@@ -56,6 +71,14 @@
     const a = api();
     if (a && typeof a.esc === 'function') return a.esc(s);
     return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+
+  function getDeckShort(ex) {
+    if (!ex) return '';
+    if (ex.short) return ex.short;
+    if (ex.id && DECK_SHORT_BY_ID[ex.id]) return DECK_SHORT_BY_ID[ex.id];
+    const title = String(ex.title || '').trim();
+    return title.replace(/\s*[–—-]\s+.*$/, '').replace(/\s*\([^)]*\)\s*$/, '').trim() || title;
   }
 
   function getExams() {
@@ -444,7 +467,7 @@
         const tag = state.tagsById[q.id];
         if (!tag) return;
         if (tag.category !== mode) return;
-        if (tag.dedupSkip) return; // câu có lựa chọn trong ảnh vẫn hiển thị: ảnh được vẽ bên dưới
+        if (tag.dedupSkip === true) return; // loại bỏ bản trùng lặp trong luyện nóng
         out.push(q);
       });
     });
@@ -600,6 +623,26 @@
     if (q.multi) tags.push('<span class="tag multi">Chọn nhiều đáp án</span>');
     if (q.type === 'open') tags.push('<span class="tag">Thẻ hỏi–đáp</span>');
     if (q.ocr) tags.push('<span class="tag">Đề gốc dạng ảnh</span>');
+
+    const currentLabel = ex ? `${getDeckShort(ex)} · Câu ${q.num}` : `Câu ${q.num}`;
+    const tagInfo = state.tagsById[q.id];
+    const rawPeers = Array.isArray(tagInfo?.dupPeers) && tagInfo.dupPeers.length
+      ? tagInfo.dupPeers
+      : (Array.isArray(q.duplicates) ? q.duplicates : []);
+    const peers = Array.from(
+      new Set(
+        rawPeers
+          .map((p) => String(p ?? '').trim())
+          .filter((p) => p && p !== currentLabel)
+      )
+    );
+    if (peers.length > 0) {
+      const fullText = `${currentLabel} ↔ ${peers.join(', ')}`;
+      const shownPeers = peers.length > 3
+        ? `${peers.slice(0, 3).join(', ')} +${peers.length - 3} khác`
+        : peers.join(', ');
+      tags.push(`<span class="tag dup" title="${esc(`Trùng: ${fullText}`)}">Trùng (${esc(`${currentLabel} ↔ ${shownPeers}`)})</span>`);
+    }
 
     let h = `<div class="q-meta">${tags.join('')}</div>`;
     const qText = q.ocr && q.optionsInImage ? 'Đọc câu hỏi và các lựa chọn trong ảnh, rồi chọn đáp án:' : q.question;

@@ -322,8 +322,36 @@ def classify(q):
 
 
 # ---------------------------------------------------------------- trùng lặp
+DECK_SHORT_BY_ID = {
+    "De01": "Đề 01",
+    "De01-ver2": "Đề 01 (ver2)",
+    "De02": "Đề 02",
+    "De03": "Đề 03",
+    "De04": "Đề 04",
+    "De05": "Đề 05",
+    "De06": "Đề 06",
+    "de07": "Đề 07",
+    "de08": "Đề 08",
+    "De09": "Đề 09",
+    "de10": "Đề 10",
+    "ThapCam": "Thập cẩm",
+    "CT112-HTML": "CT112-HTML",
+}
+
+
+def deck_short_title(ex):
+    if ex.get("short"):
+        return ex["short"]
+    if ex.get("id") in DECK_SHORT_BY_ID:
+        return DECK_SHORT_BY_ID[ex["id"]]
+    title = str(ex.get("title") or "").strip()
+    title = re.sub(r"\s*[–—-]\s+.*$", "", title)
+    title = re.sub(r"\s*\([^)]*\)\s*$", "", title).strip()
+    return title or str(ex.get("title") or "")
+
+
 def strip_accents(s):
-    s = s.replace("đ", "d").replace("Đ", "D")
+    s = (s or "").replace("đ", "d").replace("Đ", "D")
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
 
@@ -334,41 +362,92 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def norm_stem(s):
-    s = (s or "").lower()
-    s = re.sub(r"^\s*(câu\s*\d+[:.)]?\s*)", "", s)
-    s = re.sub(r"[^\w\s.:/]", " ", s)
+def norm_dedup_stem(s):
+    """Chuẩn hóa thân câu để gom trùng/gần trùng (bỏ dấu, bỏ số câu, bỏ ghi chú đuôi)."""
+    s = strip_accents((s or "").lower())
+    # bỏ số trang/nhiễu OCR đứng sau dấu '?' ở cuối câu (vd "...nào? 37", "...sai? 2")
+    s = re.sub(r"\?\s*\d+\s*$", "?", s)
+    # bỏ ghi chú thêm cuối câu như "-> 10.5.10" hoặc công thức dòng riêng
+    s = re.sub(r"\s*->.*$", "", s)
+    s = re.sub(r"\n\s*[\d.\s*=xX+-]+$", "", s)
+    # bỏ tiền tố "Câu N:"
+    s = re.sub(r"^\s*cau\s*\d+\s*[:.)-]?\s*", "", s)
+    # bỏ phần dẫn nhập không làm đổi nghĩa câu hỏi
+    s = re.sub(r"^\s*theo phan lop dia chi ip\s*,?\s*", "", s)
+    s = re.sub(r'^\s*(?:phat bieu|menh de)\s+(?=["“\'`])', "", s)
+    # bỏ đuôi hướng dẫn chọn đáp án
+    s = re.sub(r"\s*[-–]?\s*chon\s+(?:mot\s+)?(?:cau tra loi|dap an|phuong an)[^?]*[:?.]?\s*$", "", s)
+    # chuẩn hóa chuẩn Ethernet & IEEE: 10Base-2 -> 10base2, 10GBASE-T -> 10gbaset, ieee802 -> ieee 802
+    s = re.sub(r"\b(\d+g?base)-([a-z0-9]+)\b", r"\1\2", s)
+    s = re.sub(r"\bieee(\d)", r"ieee \1", s)
+    # chuẩn hóa "hai máy tính/nút mạng/bên/tầng" -> "2 ..." và số có 0 đầu (02 -> 2)
+    s = re.sub(r"\bhai\s+(?=(?:may tinh|nut mang|ben|tang|nguoi)\b)", "2 ", s)
+    s = re.sub(r"\b0([1-9])\b", r"\1", s)
+    # đồng nghĩa phủ định hỏi câu sai
+    s = re.sub(r"\bkhong dung\b", "sai", s)
+    s = re.sub(r"\bla sai\b", "sai", s)
+    s = re.sub(r"[^\w\s]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
-def anstext(q):
+def raw_ans_text(q):
     o = q.get("options") or []
     if o and q.get("answer"):
-        return norm(" ".join(o[i] for i in q["answer"] if i < len(o)))
-    return norm(q.get("answerText"))
+        return " ".join(o[i] for i in q["answer"] if i < len(o))
+    return q.get("answerText") or ""
+
+
+def norm_dedup_ans(txt, strip_parens=False):
+    s = strip_accents((txt or "").lower())
+    if strip_parens:
+        s = re.sub(r"\([^)]*\)", " ", s)
+    s = re.sub(r"\bieee(\d)", r"ieee \1", s)
+    s = re.sub(r"\b0([1-9])\b", r"\1", s)
+    s = re.sub(r"[^\w\s]", " ", s)
+    s = re.sub(r"_+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def ratio(a, b):
     return difflib.SequenceMatcher(None, a, b).ratio()
 
 
+def fast_ratio(a, b, min_r=0.70):
+    sm = difflib.SequenceMatcher(None, a, b)
+    if sm.quick_ratio() < min_r:
+        return 0.0
+    return sm.ratio()
+
+
 def is_letter(x):
     return len(x) == 1 and x in "abcd"
 
 
-def compatible(qa, qb):
-    """Hai câu có thể coi là cùng một câu (thân câu gần giống, đáp án khớp)."""
-    a, b = anstext(qa).replace(" ", ""), anstext(qb).replace(" ", "")
-    sr = ratio(norm(qa.get("question")), norm(qb.get("question")))
-    if sr < 0.75:
-        return False
-    if is_letter(a) or is_letter(b):  # đáp án OCR chỉ còn chữ cái
-        return sr >= 0.85
-    if re.findall(r"\d+", a) != re.findall(r"\d+", b):
-        return False
-    if a == b or (a and b and (a in b or b in a)):
-        return True
-    return ratio(a, b) >= (0.6 if min(len(a), len(b)) <= 5 else 0.75)
+def is_all_true_ans(a):
+    return bool(re.match(r"^(?:tat ca|ca \d+|ca ba|ca bon)\b", a)) and "sai" not in a.split()
+
+
+# Các cặp thuật ngữ đối lập: không bao giờ gộp hai câu hỏi/đáp án khác nhau về cặp này
+CONTRAST_GROUPS = (
+    frozenset(("tcp", "udp")),
+    frozenset(("lan", "wan", "man", "pan")),
+    frozenset(("router", "switch", "hub", "bridge", "repeater")),
+    frozenset(("smtp", "smtps")),
+    frozenset(("pop3", "pop3s")),
+    frozenset(("http", "https")),
+    frozenset(("csma", "cdma", "tdma", "fdma")),
+    frozenset(("nrz", "rz")),
+)
+
+LAYER_PATS = (
+    ("vat_ly", re.compile(r"tang\s+va[nt]g?\s*ly|physical\s+layer")),
+    ("lien_ket", re.compile(r"tang\s+lien\s+ket|data\s*link")),
+    ("mang", re.compile(r"tang\s+mang|network\s+layer")),
+    ("van_chuyen", re.compile(r"tang\s+(?:van\s+chuyen|giao\s+van)|transport\s+layer")),
+    ("phien", re.compile(r"tang\s+phien|session\s+layer")),
+    ("trinh_dien", re.compile(r"tang\s+trinh\s+(?:dien|bay)|presentation\s+layer")),
+    ("ung_dung", re.compile(r"tang\s+ung\s+dung|application\s+layer")),
+)
 
 
 # Câu OCR (Đề 09) mà số trong thân câu bị lẫn số của các lựa chọn, đã đối chiếu tay.
@@ -379,15 +458,135 @@ OCR_LINKS = {
     "de09-98": "de04-130",
 }
 
+# Các cặp trùng có lỗi gõ số/nhiễu OCR trong thân câu (vd '?' -> '2', '101110111' thay '10111011'), đã đối chiếu tay.
+MANUAL_TYPO_LINKS = {
+    "ct112-html-264": "de04-143",
+    "ct112-html-265": "de04-144",
+    "de09-67": "de04-188",
+    "ct112-html-269": "de04-148",
+    "de09-13": "de04-52",
+    "de08-32": "de03-15",
+    "de08-10": "de03-2",
+}
+
 
 def find_duplicate_groups(exams):
-    order, Q, label = [], {}, {}
+    order, Q, label, deck_short_of = [], {}, {}, {}
     for e in exams:
         prefix = e["title"].split(" (")[0].split(" –")[0]
+        short = deck_short_title(e)
         for q in e["questions"]:
-            order.append(q["id"])
-            Q[q["id"]] = q
-            label[f"{prefix} - Câu {q['num']}"] = q["id"]
+            qid = q["id"]
+            order.append(qid)
+            Q[qid] = q
+            deck_short_of[qid] = short
+            label[f"{prefix} - Câu {q['num']}"] = qid
+            label[f"{short} · Câu {q['num']}"] = qid
+
+    stems = {i: norm_dedup_stem(Q[i].get("question")) for i in order}
+    tok_sets = {i: set(stems[i].split()) for i in order}
+    stem_nums = {i: re.findall(r"\b\d+\b", stems[i]) for i in order}
+    stem_eth = {i: set(re.findall(r"\b\d+g?base[a-z0-9]*\b", stems[i])) for i in order}
+    stem_cls = {i: set(re.findall(r"\blop\s+([abcde])\b", stems[i])) for i in order}
+    stem_lay = {i: {name for name, pat in LAYER_PATS if pat.search(stems[i])} for i in order}
+    stem_par = {
+        i: [strip_accents(x.lower()) for x in re.findall(r"\(([^)]*)\)", Q[i].get("question") or "")]
+        for i in order
+    }
+    ans_raw = {i: raw_ans_text(Q[i]) for i in order}
+    ans_full = {i: norm_dedup_ans(ans_raw[i], False) for i in order}
+    ans_core = {i: norm_dedup_ans(ans_raw[i], True) or ans_full[i] for i in order}
+
+    def stem_guard_ok(ia, ib):
+        qa, qb = Q[ia], Q[ib]
+        # 1) Hai câu cùng bộ đề có hình minh họa khác nhau (vd de04-38/39/40) -> KHÔNG BAO GIỜ gộp
+        i_a, i_b = qa.get("images") or [], qb.get("images") or []
+        if i_a and i_b and not qa.get("optionsInImage") and not qb.get("optionsInImage"):
+            if ia.rsplit("-", 1)[0] == ib.rsplit("-", 1)[0] and i_a != i_b:
+                return False
+        # 2) Các số độc lập trong thân câu phải khớp
+        if stem_nums[ia] != stem_nums[ib]:
+            return False
+        # 3) Chuẩn Ethernet phải khớp (tránh gộp 10Base-T với 10GBASE-T)
+        if stem_eth[ia] != stem_eth[ib]:
+            return False
+        # 4) Lớp IP trong thân câu phải khớp (tránh gộp lớp A/B/C)
+        if stem_cls[ia] != stem_cls[ib]:
+            return False
+        # 5) Tầng OSI nêu rõ trong thân câu phải khớp
+        if stem_lay[ia] and stem_lay[ib] and stem_lay[ia] != stem_lay[ib]:
+            return False
+        # 6) Phủ định trong thân câu phải khớp
+        ta, tb = tok_sets[ia], tok_sets[ib]
+        if ("khong" in ta) != ("khong" in tb):
+            return False
+        # 7) Thuật ngữ đối lập trong thân câu (chỉ từ chối khi rời nhau hoàn toàn)
+        for cg in CONTRAST_GROUPS:
+            xa, xb = ta & cg, tb & cg
+            if xa and xb and not (xa & xb):
+                return False
+        if ("router" in ta) != ("router" in tb) and ("ip" in ta) != ("ip" in tb):
+            return False
+        # 8) Nội dung trong ngoặc đơn (vd Broadcast Address vs Network Address)
+        pa, pb = stem_par[ia], stem_par[ib]
+        if pa and pb and ratio(" ".join(pa), " ".join(pb)) < 0.65:
+            return False
+        return True
+
+    def ans_compatible(ia, ib, stem_r):
+        a0, b0 = ans_full[ia], ans_full[ib]
+        ap, bp = ans_core[ia], ans_core[ib]
+
+        if is_letter(a0) or is_letter(b0):  # đáp án OCR chỉ còn chữ cái
+            return stem_r >= 0.85
+        if not a0 or not b0:
+            return False
+
+        # Trường hợp đáp án có kèm giải thích dài sau "Đúng"/"Sai" (vd de07-70)
+        if stem_r >= 0.90:
+            for short_w in ("sai", "dung"):
+                if (a0 == short_w and b0.startswith(short_w + " ") and len(b0) > 25) or (
+                    b0 == short_w and a0.startswith(short_w + " ") and len(a0) > 25
+                ):
+                    return True
+
+        # Trường hợp một bản chỉ ghi số ("2"), bản hỏi-đáp ghi "Có 2 cấu hình: ..."
+        if stem_r >= 0.92:
+            if a0.isdigit() and re.match(r"^(?:co\s+)?" + re.escape(a0) + r"\b", b0):
+                return True
+            if b0.isdigit() and re.match(r"^(?:co\s+)?" + re.escape(b0) + r"\b", a0):
+                return True
+
+        # Cả hai đều là đáp án "Tất cả ... đúng / phương án"
+        if is_all_true_ans(a0) and is_all_true_ans(b0):
+            return stem_r >= 0.80
+
+        # Các chữ số độc lập trong phần đáp án chính phải khớp (ghép chuỗi số để nhận diện IP mất dấu chấm do OCR)
+        if "".join(re.findall(r"\b\d+\b", ap)) != "".join(re.findall(r"\b\d+\b", bp)):
+            return False
+        if ("khong" in ap.split()) != ("khong" in bp.split()):
+            return False
+
+        tap, tbp = set(ap.split()), set(bp.split())
+        for cg in CONTRAST_GROUPS:
+            xa, xb = tap & cg, tbp & cg
+            if xa and xb and not (xa & xb):
+                return False
+
+        if ap == bp or a0 == b0:
+            return True
+
+        ac, bc = ap.replace(" ", ""), bp.replace(" ", "")
+        r_ans = ratio(ac, bc)
+        if r_ans >= 0.80:
+            return True
+        if stem_r >= 0.92 and r_ans >= 0.75:
+            return True
+        # Đáp án này chứa trọn vẹn đáp án kia khi thân câu rất giống nhau
+        if stem_r >= 0.88 or (stem_r >= 0.75 and min(len(ap), len(bp)) >= 12):
+            if re.search(r"\b" + re.escape(ap) + r"\b", b0) or re.search(r"\b" + re.escape(bp) + r"\b", a0):
+                return True
+        return False
 
     par = {i: i for i in order}
 
@@ -400,69 +599,46 @@ def find_duplicate_groups(exams):
     def union(i, j):
         par[find(i)] = find(j)
 
-    # 1) thân câu gần giống + lựa chọn/đáp án giống
-    keys = {}
-    for i in order:
-        q = Q[i]
-        opts = sorted(norm_stem(o) for o in (q.get("options") or []))
-        if q.get("options"):
-            ans = sorted(norm_stem(q["options"][k]) for k in q.get("answer", []) if k < len(q["options"]))
-        else:
-            ans = [norm_stem(q.get("answerText"))]
-        keys[i] = (norm_stem(q.get("question")), opts, ans)
-    index = collections.defaultdict(list)
-    for i in order:
-        for w in set(keys[i][0].split()):
-            if len(w) > 3:
-                index[w].append(i)
-    df = {w: len(v) for w, v in index.items()}
-    pos = {i: n for n, i in enumerate(order)}
-    cand = set()
-    for i in order:
-        words = sorted((w for w in set(keys[i][0].split()) if len(w) > 3), key=lambda w: df[w])[:4]
-        for w in words:
-            for j in index[w]:
-                if pos[j] > pos[i]:
-                    cand.add((i, j))
-    for i, j in sorted(cand, key=lambda p: (pos[p[0]], pos[p[1]])):
-        si, oi, ai = keys[i]
-        sj, oj, aj = keys[j]
-        if not si or not sj:
-            continue
-        r = ratio(si, sj)
-        if r < 0.85:
-            continue
-        if oi and oj:
-            if ratio(" | ".join(oi), " | ".join(oj)) < 0.8:
+    # 1) So sánh tất cả cặp câu không phải ảnh-lựa-chọn (gộp cả MCQ <-> Thẻ hỏi-đáp Thập cẩm)
+    non_ocr = [i for i in order if stems[i] and not Q[i].get("optionsInImage")]
+    for idx_a in range(len(non_ocr)):
+        ia = non_ocr[idx_a]
+        sa, ta = stems[ia], tok_sets[ia]
+        la = len(sa)
+        for idx_b in range(idx_a + 1, len(non_ocr)):
+            ib = non_ocr[idx_b]
+            sb, tb = stems[ib], tok_sets[ib]
+            lb = len(sb)
+            if min(la, lb) / max(la, lb) < 0.62:
                 continue
-        elif bool(oi) != bool(oj):
-            continue
-        ai_, aj_ = " | ".join(ai), " | ".join(aj)
-        ra = ratio(ai_, aj_)
-        if ra < 0.75:
-            continue
-        if re.findall(r"\d+", si) != re.findall(r"\d+", sj) and not (r >= 0.9 and ra >= 0.95):
-            continue
-        if re.findall(r"\d+", ai_) != re.findall(r"\d+", aj_):
-            continue
-        pi = re.findall(r"\(([^)]*)\)", Q[i].get("question", "").lower())
-        pj = re.findall(r"\(([^)]*)\)", Q[j].get("question", "").lower())
-        if pi and pj and ratio(" ".join(pi), " ".join(pj)) < 0.7:
-            continue
-        union(i, j)
+            inter = len(ta & tb)
+            jacc = inter / (len(ta) + len(tb) - inter)
+            if jacc < 0.45:
+                continue
+            if not stem_guard_ok(ia, ib):
+                continue
+            r = fast_ratio(sa, sb, 0.70)
+            if r >= 0.82 or (r >= 0.80 and ans_core[ia] == ans_core[ib]):
+                if ans_compatible(ia, ib, r):
+                    union(ia, ib)
+            elif r >= 0.70:
+                # Thân câu diễn đạt lại nhẹ nhưng đáp án dài khớp gần như tuyệt đối
+                ap, bp = ans_core[ia], ans_core[ib]
+                if len(ap) >= 6 and len(bp) >= 6 and ratio(ap, bp) >= 0.95 and ans_compatible(ia, ib, r):
+                    if jacc >= 0.50 or sa in sb or sb in sa:
+                        union(ia, ib)
 
-    # 2) liên kết `duplicates` có sẵn trong exams.json, chỉ khi đáp án khớp
-    #    (nhiều liên kết cũ nối nhầm câu khác nhau, ví dụ TCP/UDP, cổng DNS/SMTP)
+    # 2) Liên kết `duplicates` có sẵn trong exams.json, chỉ khi đáp án & ngữ nghĩa khớp
     for i in order:
         for lab in Q[i].get("duplicates", []):
             j = label.get(lab)
             if not j or find(i) == find(j):
                 continue
-            if compatible(Q[i], Q[j]):
+            r = fast_ratio(stems[i], stems[j], 0.70)
+            if r >= 0.72 and stem_guard_ok(i, j) and ans_compatible(i, j, r):
                 union(i, j)
 
-    # 2b) câu chụp ảnh (OCR) có lựa chọn nằm trong ảnh: thân câu OCR lẫn rác nên
-    #     so phần đầu thân câu với câu dạng chữ, yêu cầu các số trong câu khớp.
+    # 2b) Câu chụp ảnh (OCR) có lựa chọn nằm trong ảnh: so phần đầu thân câu với câu dạng chữ
     text_ids = [i for i in order if not Q[i].get("optionsInImage")]
     text_norm = {i: norm(Q[i].get("question")) for i in text_ids}
     for i in order:
@@ -483,11 +659,19 @@ def find_duplicate_groups(exams):
         if best:
             union(i, best[1])
 
+    # 2c) Các cặp trùng có lỗi số/OCR đã đối chiếu tay
+    manual_pairs = set()
+    for a, b in MANUAL_TYPO_LINKS.items():
+        if a in Q and b in Q:
+            union(a, b)
+            manual_pairs.add((a, b))
+            manual_pairs.add((b, a))
+
     groups = collections.defaultdict(list)
     for i in order:
         groups[find(i)].append(i)
 
-    # 3) tách lại để mọi câu trong nhóm khớp với câu đầu nhóm
+    # 3) Tách lại để mọi câu trong nhóm đều trực tiếp khớp với câu đầu nhóm (tránh gộp bắc cầu sai)
     final = []
     for g in groups.values():
         if len(g) < 2:
@@ -495,13 +679,17 @@ def find_duplicate_groups(exams):
         clusters = []
         for x in sorted(g, key=lambda k: bool(Q[k].get("optionsInImage"))):
             for c in clusters:
-                if Q[x].get("optionsInImage") or compatible(Q[c[0]], Q[x]):
+                if Q[x].get("optionsInImage") or any((x, m) in manual_pairs for m in c):
+                    c.append(x)
+                    break
+                r = ratio(stems[c[0]], stems[x])
+                if r >= 0.70 and stem_guard_ok(c[0], x) and ans_compatible(c[0], x, r):
                     c.append(x)
                     break
             else:
                 clusters.append([x])
         final += [c for c in clusters if len(c) > 1]
-    return final, Q, order
+    return final, Q, order, deck_short_of, label
 
 
 # ---------------------------------------------------------------- phạm vi Slide bài giảng (Slides/)
@@ -580,29 +768,34 @@ def main():
     by_id = tags["byId"]
     overrides = json.load(open(os.path.join(DATA, "chapter-overrides.json"), encoding="utf-8"))
 
-    groups, Q, order = find_duplicate_groups(exams)
+    groups, Q, order, deck_short_of, label = find_duplicate_groups(exams)
     pos = {i: n for n, i in enumerate(order)}
 
     def keep_score(i):
         q, src = Q[i], i.rsplit("-", 1)[0]
+        in_slides, _ = get_slide_coverage(i)
         s = 0
         if by_id[i].get("hasImageOptions"):
-            s -= 100
+            s -= 500
+        if in_slides:
+            s += 200
         if q.get("type") == "mcq":
-            s += 20
-        if src.startswith(("ct112-html", "de09", "thapcam")):  # bản chép lại/OCR nhiều lỗi chính tả
-            s -= 10
+            s += 40
         if q.get("explanation"):
-            s += 5
+            s += 12
+        if src.startswith(("ct112-html", "de09", "thapcam")):  # bản chép lại/OCR nhiều lỗi chính tả
+            s -= 6
         if q.get("originalAnswer"):
             s += 3
         return (s, -pos[i])
 
     rep_of = {}
+    group_of = {}
     for g in groups:
         keep = max(g, key=keep_score)
         for x in g:
             rep_of[x] = keep
+            group_of[x] = g
 
     chapter = {i: overrides.get(i) or classify(Q[i]) for i in order}
     for g in groups:  # cả nhóm trùng dùng chung một chương
@@ -615,6 +808,9 @@ def main():
         rep = rep_of[g[0]]
         for x in g:
             calc_info[x] = calc_info[rep]
+
+    def fmt_peer(qid):
+        return f"{deck_short_of[qid]} · Câu {Q[qid]['num']}"
 
     calc_fallback = [
         (("c1", "c2", "c3", "c4", "c9", "c15", "c18"), "ch3"),
@@ -631,10 +827,38 @@ def main():
         if not ch:
             ch = next((t for cs, t in calc_fallback if any(c in ctopics for c in cs)), "ch1")
         by_id[i]["theoryTopics"] = [ch]
-        by_id[i]["dedupSkip"] = i in rep_of and rep_of[i] != i
+        is_skip = i in rep_of and rep_of[i] != i
+        by_id[i]["dedupSkip"] = is_skip
         in_slides, slide_scope = get_slide_coverage(i)
         by_id[i]["inSlides"] = in_slides
         by_id[i]["slideScope"] = slide_scope
+
+        # Gắn dupPeers cho câu đại diện (dedupSkip=False) nếu có ít nhất 1 bản trùng
+        if not is_skip and i in group_of:
+            self_label = fmt_peer(i)
+            peers = []
+            seen = {self_label}
+            for x in sorted(group_of[i], key=lambda k: pos[k]):
+                if x == i:
+                    continue
+                lbl = fmt_peer(x)
+                if lbl not in seen:
+                    seen.add(lbl)
+                    peers.append(lbl)
+            # Bổ sung liên kết q.duplicates đã đối chiếu (chỉ các câu đã cùng nhóm)
+            for raw_lab in Q[i].get("duplicates", []):
+                j = label.get(raw_lab)
+                if j and j in group_of.get(i, ()):
+                    lbl = fmt_peer(j)
+                    if lbl not in seen:
+                        seen.add(lbl)
+                        peers.append(lbl)
+            if peers:
+                by_id[i]["dupPeers"] = peers
+            else:
+                by_id[i].pop("dupPeers", None)
+        else:
+            by_id[i].pop("dupPeers", None)
 
     with open(tags_path, "w", encoding="utf-8") as f:
         json.dump(tags, f, ensure_ascii=False, indent=2)

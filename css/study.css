@@ -655,6 +655,39 @@ body.study-mode #main {
   padding: 1.15rem;
 }
 
+.study-practice-pane .q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.45rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.study-practice-pane .tag {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.study-practice-pane .tag.dup {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  padding: 0.28rem 0.62rem;
+  background: var(--warn-bg);
+  color: var(--ink);
+  border: var(--border-sm);
+  border-left: 5px solid var(--warn);
+  border-radius: var(--radius-none);
+  box-shadow: 2px 2px 0 var(--shadow-color);
+  cursor: help;
+}
+
 #studyPos {
   display: inline-flex;
   align-items: center;
