@@ -2812,7 +2812,7 @@
             "data/assets/images/de04_img010.png"
           ],
           "type": "open",
-          "answerText": "Đồ thị a Sử dụng tín hiệu số theo mã NRZ\nĐồ thị b Sử dụng biển điệu biên độ\nĐồ thị c Sử dụng biến điệu tần số\nĐồ thị d Sử dụng biến điệu pha\nĐồ thị e Sử dụng biến điệu pha lưỡng cực",
+          "answerText": "Đồ thị a Sử dụng tín hiệu số theo mã NRZ\nĐồ thị b Sử dụng biến điệu biên độ\nĐồ thị c Sử dụng biến điệu tần số\nĐồ thị d Sử dụng biến điệu pha\nĐồ thị e Sử dụng biến điệu pha lưỡng cực",
           "id": "de04-51",
           "num": 51
         },
@@ -8410,7 +8410,7 @@
           "type": "mcq",
           "options": [
             "Là tiến trình thay thế các thiết bị truyền tải dữ liệu dạng tuần tự bằng các thiết bị kỹ thuật số",
-            "Là tiến trình mã hóa các loại dữ liệu khác nhau như văn bản, âm thanh, hình ảnh, phim ảnh bằng mã nhị phân Để tính số lượng bytes cần để lưu một ảnh màu, bạn có thể sử dụng công thức: Số lượng bytes = Chiều rộng x Chiều cao x Số bytes trên mỗi pixel Ở đây, chiều rộng là 72 điểm ảnh, chiều cao là 72 điểm ảnh, và số bytes trên mỗi pixel là 3 bytes. => Số lượng bytes = 72 x 72 x 3 = 15552",
+            "Là tiến trình mã hóa các loại dữ liệu khác nhau như văn bản, âm thanh, hình ảnh, phim ảnh bằng mã nhị phân",
             "Là tiến trình cho phép truyền tải dữ liệu là các con số thập phân",
             "Là tiến trình ứng dụng kỹ thuật số vào trong mạng máy tính"
           ],
@@ -8448,7 +8448,7 @@
             "256",
             "1024"
           ],
-          "explanation": "Theo giáo trình: UTF-8 (Unicode) mã hóa được 65536 ký tự (thực tế Unicode hiện có hơn 1 triệu điểm mã).",
+          "explanation": "Theo giáo trình cũ (16-bit UCS-2 trên slide): bộ mã Unicode mã hóa được 65.536 ký tự (2¹⁶). Thực tế theo chuẩn RFC 3629 cho UTF-8, toàn bộ không gian Unicode (U+0000–U+10FFFF, trừ vùng surrogate) mã hóa được 1.112.064 điểm mã hợp lệ.",
           "answer": [
             0
           ],
@@ -18818,12 +18818,12 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Lưỡng cực NZ",
+            "Lưỡng cực RZ",
             "NRZ (Non-return-to-zero)",
             "RZ (Return-to-zero)",
-            "Lưỡng cực RNZ"
+            "Lưỡng cực NRZ"
           ],
-          "explanation": "Phương pháp mã hóa lưỡng cực đảo dấu (Bipolar AMI / Alternate Mark Inversion): bit 0 thể hiện bằng điện thế 0V, các bit 1 liên tiếp đảo dấu xen kẽ giữa điện thế dương (+) và âm (-).",
+          "explanation": "Phương pháp mã hóa Lưỡng cực NRZ / lưỡng cực đảo dấu (Bipolar AMI / Alternate Mark Inversion): bit 0 thể hiện bằng điện thế 0V, các bit 1 liên tiếp đảo dấu xen kẽ giữa điện thế dương (+) và âm (-).",
           "answer": [
             3
           ],
@@ -19163,9 +19163,9 @@
             "Cáp đồng trục",
             "Cáp quang"
           ],
-          "explanation": "Mạng LAN hình sao (Star Topology) chuẩn 10Base-T/100Base-TX/1000Base-T sử dụng cáp xoắn đôi (UTP/STP) nối trực tiếp từ từng máy trạm đến Hub/Switch (khác với cáp đồng trục dùng cho mạng Bus).",
+          "explanation": "Mạng hình sao (Star Topology) kết nối các nút về thiết bị trung tâm (Hub/Switch) bằng cáp xoắn đôi (UTP/STP, 10Base-T/100Base-TX/1000Base-T) hoặc cáp quang, khác với cáp đồng trục thường dùng cho mạng Bus.",
           "answer": [
-            0
+            1
           ],
           "id": "ct112-html-198",
           "num": 198

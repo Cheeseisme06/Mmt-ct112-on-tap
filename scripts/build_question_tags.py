@@ -266,7 +266,7 @@ R = [
  ('ch2',2,r"tầng thấp hơn|tầng cao hơn|tầng trên|tầng dưới|header"),
  # ch3: Physical (EN-4)
  ('ch3',4,r"tầng vật lý|physical layer|tín hiệu|signal|biên độ|amplitude|tần số|frequency|chu kỳ|bước sóng|pha\b|phase"),
- ('ch3',5,r"\bnrz|manchester|\bami\b|điều chế|modulat|\bask\b|\bfsk\b|\bpsk\b|\bqam\b|\bmodem\b|mã hóa đường|line cod|lấy mẫu|lượng tử|sampling|\bpcm\b|số hóa|ascii|ebcdic|unicode|fourier"),
+ ('ch3',5,r"\bnrz|manchester|\bami\b|điều chế|modulat|\bask\b|\bfsk\b|\bpsk\b|\bqam\b|\bmodem\b|mã hóa đường|line cod|lấy mẫu|lượng tử|sampling|\bpcm\b|số h(?:óa|oá)|ascii|ebcdic|unicode|fourier"),
  ('ch3',5,r"cáp đồng trục|cáp xoắn|cáp quang|fiber|fibre|coaxial|coax|twisted|\butp\b|\bstp\b|cat\s?\d|rj-?45|đa mode|đơn mode|multimode|single[ -]mode|vô tuyến|sóng vi ba|microwave|vệ tinh|satellite|hồng ngoại|infrared|môi trường truyền"),
  ('ch3',5,r"nyquist|shannon|\bbaud|suy hao|suy giảm|attenuation|băng thông|bandwidth|\bdb\b|decibel|nhiễu|noise|méo|distortion|tốc độ bit|bit rate|data rate"),
  ('ch3',4,r"\bhub\b|repeater|bộ lặp|\bfdm\b|\btdm\b|\bwdm\b|ghép kênh|multiplex|đơn công|bán song công|song công|simplex|duplex|đồng bộ|bất đồng bộ|synchronous|asynchronous|truyền song song|truyền nối tiếp|parallel|serial"),
@@ -467,6 +467,7 @@ MANUAL_TYPO_LINKS = {
     "de09-13": "de04-52",
     "de08-32": "de03-15",
     "de08-10": "de03-2",
+    "thapcam-49": "de04-63",
 }
 
 
@@ -530,6 +531,11 @@ def find_duplicate_groups(exams):
         # 8) Nội dung trong ngoặc đơn (vd Broadcast Address vs Network Address)
         pa, pb = stem_par[ia], stem_par[ib]
         if pa and pb and ratio(" ".join(pa), " ".join(pb)) < 0.65:
+            return False
+        # 9) Không gộp câu đầu nối RJ45 với câu không nhắc RJ45 (vd mạng hình sao)
+        if ("rj45" in ta) != ("rj45" in tb):
+            return False
+        if ("hinh sao" in stems[ia]) != ("hinh sao" in stems[ib]):
             return False
         return True
 

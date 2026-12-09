@@ -367,19 +367,42 @@ CHAPTER_SUPPLEMENTS = {
     <li><strong>UTF-8:</strong> Mã hóa độ dài biến đổi từ <code>1 đến 4 byte</code>/ký tự; tương thích ngược hoàn toàn với <code>ASCII</code> (ký tự ASCII dùng đúng 1 byte); phổ biến nhất trên Web.</li>
     <li><strong>UTF-16:</strong> Mã hóa độ dài biến đổi <code>2 hoặc 4 byte</code>/ký tự (ký tự thuộc BMP dùng 2 byte, ký tự bổ sung dùng cặp thay thế 4 byte).</li>
   </ul>
-  <h4>Tỉ số tín hiệu trên nhiễu SNR (S/N)</h4>
+  <h4>Tỉ số tín hiệu trên nhiễu SNR (S/N) &amp; Độ trễ truyền (Transmission Delay)</h4>
   <ul>
     <li><strong>SNR (Signal-to-Noise Ratio):</strong> Tỉ số giữa công suất tín hiệu trung bình và công suất nhiễu: <code>S/N = P<sub>signal</sub> / P<sub>noise</sub></code>, tính theo dB là <code>SNR<sub>dB</sub> = 10 · log<sub>10</sub>(S/N)</code>. SNR càng lớn thì chất lượng đường truyền càng cao (dùng trong định lý Shannon: <code>C = W · log<sub>2</sub>(1 + S/N)</code>).</li>
+    <li><strong>Độ trễ truyền (Transmission Delay):</strong> <code>d<sub>trans</sub> = L / R</code> (giây), với <code>L</code> là kích thước gói tin (tính theo <strong>bit</strong>, <code>1 byte = 8 bit</code>) và <code>R</code> là tốc độ truyền của kênh (<code>bps</code>). Ví dụ: <code>L = 1000 byte = 8000 bit</code>, <code>R = 8 Mbps = 8 × 10<sup>6</sup> bps ⇒ d<sub>trans</sub> = 1 ms</code>.</li>
   </ul>
   <h4>Mã hóa đường truyền AMI (Alternate Mark Inversion)</h4>
   <ul>
     <li><strong>AMI (Bipolar):</strong> Bit <code>0</code> được biểu diễn bằng mức điện áp <code>0 V</code>; bit <code>1</code> luân phiên đổi cực giữa <code>+V</code> và <code>-V</code>. Ưu điểm: không có thành phần một chiều (DC) và có khả năng phát hiện lỗi đơn cơ bản.</li>
   </ul>
-  <h4>Đầu nối cáp quang thông dụng (ST, SC, LC)</h4>
+  <h4>Thiết bị tầng Vật lý (Layer 1) &amp; PDU</h4>
   <ul>
-    <li><strong>ST (Straight Tip):</strong> Đầu nối tròn kiểu khóa xoay (bayonet), phổ biến ở hệ thống cáp quang đa mode cũ.</li>
+    <li><strong>PDU tầng Vật lý:</strong> <strong>Bit</strong>.</li>
+    <li><strong>Repeater (Bộ lặp) &amp; Hub:</strong> Hoạt động ở tầng 1 (Physical Layer), khuếch đại/tái tạo tín hiệu để mở rộng mạng; <strong>Hub</strong> là repeater nhiều cổng phát lại tín hiệu ra mọi cổng khác (không chia miền đụng độ — <em>Collision Domain</em>).</li>
+  </ul>
+  <h4>Chuẩn khoảng cách Ethernet, FTTH &amp; Đầu nối cáp quang (ST, SC, LC)</h4>
+  <div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table>
+    <thead><tr><th>Chuẩn / Công nghệ</th><th>Môi trường &amp; Đặc điểm</th><th>Khoảng cách tối đa</th></tr></thead>
+    <tbody>
+      <tr><td><strong>10Base2</strong></td><td>Cáp đồng trục mỏng (Thin coax, RG58)</td><td><code>185 m</code></td></tr>
+      <tr><td><strong>10Base5</strong></td><td>Cáp đồng trục dày (Thick coax, RG11)</td><td><code>500 m</code></td></tr>
+      <tr><td><strong>10BaseT / 100BaseTX / 1000BaseT</strong></td><td>Cáp xoắn đôi UTP (<code>100BaseTX</code> dùng 4 dây / 2 cặp)</td><td><code>100 m</code></td></tr>
+      <tr><td><strong>10GBASE-T</strong></td><td>Cáp xoắn đôi 10 Gbps (IEEE 802.3an)</td><td><code>55 m</code> (Cat 6) / <code>100 m</code> (Cat 6A)</td></tr>
+      <tr><td><strong>1000Base-X / 1000Base-LX</strong></td><td>Cáp quang Gigabit dùng mã hóa <code>8B/10B</code>; <code>1000Base-LX</code> (SMF)</td><td><code>5.000 m</code> (5 km)</td></tr>
+      <tr><td><strong>10GBASE-LR</strong></td><td>Cáp quang đơn mode SMF 10 Gbps (IEEE 802.3ae)</td><td><code>10 km</code> (10.000 m)</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>FTTH (Fiber-to-the-Home):</strong> Công nghệ mạng truy nhập kéo cáp quang trực tiếp từ tổng đài nhà cung cấp dịch vụ đến tận hộ gia đình.</li>
+    <li><strong>ST (Straight Tip):</strong> Đầu nối quang tròn kiểu khóa xoay (bayonet), phổ biến ở hệ thống đa mode cũ.</li>
     <li><strong>SC (Subscriber Connector / Square Connector):</strong> Đầu nối vuông kiểu cắm-rút (push-pull), dễ thao tác, dùng nhiều trong FTTH và thiết bị mạng.</li>
-    <li><strong>LC (Lucent Connector):</strong> Đầu nối kích thước nhỏ (Small Form Factor — bằng một nửa SC), có chốt khóa giống RJ-45, chuẩn phổ biến trên module quang SFP/SFP+ mật độ cao.</li>
+    <li><strong>LC (Lucent Connector):</strong> Đầu nối kích thước nhỏ (Small Form Factor — bằng một nửa SC), có chốt khóa giống RJ-45, phổ biến trên module quang SFP/SFP+.</li>
+  </ul>
+  <h4>Công nghệ vô tuyến tầm ngắn: NFC &amp; UHF RFID</h4>
+  <ul>
+    <li><strong>NFC (Near Field Communication):</strong> Giao tiếp tầm cực gần (vài cm — chạm thẻ thanh toán, CCCD gắn chip), hoạt động ở tần số chuẩn <code>13.56 MHz</code>.</li>
+    <li><strong>UHF RFID:</strong> Nhận dạng qua tần số vô tuyến tầm đọc xa vài mét đến &gt;10 m (thu phí không dừng, kiểm kho), hoạt động trong dải tần <code>860 – 960 MHz</code>.</li>
   </ul>
 </div>""",
 
@@ -565,6 +588,63 @@ CH9_TOPIC = {
 }
 
 
+CHAPTER_BODY_OVERRIDES = {
+    "ch3": """<section>
+<h3>3.1. Mô hình Truyền dữ liệu và Số hóa Thông tin</h3>
+<ul>
+<li><strong>Mô hình truyền dữ liệu cơ bản:</strong> Bên phát (Transmitter) → Tín hiệu (Signal) truyền trên Kênh truyền (Channel) → Bên nhận (Receiver). Dữ liệu (bit 0, 1) được truyền bằng tín hiệu tương tự hoặc tín hiệu số.</li>
+<li><strong>Các vấn đề của hệ thống truyền dữ liệu:</strong> cách số hóa thông tin; loại kênh truyền dùng để truyền dữ liệu; sơ đồ nối kết các thiết bị truyền thông; phương pháp truyền bit thô giữa các máy.</li>
+<li><strong>Số hóa (Digitization):</strong> chuyển văn bản, hình ảnh, âm thanh, video thành dữ liệu số.</li>
+<li><strong>Văn bản:</strong> Mã Morse; mã <strong>ASCII</strong> (<em>American Standard Code for Information Interchange</em>) chuẩn dùng <code>7 bit</code> (<code>128</code> ký tự) và bản mở rộng Extended ASCII dùng <code>8 bit</code> (<code>256</code> ký tự — slide xếp chung nhóm mã 8 bit với <strong>EBCDIC</strong> — <em>Extended Binary-Coded Decimal Interchange Code</em>); mã <strong>Unicode</strong> (slide nêu dạng <code>16 bit</code> UCS-2/BMP cho <code>65.536</code> ký tự; chuẩn Unicode đầy đủ hiện nay gồm <code>1.112.064</code> điểm mã như <code>UTF-8</code>, xem thêm phần bổ sung).</li>
+<li><strong>Hình ảnh:</strong> ảnh đen trắng dùng <code>1 bit/pixel</code> (<code>0</code>: đen, <code>1</code>: trắng); ảnh 256 mức xám: <code>8 bit/pixel</code>; ảnh màu RGB: <code>1 pixel = aR + bG + cB</code>, chuẩn màu thật dùng <code>24 bit/pixel</code> (<code>3 byte/pixel</code>, mỗi kênh R, G, B chiếm 8 bit).</li>
+<li><strong>Âm thanh và phim:</strong> 3 bước: (1) Lấy mẫu (Sampling) theo thời gian; (2) Lượng tử hóa (Quantizing) giá trị biên độ; (3) Số hóa (Digitizing). Kích thước và chất lượng tập tin kết quả phụ thuộc tần số lấy mẫu <code>f</code> và số bit <code>p</code> dùng biểu diễn biên độ.</li>
+</ul>
+<h3>3.2. Tín hiệu và Đặc trưng Truyền dẫn</h3>
+<ul>
+<li><strong>Tín hiệu số (Digital Signal):</strong> Là tín hiệu rời rạc theo thời gian, sử dụng các mức điện áp cố định để biểu diễn trực tiếp các bit nhị phân &quot;0&quot; và &quot;1&quot;.</li>
+<li><strong>Tín hiệu tương tự (Analog Signal):</strong> Là tín hiệu liên tục theo thời gian, thường được biểu diễn bằng dạng Sóng hình sin (Sine Wave) với 3 đại lượng đặc trưng:</li>
+<li><strong>Biên độ (Amplitude - A):</strong> Độ lớn đỉnh của xung sóng.</li>
+<li><strong>Tần số (Frequency - f):</strong> Số chu kỳ dao động trong một giây (<code>Hz</code>).</li>
+<li><strong>Pha (Phase - θ):</strong> Góc lệch ban đầu của sóng tín hiệu tại thời điểm xuất phát.</li>
+<li><strong>Sóng hình sin:</strong> là tín hiệu tương tự tạo ra đơn giản, dễ dàng. Theo phân tích Fourier, mọi tín hiệu đều gồm các thành phần sóng hình sin có tần số, biên độ, pha khác nhau: tín hiệu tuần hoàn gồm các thành phần tần số rời rạc (bội số của một tần số cơ bản); tín hiệu không tuần hoàn gồm dải tần số liên tục.</li>
+<li><strong>Đặc trưng kênh truyền:</strong> <code>v<sub>in</sub>(t) = V<sub>in</sub>·sin(ωt)</code>, <code>v<sub>out</sub>(t) = V<sub>out</sub>·sin(ωt + φ)</code>, với <code>f = ω/(2π)</code>, <code>T = 1/f</code>. Theo định luật điện từ: <code>V<sub>out</sub>/V<sub>in</sub> = (1 + R²C²ω²)<sup>−1/2</sup></code>, <code>φ = atan(−RCω)</code> ⇒ tín hiệu ra bị suy giảm biên độ (Attenuation) và lệch pha.</li>
+<li><strong>Suy hao tín hiệu:</strong> <code>P<sub>in</sub>/P<sub>out</sub></code>, tính theo decibel: <code>A(ω) = 10·log<sub>10</sub>(P<sub>in</sub>/P<sub>out</sub>)</code> (dB). Tần số tín hiệu càng gần <code>f<sub>0</sub></code> thì suy hao càng ít.</li>
+<li><strong>Băng thông (Bandwidth - W):</strong> Trong vật lý truyền dẫn (<strong>băng thông tương tự</strong>), là dải tần từ <code>f<sub>1</sub></code> đến <code>f<sub>2</sub></code> mà các sóng hình sin có thể đi qua kênh truyền (<code>W = f<sub>2</sub> − f<sub>1</sub></code>, đơn vị <strong>Hz</strong>); sóng có tần số nhỏ hơn <code>f<sub>1</sub></code> hoặc lớn hơn <code>f<sub>2</sub></code> coi như bị mất. Ví dụ: kênh điện thoại truyền tần số <code>300 Hz – 3400 Hz ⇒ W ≈ 3100 Hz</code>. <em>(Lưu ý: Trong mạng máy tính, <strong>băng thông số</strong> chỉ tốc độ truyền dữ liệu của kênh, đo bằng đơn vị <strong>bps</strong>).</em></li>
+<li><strong>Tốc độ baud (Baud rate - R) &amp; Tốc độ dữ liệu (Data rate / Bit rate - D):</strong> <code>R = 1/t</code> (baud) là số lần thay đổi trạng thái tín hiệu trên đường truyền trong 1 giây (<code>t</code> là độ dài một tín hiệu). <code>D = n·R</code> (bps) là số bit truyền mỗi giây, với <code>n = log<sub>2</sub>(M)</code> là số bit mỗi tín hiệu mang (<code>M</code> mức tín hiệu). Ví dụ <code>R = 1200 baud</code>, <code>D = 1200 bit/s ⇒ mỗi tín hiệu mang 1 bit</code>.</li>
+<li><strong>Tăng tốc độ dữ liệu &amp; Định lý Nyquist (1928, kênh không nhiễu):</strong> Tăng <code>n</code> (bị giới hạn bởi nhiễu) hoặc tăng <code>R</code> (bị giới hạn bởi <code>R<sub>max</sub></code>). Định lý Nyquist: tốc độ baud tối đa lý thuyết <code>R<sub>max</sub> = 2W</code> (baud; thực tế <code>R<sub>max</sub> = 1,25W</code>), và <strong>tốc độ bit tối đa</strong> trên kênh không nhiễu có <code>M</code> mức tín hiệu là <code>C = 2W · log<sub>2</sub>(M)</code> (bps).</li>
+<li><strong>Nhiễu (Noise):</strong> 3 loại: nhiễu xác định (phụ thuộc đặc tính kênh), nhiễu không xác định, nhiễu nhiệt (do chuyển động của electron). Tỉ số tín hiệu/nhiễu (ký hiệu <code>S/B</code> trên slide tương đương <code>S/N</code> — SNR, với <code>P<sub>S</sub></code> là công suất tín hiệu và <code>P<sub>B</sub></code> là công suất nhiễu): <code>(S/N)<sub>dB</sub> = 10·log<sub>10</sub>(P<sub>S</sub>/P<sub>B</sub>)</code> (dB).</li>
+<li><strong>Dung lượng kênh (Channel Capacity) – Định lý Shannon (1948, kênh có nhiễu):</strong> <code>C = W · log<sub>2</sub>(1 + P<sub>S</sub>/P<sub>B</sub>) = W · log<sub>2</sub>(1 + S/N)</code> là tốc độ bit tối đa mà kênh hỗ trợ. Ví dụ kênh điện thoại <code>W = 3100 Hz</code>, <code>S/B = 20 dB ⇒ P<sub>S</sub>/P<sub>B</sub> = 100 ⇒ C = 3100 · log<sub>2</sub>(101) ≈ 20.600 b/s</code>.</li>
+<li><strong>Lưu lượng (Traffic):</strong> lượng dữ liệu di chuyển trên mạng tại một thời điểm; thể hiện hiệu suất sử dụng kênh và là cơ sở chọn kênh (băng thông) phù hợp.</li>
+<li><strong>Mật độ lưu lượng:</strong> <code>E = T·N<sub>c</sub>/3600</code> (Erlang; <code>T</code>: thời gian trung bình một phiên (s), <code>N<sub>c</sub></code>: số phiên trung bình mỗi giờ). Một phiên gồm <code>N<sub>t</sub></code> giao dịch, mỗi giao dịch dài trung bình <code>p</code> bit, xen kẽ khoảng lặng; với <code>D</code> là tốc độ bit của kênh: tốc độ thực <code>d = p·N<sub>t</sub>/T</code>, hiệu suất sử dụng kênh <code>θ = d/D</code>.</li>
+<li><strong>Ví dụ:</strong> <code>p = 900 bit</code>, <code>N<sub>t</sub> = 200</code>, <code>T = 2700 s</code>, <code>N<sub>c</sub> = 0,8</code>, <code>D = 1200 b/s</code> ⇒ <code>E = 0,6</code>; <code>d = 900·200/2700 ≈ 66,67 b/s</code> ⇒ <code>θ = 66,67/1200 ≈ 0,0556</code> (slide làm tròn thành <code>0,05</code>).</li>
+</ul>
+<h3>3.3. Phương pháp Mã hóa Đường truyền Tín hiệu Số</h3>
+<p>Mã hóa đường truyền (Line Coding) là kỹ thuật biến đổi chuỗi bit nhị phân &quot;0&quot; và &quot;1&quot; thành tín hiệu điện thế số để truyền qua kênh thông tin:</p>
+<h4>Bảng 3.1: So sánh các phương pháp Mã hóa Đường truyền Tín hiệu số</h4>
+<div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table><thead><tr><th>Phương pháp mã hóa</th><th>Thuật ngữ tiếng Anh</th><th>Cơ chế biểu diễn bit &quot;0&quot; và bit &quot;1&quot;</th></tr></thead><tbody><tr><td><strong>NRZ</strong></td><td>Non-Return to Zero (Unipolar NRZ / NRZ-L)</td><td>Theo slide (đơn cực): Bit &quot;0&quot; dùng mức <code>0V</code>; Bit &quot;1&quot; dùng mức dương <code>+V₀</code> suốt chu kỳ bit. Lưu ý biến thể lưỡng cực <strong>NRZ-L</strong> dùng hai mức điện áp đối xứng <code>±V</code> (dễ mất đồng bộ khi gặp chuỗi dài bit 0 hoặc 1 liên tiếp).</td></tr><tr><td><strong>RZ</strong></td><td>Return to Zero</td><td>Bit &quot;0&quot; giữ mức <code>0V</code> suốt chu kỳ; Bit &quot;1&quot; có điện áp <code>+V₀</code> ở nửa đầu chu kỳ và quay về <code>0V</code> ở nửa sau chu kỳ bit.</td></tr><tr><td><strong>Bipolar NRZ</strong></td><td>Bipolar NRZ (AMI)</td><td>Bit &quot;0&quot; dùng điện áp <code>0V</code>; các bit &quot;1&quot; liên tiếp luân phiên đổi dấu bằng mức dương <code>+V₀</code> và âm <code>−V₀</code> suốt chu kỳ bit.</td></tr><tr><td><strong>Bipolar RZ</strong></td><td>Bipolar Return to Zero</td><td>Bit &quot;0&quot; giữ mức <code>0V</code> suốt chu kỳ; Bit &quot;1&quot; chuyển từ điện áp khác 0 (<code>+V₀</code> đầu tiên, rồi âm/dương luân phiên) về <code>0V</code> ở giữa chu kỳ bit.</td></tr><tr><td><strong>Manchester</strong></td><td>Manchester (Biphase)</td><td>Luôn có chuyển mức ở chính giữa mỗi chu kỳ bit (tự đồng bộ xung nhịp — <em>self-clocking</em>). Theo slide: Bit &quot;0&quot; chuyển từ Cao xuống Thấp; Bit &quot;1&quot; chuyển từ Thấp lên Cao ở giữa chu kỳ.</td></tr><tr><td><strong>Manchester Vi sai</strong></td><td>Differential Manchester</td><td>Luôn có chuyển mức ở giữa chu kỳ để tự đồng bộ. Theo slide: tại đầu chu kỳ, Bit &quot;0&quot; giữ nguyên pha (nhảy pha <code>0°</code>), Bit &quot;1&quot; đảo pha <code>180°</code>. <em>(Lưu ý chuẩn IEEE 802.5 quy ước ngược lại: bit &quot;0&quot; chuyển mức ở đầu chu kỳ, bit &quot;1&quot; không chuyển mức ở đầu chu kỳ).</em></td></tr></tbody></table></div>
+<h3>3.4. Phương pháp Điều chế Tín hiệu Tương tự</h3>
+<p>Khi truyền dữ liệu nhị phân (ví dụ chuỗi bit dạng <strong>NRZ</strong>) qua các môi trường truyền dẫn tương tự (như mạng điện thoại hay vô tuyến), dữ liệu số được <strong>điều chế sang tín hiệu tương tự</strong> (<em>Digital-to-Analog Modulation</em>) bằng sóng mang hình sin. Các phương pháp trên slide gồm: <strong>NRZ</strong> (tín hiệu số gốc), <strong>Điều chế biên độ</strong>, <strong>Điều chế tần số</strong>, <strong>Điều chế pha</strong> và <strong>Điều chế hai pha (Bi-phase)</strong>:</p>
+<h4>Bảng 3.2: So sánh các kỹ thuật Điều chế Tín hiệu Tương tự</h4>
+<div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table><thead><tr><th>Kỹ thuật điều chế</th><th>Ký hiệu</th><th>Cơ chế hoạt động (điều chế số sang tương tự)</th></tr></thead><tbody><tr><td><strong>Điều chế Biên độ</strong></td><td>ASK (Amplitude-Shift Keying) / AM</td><td>Giữ nguyên tần số và pha; thay đổi biên độ sóng mang theo bit dữ liệu. Slide 44b dùng 2 mức biên độ khác 0 (<code>v₀</code> cho bit &quot;0&quot;, <code>V₀</code> cho bit &quot;1&quot;); dạng đặc biệt <strong>OOK</strong> (On-Off Keying) dùng biên độ <code>0</code> cho bit &quot;0&quot; và <code>V₀</code> cho bit &quot;1&quot;.</td></tr><tr><td><strong>Điều chế Tần số</strong></td><td>FSK (Frequency-Shift Keying) / FM</td><td>Giữ nguyên biên độ; thay đổi tần số sóng mang giữa 2 giá trị <code>f₁</code> (bit &quot;0&quot;) và <code>f₂</code> (bit &quot;1&quot;).</td></tr><tr><td><strong>Điều chế Pha</strong></td><td>PSK (Phase-Shift Keying) / PM</td><td>Giữ nguyên biên độ và tần số; thay đổi pha tuyệt đối của sóng mang theo giá trị bit (ví dụ: pha <code>φ₁</code> cho bit &quot;0&quot; và đảo pha <code>φ₂ = φ₁ + 180°</code> cho bit &quot;1&quot;).</td></tr><tr><td><strong>Điều chế Hai pha</strong></td><td>Bi-phase Modulation (Biến điệu pha lưỡng cực / DPSK)</td><td>Biên độ và tần số sóng mang không đổi; chỉ đảo pha tương đối so với chu kỳ trước: nhảy pha <code>0°</code> (giữ nguyên pha) cho bit &quot;0&quot; và nhảy pha <code>φ = 180°</code> (đảo pha) cho bit &quot;1&quot; (Slide 44e &amp; đồ thị e trong <code>de04-51</code>).</td></tr></tbody></table></div>
+<h3>3.5. Môi trường Truyền dẫn Vật lý</h3>
+<p>Môi trường truyền dẫn được chia thành hai nhóm chính:</p>
+<ul>
+<li><strong>Môi trường truyền dẫn có hướng (Guided Media):</strong></li>
+<li><strong>Cáp xoắn đôi (Twisted Pair):</strong> Xoắn các cặp dây đồng quanh nhau để giảm nhiễu điện từ (EMI) và <strong>chống nhiễu xuyên âm (crosstalk)</strong> giữa các cặp dây; dùng phổ biến trong mạng LAN hình sao với đầu nối <strong>RJ45</strong> (8 chân). Gồm 2 loại: <strong>UTP</strong> (<em>Unshielded Twisted Pair</em> — không bọc kim, giá rẻ, dễ thi công) và <strong>STP</strong> (<em>Shielded Twisted Pair</em> — có lớp bọc kim chắn nhiễu, chống nhiễu tốt hơn nhưng đắt hơn).</li>
+<li><strong>Phân loại cáp xoắn đôi:</strong> <code>CAT 1, 2</code>: 1 Mbps (điện thoại); <code>CAT 3</code>: 10 Mbps (<code>10BaseT</code>); <code>CAT 5</code>: 100 Mbps (<code>100BaseTX</code> dùng 4 dây / 2 cặp: 1-2 truyền, 3-6 nhận); <code>CAT 5E, 6</code>: 1000 Mbps (<code>1000BaseT</code>, dùng đủ 4 cặp / 8 dây).</li>
+<li><strong>Cáp đồng trục (Coaxial Cable):</strong> Khả năng chống nhiễu tốt hơn cáp xoắn đôi, băng thông cao; gồm cáp đồng trục dày (<strong>Thick</strong>, <code>RG11</code>) và cáp đồng trục mỏng (<strong>Thin</strong>, <code>RG58</code>).</li>
+<li><strong>Cáp quang (Optical Fiber):</strong> Truyền tín hiệu bằng ánh sáng, băng thông cực lớn, miễn nhiễm nhiễu điện từ và suy hao rất thấp trên khoảng cách xa. Tia sáng laser/LED truyền nhờ phản xạ toàn phần giữa lõi (chiết suất <code>n₁</code>) và lớp vỏ phản xạ (chiết suất <code>n₂</code>) với điều kiện <strong><code>n₁ &gt; n₂</code></strong>. Gồm 2 loại: <strong>Single-mode (SMF — đơn mode)</strong> lõi nhỏ (~8–10 µm), truyền 1 tia laser, suy hao rất thấp, đi rất xa; và <strong>Multi-mode (MMF — đa mode)</strong> lõi lớn hơn (~50–62,5 µm), truyền nhiều mode tia sáng, phù hợp khoảng cách ngắn trong tòa nhà/campus.</li>
+<li><strong>Tiêu chí chọn cáp:</strong> giá thành, đường kính mạng, số lượng máy trong mạng, yêu cầu về tốc độ bit, yêu cầu về băng thông.</li>
+<li><strong>Môi trường truyền dẫn vô hướng (Unguided Media):</strong></li>
+<li><strong>Sóng vô tuyến (Radio Waves):</strong> Truyền tín hiệu qua không gian theo mọi hướng (Wireless LAN / Wi-Fi, Bluetooth).</li>
+<li><strong>Viba mặt đất (Terrestrial Microwave):</strong> Truyền tín hiệu định hướng khoảng cách xa theo đường truyền thẳng (<em>line-of-sight</em>) giữa các trạm thu phát trên mặt đất.</li>
+<li><strong>Vệ tinh (Satellite Microwave):</strong> Truyền tín hiệu định hướng khoảng cách rất xa qua trạm trung chuyển là vệ tinh nhân tạo.</li>
+<li><strong>Quan hệ giữa vận tốc ánh sáng c, tần số f và bước sóng λ của sóng vô tuyến:</strong> <code>c = λ·f</code> (<code>c ≈ 3 × 10<sup>8</sup> m/s</code>).</li>
+</ul>
+</section>""",
+}
+
+
 def build_study_theory():
     pdf_name = "Lý Thuyết - bổ sung từ slide.pdf"
     pdf_path = os.path.join(ROOT, pdf_name)
@@ -599,7 +679,7 @@ def build_study_theory():
         start_idx = starts[k]
         end_idx = starts[k + 1] if k + 1 < len(starts) else len(lines)
         body_start = start_idx + 1
-        chapter_html = render_chapter_html(lines[body_start:end_idx])
+        chapter_html = CHAPTER_BODY_OVERRIDES.get(cid) or render_chapter_html(lines[body_start:end_idx])
         supp = CHAPTER_SUPPLEMENTS.get(cid)
         if supp:
             chapter_html = chapter_html.replace("</section>", f"\n{supp}\n</section>")
@@ -1630,6 +1710,18 @@ def build_question_tags():
 # ---------------------------------------------------------------------------
 
 def main():
+    if "--theory-only" in sys.argv[1:]:
+        theory = build_study_theory()
+        raw = open(os.path.join(DATA_DIR, "study-theory.json"), encoding="utf-8").read()
+        if "\ufffd" in raw:
+            print("ERROR: U+FFFD found in study-theory.json!", file=sys.stderr)
+            sys.exit(1)
+        print(f"study-theory.json: {len(theory['topics'])} topics (theory-only)")
+        for t in theory["topics"]:
+            print(f"  - {t['id']} ({t['short']}): {t['title']} [page={t['page']}, {len(t['html'])} chars]")
+        print("Zero U+FFFD replacement characters in study-theory.json.")
+        return
+
     theory = build_study_theory()
     calc = build_study_calc()
     build_question_tags()

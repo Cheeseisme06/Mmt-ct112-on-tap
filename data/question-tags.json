@@ -991,7 +991,7 @@
     "de02-30": {
       "category": "calc",
       "theoryTopics": [
-        "ch3"
+        "ch2"
       ],
       "calcTopics": [
         "c15"
@@ -2259,6 +2259,7 @@
       "inSlides": true,
       "slideScope": "in",
       "dupPeers": [
+        "Thập cẩm · Câu 49",
         "CT112-HTML · Câu 189"
       ]
     },
@@ -2377,10 +2378,16 @@
         "ch3"
       ],
       "calcTopics": [],
-      "dedupSkip": true,
+      "dedupSkip": false,
       "hasImageOptions": false,
       "inSlides": false,
-      "slideScope": "partial"
+      "slideScope": "partial",
+      "dupPeers": [
+        "Đề 07 · Câu 35",
+        "Đề 09 · Câu 21",
+        "Thập cẩm · Câu 86",
+        "CT112-HTML · Câu 197"
+      ]
     },
     "de04-72": {
       "category": "theory",
@@ -2391,7 +2398,10 @@
       "dedupSkip": false,
       "hasImageOptions": false,
       "inSlides": true,
-      "slideScope": "in"
+      "slideScope": "in",
+      "dupPeers": [
+        "CT112-HTML · Câu 198"
+      ]
     },
     "de04-73": {
       "category": "theory",
@@ -2432,6 +2442,7 @@
       "inSlides": true,
       "slideScope": "in",
       "dupPeers": [
+        "Đề 07 · Câu 37",
         "Đề 09 · Câu 79",
         "Thập cẩm · Câu 88",
         "CT112-HTML · Câu 201"
@@ -6496,14 +6507,12 @@
       ]
     },
     "de07-37": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch3"
       ],
-      "calcTopics": [
-        "c18"
-      ],
-      "dedupSkip": false,
+      "calcTopics": [],
+      "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
       "slideScope": "in"
@@ -10129,12 +10138,12 @@
     "thapcam-49": {
       "category": "calc",
       "theoryTopics": [
-        "ch2"
+        "ch3"
       ],
       "calcTopics": [
         "c18"
       ],
-      "dedupSkip": false,
+      "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
       "slideScope": "in"
@@ -13796,17 +13805,10 @@
         "ch3"
       ],
       "calcTopics": [],
-      "dedupSkip": false,
+      "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
-      "slideScope": "in",
-      "dupPeers": [
-        "Đề 04 · Câu 71",
-        "Đề 07 · Câu 35",
-        "Đề 09 · Câu 21",
-        "Thập cẩm · Câu 86",
-        "CT112-HTML · Câu 197"
-      ]
+      "slideScope": "in"
     },
     "ct112-html-199": {
       "category": "theory",
@@ -15899,7 +15901,7 @@
     "ct112-html-382": {
       "category": "theory",
       "theoryTopics": [
-        "ch3"
+        "ch6"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -16125,7 +16127,7 @@
     "ct112-html-402": {
       "category": "theory",
       "theoryTopics": [
-        "ch3"
+        "ch9"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -16841,7 +16843,7 @@
     "ct112-html-462": {
       "category": "calc",
       "theoryTopics": [
-        "ch3"
+        "ch7"
       ],
       "calcTopics": [
         "c15"
