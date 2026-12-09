@@ -496,13 +496,11 @@
       ]
     },
     "de01-39": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c5"
-      ],
+      "calcTopics": [],
       "dedupSkip": false,
       "hasImageOptions": false,
       "inSlides": true,
@@ -2563,13 +2561,11 @@
       "slideScope": "in"
     },
     "de04-84": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c5"
-      ],
+      "calcTopics": [],
       "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
@@ -2630,6 +2626,7 @@
       "inSlides": true,
       "slideScope": "in",
       "dupPeers": [
+        "Thập cẩm · Câu 96",
         "CT112-HTML · Câu 212"
       ]
     },
@@ -2646,6 +2643,7 @@
       "inSlides": true,
       "slideScope": "in",
       "dupPeers": [
+        "Đề 09 · Câu 84",
         "CT112-HTML · Câu 213"
       ]
     },
@@ -2700,6 +2698,7 @@
       "inSlides": true,
       "slideScope": "in",
       "dupPeers": [
+        "Đề 04 · Câu 118",
         "Đề 09 · Câu 39",
         "Đề 09 · Câu 78",
         "CT112-HTML · Câu 217",
@@ -2772,13 +2771,11 @@
       ]
     },
     "de04-98": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c12"
-      ],
+      "calcTopics": [],
       "dedupSkip": false,
       "hasImageOptions": false,
       "inSlides": true,
@@ -2808,19 +2805,21 @@
         "ch4"
       ],
       "calcTopics": [],
-      "dedupSkip": true,
+      "dedupSkip": false,
       "hasImageOptions": false,
       "inSlides": false,
-      "slideScope": "partial"
+      "slideScope": "partial",
+      "dupPeers": [
+        "Thập cẩm · Câu 101",
+        "CT112-HTML · Câu 224"
+      ]
     },
     "de04-101": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c12"
-      ],
+      "calcTopics": [],
       "dedupSkip": false,
       "hasImageOptions": false,
       "inSlides": true,
@@ -2983,11 +2982,13 @@
       "slideScope": "in"
     },
     "de04-112": {
-      "category": "theory",
+      "category": "calc",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [],
+      "calcTopics": [
+        "c7"
+      ],
       "dedupSkip": false,
       "hasImageOptions": false,
       "inSlides": true,
@@ -3064,7 +3065,7 @@
         "ch4"
       ],
       "calcTopics": [],
-      "dedupSkip": false,
+      "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
       "slideScope": "in"
@@ -3095,6 +3096,8 @@
       "inSlides": true,
       "slideScope": "in",
       "dupPeers": [
+        "Đề 07 · Câu 44",
+        "Thập cẩm · Câu 106",
         "CT112-HTML · Câu 241"
       ]
     },
@@ -3988,7 +3991,10 @@
       "inSlides": true,
       "slideScope": "in",
       "dupPeers": [
+        "Đề 07 · Câu 82",
         "Đề 09 · Câu 59",
+        "Thập cẩm · Câu 14",
+        "Thập cẩm · Câu 147",
         "CT112-HTML · Câu 298"
       ]
     },
@@ -4864,7 +4870,7 @@
     "de05-8": {
       "category": "theory",
       "theoryTopics": [
-        "ch4"
+        "ch7"
       ],
       "calcTopics": [],
       "dedupSkip": false,
@@ -6589,16 +6595,13 @@
     "de07-44": {
       "category": "theory",
       "theoryTopics": [
-        "ch4"
+        "ch5"
       ],
       "calcTopics": [],
-      "dedupSkip": false,
+      "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
-      "slideScope": "in",
-      "dupPeers": [
-        "Thập cẩm · Câu 106"
-      ]
+      "slideScope": "in"
     },
     "de07-45": {
       "category": "theory",
@@ -7055,14 +7058,10 @@
         "ch7"
       ],
       "calcTopics": [],
-      "dedupSkip": false,
+      "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
-      "slideScope": "in",
-      "dupPeers": [
-        "Thập cẩm · Câu 14",
-        "Thập cẩm · Câu 147"
-      ]
+      "slideScope": "in"
     },
     "de07-83": {
       "category": "theory",
@@ -7852,13 +7851,11 @@
       "slideScope": "in"
     },
     "de09-23": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c12"
-      ],
+      "calcTopics": [],
       "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
@@ -8543,15 +8540,17 @@
       "slideScope": "in"
     },
     "de09-84": {
-      "category": "theory",
+      "category": "calc",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [],
-      "dedupSkip": false,
+      "calcTopics": [
+        "c12"
+      ],
+      "dedupSkip": true,
       "hasImageOptions": true,
-      "inSlides": false,
-      "slideScope": "out"
+      "inSlides": true,
+      "slideScope": "in"
     },
     "de09-85": {
       "category": "theory",
@@ -8576,13 +8575,11 @@
       "slideScope": "in"
     },
     "de09-87": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c12"
-      ],
+      "calcTopics": [],
       "dedupSkip": true,
       "hasImageOptions": true,
       "inSlides": true,
@@ -10648,13 +10645,11 @@
       "slideScope": "in"
     },
     "thapcam-95": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c12"
-      ],
+      "calcTopics": [],
       "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
@@ -10668,7 +10663,7 @@
       "calcTopics": [
         "c12"
       ],
-      "dedupSkip": false,
+      "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
       "slideScope": "in"
@@ -10727,8 +10722,8 @@
       "calcTopics": [],
       "dedupSkip": true,
       "hasImageOptions": false,
-      "inSlides": true,
-      "slideScope": "in"
+      "inSlides": false,
+      "slideScope": "partial"
     },
     "thapcam-102": {
       "category": "theory",
@@ -10777,7 +10772,7 @@
     "thapcam-106": {
       "category": "theory",
       "theoryTopics": [
-        "ch4"
+        "ch5"
       ],
       "calcTopics": [],
       "dedupSkip": true,
@@ -11813,7 +11808,7 @@
     "ct112-html-26": {
       "category": "theory",
       "theoryTopics": [
-        "ch4"
+        "ch7"
       ],
       "calcTopics": [],
       "dedupSkip": true,
@@ -12872,7 +12867,7 @@
     "ct112-html-116": {
       "category": "calc",
       "theoryTopics": [
-        "ch4"
+        "ch7"
       ],
       "calcTopics": [
         "c16"
@@ -13010,7 +13005,7 @@
     "ct112-html-128": {
       "category": "calc",
       "theoryTopics": [
-        "ch4"
+        "ch7"
       ],
       "calcTopics": [
         "c16"
@@ -13091,7 +13086,7 @@
     "ct112-html-135": {
       "category": "theory",
       "theoryTopics": [
-        "ch4"
+        "ch7"
       ],
       "calcTopics": [],
       "dedupSkip": true,
@@ -13912,13 +13907,11 @@
       "slideScope": "in"
     },
     "ct112-html-208": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c5"
-      ],
+      "calcTopics": [],
       "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
@@ -14082,13 +14075,11 @@
       "slideScope": "in"
     },
     "ct112-html-222": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c12"
-      ],
+      "calcTopics": [],
       "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
@@ -14111,23 +14102,17 @@
         "ch4"
       ],
       "calcTopics": [],
-      "dedupSkip": false,
+      "dedupSkip": true,
       "hasImageOptions": false,
-      "inSlides": true,
-      "slideScope": "in",
-      "dupPeers": [
-        "Đề 04 · Câu 100",
-        "Thập cẩm · Câu 101"
-      ]
+      "inSlides": false,
+      "slideScope": "partial"
     },
     "ct112-html-225": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch4"
       ],
-      "calcTopics": [
-        "c12"
-      ],
+      "calcTopics": [],
       "dedupSkip": true,
       "hasImageOptions": false,
       "inSlides": true,
@@ -16557,7 +16542,7 @@
     "ct112-html-440": {
       "category": "calc",
       "theoryTopics": [
-        "ch4"
+        "ch5"
       ],
       "calcTopics": [
         "c10"
@@ -16817,7 +16802,7 @@
     "ct112-html-460": {
       "category": "calc",
       "theoryTopics": [
-        "ch4"
+        "ch7"
       ],
       "calcTopics": [
         "c16"
@@ -16830,7 +16815,7 @@
     "ct112-html-461": {
       "category": "calc",
       "theoryTopics": [
-        "ch6"
+        "ch7"
       ],
       "calcTopics": [
         "c16"
@@ -17009,13 +16994,11 @@
       "slideScope": "out"
     },
     "ct112-html-476": {
-      "category": "calc",
+      "category": "theory",
       "theoryTopics": [
         "ch6"
       ],
-      "calcTopics": [
-        "c6"
-      ],
+      "calcTopics": [],
       "dedupSkip": false,
       "hasImageOptions": false,
       "inSlides": false,

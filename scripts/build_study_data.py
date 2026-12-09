@@ -113,6 +113,98 @@ def is_heading_line(s: str) -> bool:
     return bool(SUBHEADING_RE.match(s) or SUBSUBHEADING_RE.match(s) or TABLE_CAPTION_RE.match(s))
 
 
+WRAP_STYLE = 'style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"'
+
+TABLE_OVERRIDES = {
+    "Bảng 1.1": f'<div class="table-wrap" {WRAP_STYLE}><table>'
+    '<thead><tr><th>Tiêu chí so sánh</th><th>Chuyển mạch kênh (Circuit Switching)</th><th>Chuyển mạch gói (Packet Switching)</th></tr></thead>'
+    '<tbody>'
+    '<tr><td><strong>Cơ chế thiết lập</strong></td><td>Phải thiết lập kênh truyền riêng biệt trước khi truyền dữ liệu.</td><td>Không cần thiết lập kênh truyền trước; truyền trực tiếp các gói tin.</td></tr>'
+    '<tr><td><strong>Phương thức truyền</strong></td><td>Dữ liệu truyền liên tục trên kênh đã dành riêng.</td><td>Truyền theo cơ chế Lưu và chuyển tiếp (Store-and-Forward).</td></tr>'
+    '<tr><td><strong>Sử dụng tài nguyên</strong></td><td>Tài nguyên được cấp phát cố định, dễ lãng phí khi kênh rảnh.</td><td>Dồn kênh thống kê; tối ưu hóa băng thông cho nhiều người dùng.</td></tr>'
+    '<tr><td><strong>Độ trễ truyền dẫn</strong></td><td>Độ trễ cố định sau khi đã thiết lập kênh thành công.</td><td>Độ trễ biến đổi do thời gian chờ xử lý và hàng chờ tại Router.</td></tr>'
+    '<tr><td><strong>Ảnh hưởng sự cố</strong></td><td>Nếu đường truyền đứt, toàn bộ kết nối bị ngắt hoàn toàn.</td><td>Router tự động chuyển hướng gói tin qua tuyến đường khác.</td></tr>'
+    '</tbody></table></div>',
+
+    "Bảng 2.1": f'<div class="table-wrap" {WRAP_STYLE}><table>'
+    '<thead><tr><th>Loại mạng</th><th>Tên tiếng Anh gốc</th><th>Quy mô đường kính</th><th>Vị trí / Phạm vi hoạt động</th></tr></thead>'
+    '<tbody>'
+    '<tr><td><strong>PAN</strong></td><td>Personal Area Network</td><td>≤ 1 m</td><td>Phạm vi cá nhân trong diện tích 1 m².</td></tr>'
+    '<tr><td><strong>LAN</strong></td><td>Local Area Network</td><td>10 m – 1 km</td><td>Phòng làm việc, tòa nhà, khuôn viên trường học (Campus).</td></tr>'
+    '<tr><td><strong>MAN</strong></td><td>Metropolitan Area Network</td><td>≈ 10 km</td><td>Phạm vi một thành phố (ví dụ: Mạng truyền hình cáp).</td></tr>'
+    '<tr><td><strong>WAN</strong></td><td>Wide Area Network</td><td>100 km – 1000 km</td><td>Quy mô một quốc gia hoặc một châu lục.</td></tr>'
+    '<tr><td><strong>Internet</strong></td><td>Global Internetwork</td><td>&gt; 10000 km</td><td>Phạm vi toàn cầu, kết nối liên mạng đa dạng.</td></tr>'
+    '</tbody></table></div>',
+
+    "Bảng 2.2": f'<div class="table-wrap" {WRAP_STYLE}><table>'
+    '<thead><tr><th>Tiêu chí so sánh</th><th>Dịch vụ Hướng kết nối (Connection-oriented)</th><th>Dịch vụ Không kết nối (Connectionless)</th></tr></thead>'
+    '<tbody>'
+    '<tr><td><strong>Mô hình thực tế</strong></td><td>Mô hình Mạng Điện thoại (Telephone network model).</td><td>Mô hình Bưu chính (Postal model).</td></tr>'
+    '<tr><td><strong>Cơ chế hoạt động</strong></td><td>Phải thiết lập kết nối trước khi truyền và giải phóng kết nối sau khi hoàn tất.</td><td>Truyền trực tiếp các gói tin độc lập mà không cần thiết lập kết nối trước.</td></tr>'
+    '<tr><td><strong>Địa chỉ gói tin</strong></td><td>Gói tin chỉ cần mang mã số đường đi logic (Virtual Circuit ID).</td><td>Mỗi gói tin bắt buộc chứa đầy đủ Địa chỉ nguồn &amp; Đích trong Header.</td></tr>'
+    '<tr><td><strong>Thứ tự gói tin</strong></td><td>Đảm bảo dữ liệu đến đích theo đúng thứ tự đã gửi.</td><td>Gói tin có thể đến đích không đúng thứ tự ban đầu.</td></tr>'
+    '</tbody></table></div>',
+
+    "Bảng 2.3": f'<div class="table-wrap" {WRAP_STYLE}><table>'
+    '<thead><tr><th>STT</th><th>Tên Tầng (Layer)</th><th>Chức năng cốt lõi</th><th>Đơn vị dữ liệu (PDU)</th><th>Thiết bị / Giao thức</th></tr></thead>'
+    '<tbody>'
+    '<tr><td><strong>7</strong></td><td>Tầng Ứng dụng (Application Layer)</td><td>Cung cấp giao diện trực tiếp cho các ứng dụng mạng người dùng.</td><td>Data / Message</td><td>HTTP, SMTP, POP3, DNS, FTP.</td></tr>'
+    '<tr><td><strong>6</strong></td><td>Tầng Trình diễn (Presentation Layer)</td><td>Chuẩn hóa định dạng dữ liệu, nén và mã hóa/giải mã thông tin.</td><td>Data</td><td>ASCII, EBCDIC, JPEG, SSL/TLS.</td></tr>'
+    '<tr><td><strong>5</strong></td><td>Tầng Phiên (Session Layer)</td><td>Thiết lập, quản lý và đồng bộ hóa các phiên giao tiếp giữa các tiến trình.</td><td>Data</td><td>NetBIOS, RPC, Sockets.</td></tr>'
+    '<tr><td><strong>4</strong></td><td>Tầng Vận chuyển (Transport Layer)</td><td>Truyền dữ liệu tin cậy từ điểm-đến-điểm (End-to-End), phân luồng.</td><td>Segment (TCP) / Datagram (UDP)</td><td>TCP, UDP, Ports.</td></tr>'
+    '<tr><td><strong>3</strong></td><td>Tầng Mạng (Network Layer)</td><td>Định tuyến gói tin qua liên mạng, quản lý địa chỉ IP logic.</td><td>Packet / Datagram</td><td>IP, ICMP, ARP, Router.</td></tr>'
+    '<tr><td><strong>2</strong></td><td>Tầng Liên kết dữ liệu (Data Link Layer)</td><td>Đóng khung, kiểm soát lỗi và kiểm soát luồng giữa 2 nút lân cận.</td><td>Frame</td><td>Ethernet, HDLC, Switch, Bridge.</td></tr>'
+    '<tr><td><strong>1</strong></td><td>Tầng Vật lý (Physical Layer)</td><td>Truyền chuỗi bit thô qua môi trường truyền dẫn vật lý.</td><td>Bit</td><td>Repeater, Hub, Cáp mạng, RJ45.</td></tr>'
+    '</tbody></table></div>',
+
+    "Bảng 6.1": f'<div class="table-wrap" {WRAP_STYLE}><table>'
+    '<thead><tr><th>Vấn đề</th><th>Mạng Datagram (Datagram Network)</th><th>Mạng Mạch ảo (Virtual-Circuit Network)</th></tr></thead>'
+    '<tbody>'
+    '<tr><td><strong>Thiết lập mạch (Circuit Setup)</strong></td><td>Không cần thiết lập trước.</td><td>Bắt buộc phải thiết lập đường đi trước khi truyền.</td></tr>'
+    '<tr><td><strong>Đánh địa chỉ (Addressing)</strong></td><td>Mỗi gói tin chứa đầy đủ địa chỉ nguồn và địa chỉ đích.</td><td>Mỗi gói tin chỉ mang một số hiệu mạch ảo ngắn (VC Number).</td></tr>'
+    '<tr><td><strong>Thông tin trạng thái (State Info)</strong></td><td>Router không lưu thông tin trạng thái của các kết nối.</td><td>Mỗi VC đòi hỏi không gian bảng định tuyến trên Router cho mỗi kết nối.</td></tr>'
+    '<tr><td><strong>Định tuyến (Routing)</strong></td><td>Mỗi gói tin được định tuyến độc lập và có thể đi qua các đường khác nhau.</td><td>Tuyến đường được chọn khi thiết lập VC; mọi gói tin đều đi theo tuyến đó.</td></tr>'
+    '<tr><td><strong>Ảnh hưởng khi Router lỗi</strong></td><td>Không ảnh hưởng, ngoại trừ các gói tin bị mất ngay lúc sự cố.</td><td>Toàn bộ các VC đi qua Router bị lỗi đều bị chấm dứt.</td></tr>'
+    '<tr><td><strong>Chất lượng dịch vụ &amp; Kiểm soát tắc nghẽn</strong></td><td>Khó thực hiện.</td><td>Dễ thực hiện nếu cấp phát trước đủ tài nguyên cho từng VC.</td></tr>'
+    '</tbody></table></div>',
+
+    "Bảng 6.2": f'<div class="table-wrap" {WRAP_STYLE}><table>'
+    '<thead><tr><th>Loại Unicast</th><th>Tiền tố</th><th>Đặc điểm</th></tr></thead>'
+    '<tbody>'
+    '<tr><td><strong>Loopback</strong></td><td><code>::1/128</code></td><td>Tương ứng <code>127.0.0.0/8</code> của IPv4 (<code>::1 = 0:0:0:0:0:0:0:1</code>); gửi gói tin quay lại chính nguồn, chủ yếu để kiểm tra.</td></tr>'
+    '<tr><td><strong>Link-Local</strong></td><td><code>FE80::/10</code></td><td>Tương ứng <code>169.254.0.0/16</code> của IPv4; chỉ hợp lệ trong một phân đoạn mạng cục bộ; router không chuyển tiếp gói có địa chỉ link-local.</td></tr>'
+    '<tr><td><strong>Global</strong></td><td><code>2001::/16</code> (IANA cấp <code>2000::/3</code>)</td><td>Tương tự địa chỉ IPv4 công cộng; định tuyến được trên Internet IPv6; bắt đầu bằng <code>001</code>, hiện tại bắt đầu bằng <code>2001</code> (ví dụ <code>2001:4860:4860::8888</code>).</td></tr>'
+    '<tr><td><strong>Unspecified</strong></td><td><code>::/128</code></td><td>Giống <code>0.0.0.0</code> của IPv4; dùng làm địa chỉ nguồn khi chưa có địa chỉ (ví dụ DHCP client); không gán cho interface, không dùng làm đích; trong định tuyến chỉ tuyến mặc định.</td></tr>'
+    '<tr><td><strong>Site-Local → Unique Local</strong></td><td><code>FEC0::/10</code> → <code>FC00::/7</code></td><td>Tương đương địa chỉ IPv4 riêng (private); Site-local (bắt đầu <code>FEC0</code>) đã được thay bằng Unique Local Address (ULA): 8 bit <code>11111100</code> (<code>FC00::/7</code> hoặc <code>FD00::/7</code>) + 40 bit Organization ID sinh ngẫu nhiên + 16 bit Subnet ID + 64 bit Interface ID; chỉ định tuyến trong mạng riêng.</td></tr>'
+    '<tr><td><strong>IPv4 Compatible</strong></td><td><code>0:0:0:0:0:0::/96</code></td><td>Gán cho thiết bị chạy cả IPv4 và IPv6: 96 bit <code>0</code> + 32 bit địa chỉ IPv4 (ví dụ <code>::123.25.135.1</code> = <code>::7B19:8701</code>).</td></tr>'
+    '</tbody></table></div>',
+
+    "Bảng 7.1": f'<div class="table-wrap" {WRAP_STYLE}><table>'
+    '<thead><tr><th>Tiêu chí so sánh</th><th>Giao thức UDP (User Datagram Protocol)</th><th>Giao thức TCP (Transmission Control Protocol)</th></tr></thead>'
+    '<tbody>'
+    '<tr><td><strong>Hướng kết nối</strong></td><td>Không kết nối (Connectionless), không thiết lập trước.</td><td>Hướng kết nối (Connection-oriented), bắt tay 3 bước bằng cờ <code>SYN</code>.</td></tr>'
+    '<tr><td><strong>Định hướng dữ liệu</strong></td><td>Gửi các phân đoạn (UDP Segment) độc lập.</td><td>Giao thức hướng byte (Byte-oriented), đánh số thứ tự từng byte.</td></tr>'
+    '<tr><td><strong>Cấu trúc Header</strong></td><td><strong>Gọn nhẹ:</strong> SrcPort, DstPort, Length, Checksum.</td><td><strong>Phức tạp:</strong> thêm SequenceNum, Acknowledgment, HdrLen, Flags, AdvertisedWindow, UrgPtr, Options.</td></tr>'
+    '<tr><td><strong>Các cờ điều khiển</strong></td><td>Không sử dụng cờ điều khiển.</td><td><strong>Sử dụng 6 cờ:</strong> SYN, FIN, RESET, PUSH, URG, ACK.</td></tr>'
+    '<tr><td><strong>Kiểm soát luồng</strong></td><td>Không có cơ chế cửa sổ trượt.</td><td>Dùng cửa sổ trượt qua trường AdvertisedWindow (WIN).</td></tr>'
+    '</tbody></table></div>',
+
+    "Bảng 8.1": f'<div class="table-wrap" {WRAP_STYLE}><table>'
+    '<thead><tr><th>Đặc tính</th><th>POP3</th><th>IMAP</th></tr></thead>'
+    '<tbody>'
+    '<tr><td><strong>Chuẩn RFC &amp; Cổng mặc định</strong></td><td>RFC 1939 — Cổng 110.</td><td>RFC 2060 — Cổng 143.</td></tr>'
+    '<tr><td><strong>Nơi lưu trữ thư &amp; Cách đọc</strong></td><td>Lưu trên PC; đọc ngoại tuyến (Off-line).</td><td>Lưu trên Server; đọc trực tuyến (On-line).</td></tr>'
+    '<tr><td><strong>Thời lượng kết nối &amp; Tải Server</strong></td><td>Kết nối ngắn; tải Server nhỏ.</td><td>Kết nối dài; tải Server lớn hơn.</td></tr>'
+    '<tr><td><strong>Nhiều hộp thư đến &amp; Tải một phần</strong></td><td>Không hỗ trợ.</td><td>Có hỗ trợ nhiều hộp thư và tải một phần email.</td></tr>'
+    '<tr><td><strong>Sao lưu &amp; Hỗ trợ di động</strong></td><td>Người dùng tự sao lưu; không tốt cho người dùng di động.</td><td>Nhà cung cấp (ISP) sao lưu; rất tốt cho người dùng di động.</td></tr>'
+    '<tr><td><strong>Kiểm soát việc tải thư của người dùng</strong></td><td>Ít hơn.</td><td>Nhiều hơn.</td></tr>'
+    '<tr><td><strong>Vấn đề hạn mức đĩa (Quota)</strong></td><td>Không.</td><td>Đôi khi.</td></tr>'
+    '<tr><td><strong>Dễ cài đặt</strong></td><td>Có.</td><td>Không.</td></tr>'
+    '<tr><td><strong>Mức độ hỗ trợ</strong></td><td>Được hỗ trợ rộng rãi.</td><td>Đang phát triển.</td></tr>'
+    '</tbody></table></div>',
+}
+
+
 def parse_layout_table(raw_lines):
     """Parse a space-aligned table block from pdftotext -layout into HTML."""
     # Filter empty lines
@@ -176,7 +268,7 @@ def parse_layout_table(raw_lines):
 
     header = merged[0]
     body = merged[1:]
-    out = ['<div class="table-wrap"><table><thead><tr>']
+    out = [f'<div class="table-wrap" {WRAP_STYLE}><table><thead><tr>']
     for h in header:
         out.append(f"<th>{html.escape(h)}</th>")
     out.append("</tr></thead><tbody>")
@@ -261,7 +353,8 @@ def render_chapter_html(raw_lines):
                 blank_run = 0
                 tbl_lines.append(cur)
                 i += 1
-            html_parts.append(parse_layout_table(tbl_lines))
+            tbl_key = caption.split(":", 1)[0].strip()
+            html_parts.append(TABLE_OVERRIDES.get(tbl_key) or parse_layout_table(tbl_lines))
             continue
 
         # Check for bullet item
@@ -339,7 +432,7 @@ CHAPTER_SUPPLEMENTS = {
     "ch2": """<div class="alt-method-box">
   <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
   <h4>Mô hình TCP/IP (4 tầng) &amp; So sánh OSI vs TCP/IP</h4>
-  <div class="table-wrap"><table>
+  <div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table>
     <thead><tr><th>Tầng TCP/IP (4 tầng)</th><th>Tầng OSI tương ứng (7 tầng)</th><th>PDU</th><th>Giao thức / Ví dụ tiêu biểu</th></tr></thead>
     <tbody>
       <tr><td><strong>4. Application (Ứng dụng)</strong></td><td>7. Application, 6. Presentation, 5. Session</td><td>Data / Message</td><td>HTTP, HTTPS, DNS, SMTP, FTP, SSH, DHCP</td></tr>
@@ -349,7 +442,7 @@ CHAPTER_SUPPLEMENTS = {
     </tbody>
   </table></div>
   <h4>Miền đụng độ (Collision Domain) vs Miền quảng bá (Broadcast Domain)</h4>
-  <div class="table-wrap"><table>
+  <div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table>
     <thead><tr><th>Thiết bị</th><th>Tầng OSI</th><th>Miền đụng độ (Collision Domain)</th><th>Miền quảng bá (Broadcast Domain)</th></tr></thead>
     <tbody>
       <tr><td><strong>Hub / Repeater</strong></td><td>Tầng 1 (Physical)</td><td>Không chia (tất cả cổng chung 1 miền)</td><td>Không chia (chung 1 miền)</td></tr>
@@ -440,7 +533,7 @@ CHAPTER_SUPPLEMENTS = {
     <li><strong>GSM (Global System for Mobile Communications):</strong> Hệ thống thông tin di động 2G, kết hợp chia sẻ kênh truy nhập <code>FDMA</code> (chia dải tần thành các kênh sóng mang) và <code>TDMA</code> (chia mỗi kênh thành 8 khe thời gian).</li>
   </ul>
   <h4>Bảng tóm tắt các chuẩn IEEE 802 thường gặp</h4>
-  <div class="table-wrap"><table>
+  <div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table>
     <thead><tr><th>Chuẩn IEEE</th><th>Nội dung / Đặc điểm chính</th></tr></thead>
     <tbody>
       <tr><td><strong>IEEE 802.2</strong></td><td>Tầng con LLC (Logical Link Control)</td></tr>
@@ -501,7 +594,7 @@ CHAPTER_SUPPLEMENTS = {
   <div class="alt-method-title">📌 Bổ sung theo ngân hàng đề</div>
   <h4>TLS / SSL &amp; Bảng cổng giao thức bảo mật</h4>
   <p><strong>TLS (Transport Layer Security)</strong> — kế thừa từ <strong>SSL</strong> — cung cấp mã hóa, xác thực (chứng chỉ số) và toàn vẹn dữ liệu cho các giao thức tầng ứng dụng:</p>
-  <div class="table-wrap"><table>
+  <div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table>
     <thead><tr><th>Giao thức</th><th>Cổng mặc định</th><th>Chức năng &amp; Ghi chú</th></tr></thead>
     <tbody>
       <tr><td><strong>HTTPS</strong></td><td><code>443</code> (TCP)</td><td>HTTP bảo mật qua TLS/SSL</td></tr>
@@ -543,7 +636,7 @@ CH9_TOPIC = {
   <li><strong>Bầu chọn DR / BDR (Designated Router / Backup Designated Router):</strong> Chỉ diễn ra trên mạng đa truy nhập (<strong>Broadcast / Multi-access</strong> như Ethernet) nhằm giảm số lượng quan hệ kề (adjacency) và lưu lượng LSA; <strong>không bầu chọn DR/BDR trên liên kết Point-to-Point</strong>. Tiêu chí bầu chọn: ưu tiên <code>OSPF Priority</code> cao nhất (mặc định 1; đặt <code>0</code> thì không tham gia bầu chọn) → nếu bằng nhau xét <strong>Router ID</strong> cao nhất (cấu hình thủ công → IP Loopback cao nhất → IP cổng vật lý đang hoạt động cao nhất).</li>
 </ul>
 <h4>c) 5 loại gói tin OSPF</h4>
-<div class="table-wrap"><table>
+<div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table>
   <thead><tr><th>Loại gói tin</th><th>Chức năng chính</th></tr></thead>
   <tbody>
     <tr><td><strong>1. Hello</strong></td><td>Khám phá láng giềng, duy trì kết nối (keepalive) và bầu chọn DR/BDR (gửi multicast <code>224.0.0.5</code>).</td></tr>
@@ -556,7 +649,7 @@ CH9_TOPIC = {
 
 <h3>9.2. Mạng không dây WLAN / Wi-Fi (IEEE 802.11)</h3>
 <h4>a) Các chuẩn IEEE 802.11 phổ biến</h4>
-<div class="table-wrap"><table>
+<div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table>
   <thead><tr><th>Chuẩn Wi-Fi</th><th>Tên gọi</th><th>Băng tần</th><th>Tốc độ lý thuyết tối đa &amp; Đặc điểm</th></tr></thead>
   <tbody>
     <tr><td><strong>802.11b</strong></td><td>Wi-Fi 1</td><td>2.4 GHz</td><td>11 Mbps (dễ nhiễu, tầm phủ tốt)</td></tr>
@@ -642,6 +735,124 @@ CHAPTER_BODY_OVERRIDES = {
 <li><strong>Quan hệ giữa vận tốc ánh sáng c, tần số f và bước sóng λ của sóng vô tuyến:</strong> <code>c = λ·f</code> (<code>c ≈ 3 × 10<sup>8</sup> m/s</code>).</li>
 </ul>
 </section>""",
+
+    "ch4": """<section>
+<h3>4.1. Chức năng Tầng Liên kết Dữ liệu và Cấu trúc Khung</h3>
+<p>Tầng liên kết dữ liệu chuyển đổi đường truyền bit thô từ Tầng vật lý thành một liên kết dữ liệu tin cậy giữa hai nút kết nối trực tiếp.</p>
+<ul>
+<li><strong>Chức năng:</strong> cung cấp giao diện dịch vụ rõ ràng cho tầng mạng; xử lý lỗi truyền; điều tiết luồng dữ liệu để máy nhận chậm không bị máy gửi nhanh làm tràn; nhận gói tin từ tầng mạng và đóng gói thành khung để truyền.</li>
+<li><strong>Dịch vụ cung cấp cho tầng mạng:</strong> Không kết nối không xác nhận (dùng trong LAN); Không kết nối có xác nhận (dùng trong LAN không dây); Hướng kết nối có xác nhận (dùng trong WAN).</li>
+<li><strong>Lý do phải đóng khung:</strong> dòng bit nhận từ tầng vật lý không đảm bảo không lỗi (giá trị bit có thể sai; số bit nhận có thể ít hơn, bằng hoặc nhiều hơn số bit gửi). Tầng liên kết dữ liệu chia dòng bit thành các khung rời rạc, tính checksum cho mỗi khung và đính kèm vào khung; bên nhận tính lại checksum, nếu khác thì biết có lỗi và xử lý.</li>
+<li><strong>Cấu trúc Khung (Frame Structure):</strong> Dữ liệu nhận từ tầng mạng được đóng gói vào phần tải tin (Payload field) nằm giữa phần đầu (Header) và phần đuôi (Trailer).</li>
+</ul>
+<pre style="overflow-x:auto; max-width:100%; contain:inline-size; padding:0.75rem 0.9rem; margin:0.75rem 0; background:var(--surface-alt); color:var(--ink); border:var(--border-sm); border-left:6px solid var(--accent-cyan); font-family:var(--font-mono); font-size:0.82rem; line-height:1.45;">+----------+-----------+-----------------------------+-----------+----------+
+|   FLAG   |  Header   | Payload Field (Data / SDU)  |  Trailer  |   FLAG   |
+| (8 bits) | (Address) |                             | (CRC/FCS) | (8 bits) |
++----------+-----------+-----------------------------+-----------+----------+</pre>
+
+<h3>4.2. Các Phương pháp Đóng khung</h3>
+<p>Đóng khung (Framing) là kỹ thuật phân định ranh giới bắt đầu và kết thúc của từng khung tin:</p>
+<h4>Bảng 4.1: So sánh các Phương pháp Đóng khung</h4>
+<div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table><thead><tr><th>Phương pháp đóng khung</th><th>Kỹ thuật thực hiện</th><th>Ưu điểm &amp; Nhược điểm</th></tr></thead><tbody><tr><td><strong>Đếm ký tự (Byte Count)</strong></td><td>Dùng 1 trường ở Header ghi tổng số byte trong khung.</td><td><strong>Nhược điểm:</strong> Nếu byte đếm bị lỗi, phía nhận sẽ mất đồng bộ toàn bộ các khung sau.</td></tr><tr><td><strong>Chèn byte (Byte Stuffing)</strong></td><td>Dùng ký tự cờ <code>FLAG</code> phân ranh giới. Chèn ký tự thoát <code>ESC</code> vào trước ký tự <code>FLAG</code> hay <code>ESC</code> ngẫu nhiên xuất hiện trong dữ liệu (Data).</td><td><strong>Ưu điểm:</strong> Phù hợp với dữ liệu dạng chuỗi ký tự/byte.<br><strong>Nhược điểm:</strong> Kích thước khung tăng lên biến đổi.</td></tr><tr><td><strong>Chèn bit (Bit Stuffing)</strong></td><td>Dùng cờ bit chuẩn <code>01111110</code>. Tự động chèn 1 bit <code>0</code> vào sau 5 bit <code>1</code> liên tiếp trong dữ liệu.</td><td><strong>Ưu điểm:</strong> Áp dụng cho dữ liệu nhị phân bất kỳ, độ tin cậy đồng bộ khung rất cao.</td></tr></tbody></table></div>
+<ul>
+<li><strong>Bên nhận (chèn bit):</strong> tự động xóa bit <code>0</code> đứng sau chuỗi 5 bit <code>1</code> liên tiếp (<em>Destuffing</em>) để khôi phục dữ liệu gốc trong bộ nhớ.</li>
+</ul>
+
+<h3>4.3. Cơ chế Phát hiện và Sửa lỗi</h3>
+<p>Do kênh vật lý luôn có nhiễu, Tầng liên kết dữ liệu sử dụng các mã kiểm soát lỗi:</p>
+<ul>
+<li><strong>Lỗi truyền (Transmission errors):</strong> bit <code>1</code> thành bit <code>0</code> và ngược lại. Tỷ lệ lỗi <code>τ = số bit lỗi / số bit truyền</code>, khoảng <code>10⁻⁵</code> đến <code>10⁻⁸</code>; trong đó <strong>88%</strong> là lỗi 1 bit, <strong>10%</strong> là lỗi 2 bit liền kề.</li>
+<li><strong>Nguyên lý mã phát hiện lỗi:</strong> bên gửi thêm dữ liệu kiểm soát (Control data) vào dữ liệu hữu ích (Useful data); bên nhận giải mã dữ liệu kiểm soát để xác định dữ liệu hữu ích đúng hay sai.</li>
+<li><strong>Phân biệt Mã sửa lỗi và Mã phát hiện lỗi:</strong>
+  <ul>
+    <li><strong>Mã sửa lỗi (Error-correcting Codes):</strong> Cho phép bên nhận tự phát hiện và sửa các bit bị lỗi mà không cần xin gửi lại (tốn chi phí tính toán cao).</li>
+    <li><strong>Mã phát hiện lỗi (Error-detecting Codes):</strong> Phía nhận kiểm tra dữ liệu, nếu phát hiện có lỗi thì hủy khung và yêu cầu bên gửi truyền lại (<strong>ARQ</strong> — Automatic Repeat Request). Mạng máy tính ưu tiên dùng mã phát hiện lỗi.</li>
+  </ul>
+</li>
+<li><strong>Các kỹ thuật phát hiện lỗi phổ biến:</strong>
+  <ul>
+    <li><strong>Kiểm tra chẵn lẻ (Parity Check):</strong> Thêm 1 bit Parity vào sau khối bit sao cho tổng số bit <code>1</code> là số chẵn (Parity chẵn) hoặc lẻ (Parity lẻ). <em>Ví dụ:</em> <code>G = 1110001</code>, parity chẵn ⇒ <code>p = 0</code>, truyền <code>11100010</code>. Nhận <code>11000010</code> (3 bit 1) ⇒ phát hiện lỗi; nhận <code>11000110</code> (4 bit 1) ⇒ không phát hiện được lỗi 2 bit (hạn chế của Parity 1 bit).</li>
+    <li><strong>Kiểm tra dư thừa theo chiều dọc (LRC — Longitudinal Redundancy Check):</strong> Xếp các khối dữ liệu thành các hàng (mỗi hàng có thể có một bit parity riêng), sau đó tính bit parity (chẵn) cho từng cột để tạo thành hàng LRC gửi kèm cuối khối (kiểm tra chẵn lẻ theo hai chiều).</li>
+    <li><strong>Tổng kiểm tra (Checksum):</strong> Cộng các khối dữ liệu theo phép cộng số bù 1 (hoặc modulo) và lấy phần bù để gắn vào khung; bên nhận cộng tất cả các khối kèm Checksum để kiểm tra tính toàn vẹn.</li>
+    <li><strong>Kiểm tra dư tuần hoàn (CRC — Cyclic Redundancy Check):</strong> Sử dụng phép chia đa thức nhị phân (phép toán XOR không nhớ). Chuỗi bit dữ liệu <code>M</code> được dịch trái <code>r</code> bit (với <code>r</code> là bậc của đa thức sinh <code>P</code> — tương ứng thêm <code>r</code> bit <code>0</code> vào cuối <code>M</code>), sau đó chia theo phép XOR cho <code>P</code> để lấy phần dư <code>r</code> bit gọi là <strong>FCS (Frame Check Sequence)</strong> đính kèm vào trailer.</li>
+    <li><strong>Ký hiệu &amp; Công thức CRC:</strong> <code>M</code> (<code>k</code> bit) là thông điệp; <code>P</code> (<code>r + 1</code> bit, bậc <code>r</code>) là đa thức sinh (số chia); <code>F</code> (<code>r</code> bit) là FCS; khung truyền <code>T = M·2<sup>r</sup> ⊕ F</code> (cộng modulo 2) dài <code>k + r</code> bit, với <code>r &lt; k</code>. Số bit của <code>P</code> luôn lớn hơn <code>F</code> 1 bit; bit cao nhất và bit thấp nhất của <code>P</code> bắt buộc bằng <code>1</code>.</li>
+    <li><strong>Bên nhận chia <code>T</code> cho <code>P</code>:</strong> số dư bằng <code>0</code> ⇒ không phát hiện lỗi (<code>M</code> là <code>k</code> bit cao của <code>T</code>); số dư khác <code>0</code> ⇒ khung bị lỗi.</li>
+    <li><strong>Các cách cài đặt &amp; Ví dụ:</strong> Modulo 2, Đa thức (<code>T(x) = x<sup>r</sup>·M(x) ⊕ R(x)</code>), Thanh ghi dịch (Shift register), Cổng XOR. <em>Ví dụ:</em> <code>M = 1010001101</code>, <code>P = 110101</code> (6 bit ⇒ <code>r = 5</code>) ⇒ <code>F = 01110</code>, <code>T = 101000110101110</code>.</li>
+    <li><strong>4 đa thức sinh <code>P</code> chuẩn phổ biến (Slide 35):</strong>
+      <ul>
+        <li><code>CRC-12</code> = <code>x<sup>12</sup> + x<sup>11</sup> + x<sup>3</sup> + x<sup>2</sup> + x + 1</code></li>
+        <li><code>CRC-16</code> = <code>x<sup>16</sup> + x<sup>15</sup> + x<sup>2</sup> + 1</code></li>
+        <li><code>CRC-CCITT</code> = <code>x<sup>16</sup> + x<sup>12</sup> + x<sup>5</sup> + 1</code></li>
+        <li><code>CRC-32</code> = <code>x<sup>32</sup> + x<sup>26</sup> + x<sup>23</sup> + x<sup>22</sup> + x<sup>16</sup> + x<sup>12</sup> + x<sup>11</sup> + x<sup>10</sup> + x<sup>8</sup> + x<sup>7</sup> + x<sup>5</sup> + x<sup>4</sup> + x<sup>2</sup> + x + 1</code></li>
+      </ul>
+    </li>
+  </ul>
+</li>
+</ul>
+
+<h3>4.4. Cơ chế Điều khiển Luồng, Cửa sổ Trượt và Giao thức HDLC</h3>
+<p>Kiểm soát luồng (Flow Control) đảm bảo phía gửi không phát dữ liệu quá nhanh làm tràn bộ đệm phía nhận.</p>
+<h4>a) Kiểm soát lỗi, Kiểm soát luồng &amp; Cửa sổ trượt</h4>
+<ul>
+<li><strong>Kiểm soát lỗi (Error Control):</strong> để mọi khung đến tầng mạng bên đích đúng thứ tự: bên nhận gửi khung xác nhận dương/âm (<code>ACK</code>/<code>NACK</code>); dùng bộ định thời (Timer) và time-out cho mỗi khung để bên gửi không chờ mãi khi ACK bị mất; đánh số thứ tự (Sequence number) cho mỗi khung để tránh nhận trùng.</li>
+<li><strong>Hai cách kiểm soát luồng:</strong> dựa trên phản hồi (<em>Feedback-based</em>: bên nhận gửi thông tin cho phép bên gửi gửi thêm) và dựa trên tốc độ (<em>Rate-based</em>: giao thức có sẵn cơ chế giới hạn tốc độ gửi, không cần phản hồi từ bên nhận).</li>
+<li><strong>Cửa sổ trượt (Sliding Window):</strong> cho phép bên gửi gửi nhiều khung liên tiếp trước khi nhận ACK. Cửa sổ gửi (<code>W<sub>s</sub></code>) theo dõi các khung đã gửi đang chờ ACK; cửa sổ nhận (<code>W<sub>r</sub></code>) chứa số thứ tự các khung được phép nhận. Cửa sổ có mép trước (<em>Front leaf</em>) và mép sau (<em>Back leaf</em>) di chuyển cùng chiều; mép trước di chuyển thì cửa sổ rộng ra, mép sau di chuyển thì cửa sổ hẹp lại. Dùng <code>k</code> bit đánh số thứ tự khung (<code>0 → 2<sup>k</sup> − 1</code>); kích thước cửa sổ nhận tối đa bằng kích thước bộ đệm bên nhận.</li>
+</ul>
+<h4>Bảng 4.2: So sánh các Giao thức Điều khiển Luồng và Truyền tin cậy</h4>
+<div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table><thead><tr><th>Cơ chế</th><th>Cửa sổ Gửi (Ws)</th><th>Cửa sổ Nhận (Wr)</th><th>Xử lý khi mất/lỗi khung</th></tr></thead><tbody><tr><td><strong>Dừng và Chờ (Stop-and-Wait)</strong></td><td><code>1</code></td><td><code>1</code></td><td>Gửi 1 khung, dừng lại chờ ACK. Nếu hết giờ (Time-out) hoặc nhận NACK, phát lại duy nhất khung đó.</td></tr><tr><td><strong>Go-Back-N ARQ</strong></td><td><code>N &gt; 1</code><br>(<code>W<sub>s</sub> ≤ 2<sup>k</sup> − 1</code>)</td><td><code>1</code></td><td>Cho phép gửi liên tiếp tối đa <code>W<sub>s</sub></code> khung. Nếu khung <code>k</code> bị mất/lỗi, bên nhận hủy khung <code>k</code> và mọi khung đến sau; bên gửi phát lại tất cả khung từ <code>k</code> trở đi.</td></tr><tr><td><strong>Lặp lại có chọn lọc (Selective Repeat)</strong></td><td><code>N &gt; 1</code><br>(<code>W<sub>s</sub> ≤ 2<sup>k−1</sup></code>)</td><td><code>W<sub>r</sub> &gt; 1</code><br>(thường <code>W<sub>r</sub> = W<sub>s</sub> ≤ 2<sup>k−1</sup></code>)</td><td>Bên nhận <strong>lưu tạm vào bộ đệm các khung không lỗi đến sai thứ tự</strong> (<em>error-free out-of-order frames</em>) sau khung bị mất/lỗi và gửi <code>NACK</code>; bên gửi chỉ phát lại đúng khung bị lỗi.</td></tr></tbody></table></div>
+<ul>
+<li><strong>Kích thước cửa sổ trượt tối đa (với <code>k</code> bit số thứ tự, tổng <code>2<sup>k</sup></code> số thứ tự từ <code>0</code> đến <code>2<sup>k</sup> − 1</code>):</strong>
+  <ul>
+    <li><strong>Go-Back-N:</strong> <code>W<sub>s</sub> ≤ 2<sup>k</sup> − 1</code> (bằng số thứ tự tối đa trừ 1; ví dụ <code>k = 3</code> bit ⇒ tối đa <code>2<sup>3</sup> − 1 = 7</code> khung) để tránh bên nhận không phân biệt được khung <code>0</code> cũ (khi toàn bộ ACK bị mất) với khung <code>0</code> mới.</li>
+    <li><strong>Selective Repeat:</strong> Để cửa sổ nhận mới không chồng lên cửa sổ cũ, kích thước tối đa bằng một nửa số lượng số thứ tự: <strong><code>W<sub>s</sub>, W<sub>r</sub> ≤ 2<sup>k−1</sup></code></strong>. Ví dụ: <code>3 bit</code> (<code>0–7</code>) ⇒ tối đa <strong><code>4</code></strong>; <code>4 bit</code> (<code>0–15</code>) ⇒ tối đa <strong><code>8</code></strong>. Nếu dùng kích thước <code>7</code> với <code>3 bit</code>: ACK bị mất, bên gửi phát lại khung <code>0</code>, bên nhận (đang chờ <code>7, 0, 1…</code>) nhận nhầm khung <code>0</code> cũ là khung mới ⇒ tầng mạng nhận trùng. Kích thước bộ đệm = <code>W<sub>r</sub></code> tối đa.</li>
+  </ul>
+</li>
+<li><strong>Truyền song công (Duplex) &amp; Ghép trang (Piggybacking):</strong> Stop-and-Wait là truyền đơn công (Simplex); để khai thác tối đa kênh truyền cần duy trì truyền khung liên tục, định nghĩa các loại khung <code>DATA</code>, <code>ACK</code>, <code>NACK</code> và dùng kỹ thuật <strong>Piggybacking</strong> — ghép trực tiếp thông tin xác nhận (ACK) vào tiêu đề của khung dữ liệu gửi đi chiều ngược lại để tiết kiệm băng thông. Nếu bên nhận không có dữ liệu gửi về khi bộ định thời (timer) hết hạn, nó sẽ gửi khung <code>ACK</code> riêng cho khung tương ứng.</li>
+</ul>
+
+<h4>b) Giao thức HDLC (High-Level Data Link Control)</h4>
+<ul>
+<li><strong>Tổng quan &amp; Phân loại Trạm (Stations):</strong> HDLC là giao thức tầng liên kết dữ liệu chuẩn hóa quốc tế, gồm 3 loại trạm: <strong>Trạm chính</strong> (<em>Primary Station</em> — điều khiển liên kết, gửi khung lệnh <em>Command</em>, duy trì nhiều liên kết logic tới các trạm phụ), <strong>Trạm phụ</strong> (<em>Secondary Station</em> — bị điều khiển, gửi khung phản hồi <em>Response</em>), và <strong>Trạm kết hợp</strong> (<em>Combined Station</em> — gửi được cả lệnh và phản hồi).</li>
+<li><strong>Cấu hình liên kết:</strong> Không cân bằng (<em>Unbalanced</em>: 1 trạm chính + 1 hoặc nhiều trạm phụ) và Cân bằng (<em>Balanced</em>: 2 trạm kết hợp); cả hai đều hỗ trợ truyền bán song công (half-duplex) và toàn song công (full-duplex).</li>
+<li><strong>3 chế độ truyền dữ liệu (Transfer Modes):</strong>
+  <ul>
+    <li><strong>NRM (Normal Response Mode):</strong> Cấu hình không cân bằng; trạm phụ chỉ được gửi dữ liệu khi trạm chính cho phép (dùng trong mô hình Host–Terminal trên cáp nhiều dây).</li>
+    <li><strong>ABM (Asynchronous Balanced Mode):</strong> Cấu hình cân bằng dùng hai trạm kết hợp; bất kỳ trạm nào cũng có thể chủ động truyền dữ liệu mà không cần xin phép (dùng phổ biến nhất).</li>
+    <li><strong>ARM (Asynchronous Response Mode):</strong> Cấu hình không cân bằng; trạm phụ có thể chủ động truyền dữ liệu mà không cần lệnh từ trạm chính (ít dùng; trạm chính vẫn duy trì liên kết).</li>
+  </ul>
+</li>
+<li><strong>Cấu trúc khung HDLC:</strong> Truyền đồng bộ, dùng chung một cấu trúc khung cho dữ liệu và điều khiển:
+  <code>Flag (8 bit, 01111110, dùng chèn bit)</code> | <code>Address (8 bit, địa chỉ trạm phụ được phép gửi/nhận)</code> | <code>Control (8 bit chuẩn hoặc 16 bit mở rộng)</code> | <code>Information (thường 128–1024 byte)</code> | <code>FCS (<strong>16 bit</strong> dùng CRC-CCITT = x<sup>16</sup> + x<sup>12</sup> + x<sup>5</sup> + 1)</code> | <code>Flag (8 bit)</code>.
+</li>
+<li><strong>3 loại khung theo trường Control (Định dạng 8-bit chuẩn &amp; 16-bit mở rộng — Slides 96):</strong>
+  <div class="table-wrap" style="overflow-x:auto; max-width:100%; contain:inline-size; padding-right:4px;"><table><thead><tr><th>Loại khung</th><th>Cấu trúc Control 8-bit</th><th>Định dạng mở rộng 16-bit</th><th>Chức năng chính</th></tr></thead><tbody><tr><td><strong>I-frame</strong> (Information)</td><td><code>0 | N(S) [3b] | P/F | N(R) [3b]</code></td><td><code>0 | N(S) [7b] | P/F | N(R) [7b]</code></td><td>Mang dữ liệu tầng trên và thông tin xác nhận ACK ghép (<em>piggybacking</em>).</td></tr><tr><td><strong>S-frame</strong> (Supervisory)</td><td><code>10 | SS [2b] | P/F | N(R) [3b]</code></td><td><code>10 | SS [2b] | 0000 | P/F | N(R) [7b]</code></td><td>Khung giám sát: báo nhận/từ chối/kiểm soát luồng khi không có dữ liệu gửi về.</td></tr><tr><td><strong>U-frame</strong> (Unnumbered)</td><td><code>11 | MM [2b] | P/F | MMM [3b]</code></td><td>—</td><td>Thiết lập, cấu hình chế độ truyền và giải phóng liên kết (không đánh số thứ tự).</td></tr></tbody></table></div>
+</li>
+<li><strong>Bit Poll/Final (<code>P/F</code>):</strong> Trong khung lệnh (<em>Command</em>) là bit <strong>Poll</strong> (<code>P = 1</code>: yêu cầu bên kia gửi dữ liệu/phản hồi); trong khung phản hồi (<em>Response</em>) là bit <strong>Final</strong> (<code>F = 1</code>: báo đã gửi xong / không còn dữ liệu gửi tiếp).</li>
+<li><strong>4 lệnh khung S (Supervisory — trường <code>SS</code> 2 bit, Slide 98):</strong>
+  <ul>
+    <li><strong><code>RR</code> (Receive Ready, <code>SS = 00</code>):</strong> Báo đã nhận tốt tới khung <code>N(R) − 1</code> và sẵn sàng chờ nhận khung tiếp theo <code>N(R)</code>.</li>
+    <li><strong><code>REJ</code> (Reject, <code>SS = 01</code>):</strong> Khung báo lỗi theo Go-Back-N, yêu cầu bên gửi truyền lại từ khung <code>N(R)</code> trở đi.</li>
+    <li><strong><code>RNR</code> (Receive Not Ready, <code>SS = 10</code>):</strong> Xác nhận đã nhận tới <code>N(R) − 1</code> nhưng tạm thời <strong>chưa sẵn sàng nhận thêm</strong> khung mới (trạng thái bận / đầy bộ đệm).</li>
+    <li><strong><code>SREJ</code> (Selective Reject, <code>SS = 11</code>):</strong> Yêu cầu truyền lại <strong>chỉ đúng khung bị lỗi</strong> có số thứ tự <code>N(R)</code> (Selective Repeat).</li>
+  </ul>
+</li>
+<li><strong>Các khung U tiêu biểu (Unnumbered, Slide 99–100):</strong>
+  <code>SABM</code> (<code>1111P100</code>) / <code>SABME</code> (thiết lập kết nối chế độ ABM; <code>SABME</code> dùng khung mở rộng 16-bit), <code>SNRM</code> (<code>1100P001</code>, chế độ NRM), <code>SARM</code> (<code>1111P000</code>, chế độ ARM), <code>DISC</code> (<code>1100P010</code>, giải phóng/ngắt kết nối), <code>UA</code> (<code>1100F110</code>, xác nhận đã nhận và chấp nhận lệnh U như <code>SABM</code>/<code>SABME</code>/<code>DISC</code>), <code>CMDR/FRMR</code> (<code>1100F001</code>, từ chối một lệnh đã nhận hợp lệ nhưng không thực thi được).</li>
+<li><strong>Cách đọc biểu đồ trao đổi 2 chiều <code>(I, N(S), N(R))</code> (Slides 100–101):</strong>
+  <ul>
+    <li><strong><code>N(S)</code> (Send Sequence Number):</strong> Số thứ tự của khung dữ liệu <code>I</code> đang được bên phát gửi đi (tăng dần <code>0, 1, 2…</code>).</li>
+    <li><strong><code>N(R)</code> (Receive Sequence Number):</strong> Số thứ tự của <strong>khung tiếp theo mong đợi nhận</strong> từ đối phương — đồng thời đóng vai trò <strong>ACK ngầm</strong> xác nhận đã nhận đúng mọi khung trước <code>N(R)</code> (từ <code>N(R) − 1</code> trở về trước).</li>
+    <li><em>Ví dụ đọc nhanh:</em> A gửi <code>I, 0, 0</code> (gửi khung 0, chờ khung 0 từ B) → B gửi <code>I, 0, 1</code> (gửi khung 0 của B, xác nhận đã nhận khung 0 của A và chờ khung 1) → A gửi liên tiếp <code>I, 1, 1</code> và <code>I, 2, 1</code> → B trả lời <code>I, 1, 3</code> (gửi khung 1 của B, xác nhận đã nhận khung 1 &amp; 2 của A, chờ khung 3). Nếu một bên không có dữ liệu gửi về thì phản hồi bằng khung giám sát như <code>RR, N(R)</code> hoặc <code>REJ, N(R)</code>.</li>
+  </ul>
+</li>
+</ul>
+
+<h4>c) Giao thức PPP (Point-to-Point Protocol)</h4>
+<ul>
+<li><strong>Vai trò &amp; Thành phần:</strong> Dùng để truyền dữ liệu điểm–điểm trực tiếp giữa các Router hoặc nối máy tính tại nhà người dùng tới mạng của nhà cung cấp dịch vụ Internet (ISP); gồm <strong>LCP</strong> (<em>Link Control Protocol</em> — thiết lập, cấu hình và ngắt liên kết) và <strong>NCP</strong> (<em>Network Control Protocol</em> — thương lượng và chọn giao thức dùng ở tầng mạng như IPv4/IPv6).</li>
+<li><strong>Đóng khung PPP (Byte Stuffing — RFC 1662):</strong> Sử dụng cờ đánh dấu đầu/cuối khung là byte <code>0x7E</code> (<code>01111110</code>) và byte thoát (Control Escape) là <code>0x7D</code> (<code>01111101</code>). Khi gặp byte <code>0x7E</code> hoặc <code>0x7D</code> bên trong phần dữ liệu, bên gửi chèn <code>0x7D</code> vào trước và XOR byte đó với <code>0x20</code> (<code>0x7E → 0x7D 0x5E</code>; <code>0x7D → 0x7D 0x5D</code>).</li>
+</ul>
+</section>""",
 }
 
 
@@ -680,6 +891,37 @@ def build_study_theory():
         end_idx = starts[k + 1] if k + 1 < len(starts) else len(lines)
         body_start = start_idx + 1
         chapter_html = CHAPTER_BODY_OVERRIDES.get(cid) or render_chapter_html(lines[body_start:end_idx])
+        if cid == "ch2":
+            chapter_html = re.sub(
+                r"<p>Máy X \(Sending Host\).*?Môi trường truyền dẫn vật lý</p>",
+                f'<pre {WRAP_STYLE[:-1]}; padding:0.75rem 0.9rem; margin:0.75rem 0; background:var(--surface-alt); color:var(--ink); border:var(--border-sm); border-left:6px solid var(--accent-cyan); font-family:var(--font-mono); font-size:0.82rem; line-height:1.45;">'
+                "  Máy X (Sending Host)                     Máy Y (Receiving Host)\n"
+                "+-----------------------+                  +-----------------------+\n"
+                "| Layer A (Application) | &lt;-- Protocol --&gt; | Layer A (Application) |\n"
+                "+-----------------------+                  +-----------------------+\n"
+                "            | Interface                                | Interface\n"
+                "+-----------------------+                  +-----------------------+\n"
+                "| Layer B (Frame Layer) | &lt;-- Protocol --&gt; | Layer B (Frame Layer) |\n"
+                "+-----------------------+                  +-----------------------+\n"
+                "            | Interface                                | Interface\n"
+                "+-----------------------+                  +-----------------------+\n"
+                "| Layer C (Bit Layer)   | &lt;-- Protocol --&gt; | Layer C (Bit Layer)   |\n"
+                "+-----------------------+                  +-----------------------+\n"
+                "            ============================================\n"
+                "                    Môi trường truyền dẫn vật lý</pre>",
+                chapter_html,
+                flags=re.S,
+            )
+        elif cid == "ch6":
+            chapter_html = re.sub(
+                r"(?<![\"'>/])\b([0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{0,4}){3,}(?:/\d{1,3})?)\b",
+                r'<code style="overflow-wrap:anywhere;">\1</code>',
+                chapter_html,
+            )
+            chapter_html = chapter_html.replace(
+                "<li>",
+                '<li style="overflow-wrap:anywhere;">',
+            )
         supp = CHAPTER_SUPPLEMENTS.get(cid)
         if supp:
             chapter_html = chapter_html.replace("</section>", f"\n{supp}\n</section>")

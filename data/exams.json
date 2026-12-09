@@ -254,7 +254,7 @@
           "num": 14
         },
         {
-          "question": "Phát biểu nào sau đây không đúng về kỹ thuật định khung bằng phương pháp sử dụng byte làm cờ (Flag type) và các byte độn?",
+          "question": "Phát biểu nào sau đây không đúng về kỹ thuật định khung bằng phương pháp sử dụng byte làm cờ (Flag byte) và các byte độn?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -416,10 +416,10 @@
           "num": 23
         },
         {
-          "question": "Cho một giao thức cửa sổ trượt sử dụng 3 bits để đánh số thứ tự các vị trí trên cửa sổ, với kích thước của cửa sổ trượt được thỏa thuận giữa bên gởi và nhận là 4. Giả sử thời điểm hiện tại, cửa sổ bên gởi đang chứa các giá trị 2,3,4. Hỏi khung tiếp theo được phép gởi là những khung nào (sử dụng dấu , để ngăn cách các khung)?\n2^3 = 8 khung -> có giá trị 0 – 7\nKích thước cửa sổ là 4. Hiện tại cửa sổ bên gởi đang chứa các giá trị 2,3,4 (Các khung này đã được gửi đi và đang chờ xác nhận (ACK)) -> Còn 4 – 3 = 1 chỗ trống => Khung tiếp theo có thể gửi là 5",
+          "question": "Cho một giao thức cửa sổ trượt sử dụng 3 bits để đánh số thứ tự các vị trí trên cửa sổ, với kích thước của cửa sổ trượt được thỏa thuận giữa bên gởi và nhận là 4. Giả sử thời điểm hiện tại, cửa sổ bên gởi đang chứa các giá trị 2,3,4. Hỏi khung tiếp theo được phép gởi là những khung nào (sử dụng dấu , để ngăn cách các khung)?",
           "images": [],
           "type": "open",
-          "explanation": "3 bit → số thứ tự 0–7. Cửa sổ kích thước 4 đang chứa 2,3,4 (3 khung chưa báo nhận) → chỉ còn 1 chỗ → khung tiếp theo được gởi là 5.",
+          "explanation": "2³ = 8 khung (đánh số 0–7). Kích thước cửa sổ là 4, hiện tại cửa sổ bên gởi đang chứa các giá trị 2, 3, 4 (3 khung đã gửi và đang chờ ACK) → còn 4 − 3 = 1 chỗ trống → khung tiếp theo được phép gởi là 5.",
           "answerText": "5",
           "id": "de01-24",
           "num": 24
@@ -692,7 +692,7 @@
             "2%",
             "10%"
           ],
-          "explanation": "Theo giáo trình, kiểm tra chẵn lẻ phát hiện/khắc phục khoảng 88% lỗi (đáp án tài liệu ghi chú \"không chắc chắn\").",
+          "explanation": "Theo slide bài giảng (88% là tỷ lệ lỗi 1 bit trên đường truyền), kiểm tra chẵn lẻ chỉ phát hiện (không tự sửa/khắc phục) lỗi số lẻ bit; đáp án 88% lấy theo tài liệu gốc (có ghi chú \"không chắc chắn\").",
           "answer": [
             1
           ],
@@ -1860,7 +1860,7 @@
           "answerText": "Parity bits",
           "id": "de03-18",
           "num": 18,
-          "explanation": "Kiểm tra chẵn theo chiều dọc (LRC): đếm số bit 1 trên từng hàng (Parity) và từng cột (LRC); tổng số bit 1 phải là số chẵn, nếu lẻ thì khối dữ liệu có lỗi."
+          "explanation": "Lưu ý: Đề gốc bị thiếu hình/bảng khối dữ liệu bit đi kèm (không có trong tài liệu lưu trữ) nên không thể đối chiếu kết quả cụ thể; answerText gốc chỉ ghi nhãn \"Parity bits\". Nguyên tắc kiểm tra chẵn theo chiều dọc (LRC): đếm số bit 1 trên từng hàng (Parity) và từng cột (LRC); tổng số bit 1 phải là số chẵn, nếu lẻ thì khối dữ liệu có lỗi."
         },
         {
           "question": "Đối tượng chính mà mạng máy tính truyền tải là gì?",
@@ -3371,7 +3371,7 @@
           "options": [
             "Sử dụng cờ bắt đầu và kết thúc cùng với các bit độn",
             "Sử dụng cờ bắt đầu và kết thúc cùng với các byte độn",
-            "Sử byte làm cờ và các byte làm độn",
+            "Sử dụng byte làm cờ và các byte làm độn",
             "Đếm kí tự"
           ],
           "explanation": "Đếm ký tự: sai trường đếm thì mất đồng bộ, không xác định được các khung tiếp theo.",
@@ -3412,7 +3412,7 @@
             "88%",
             "12%"
           ],
-          "explanation": "Theo giáo trình, kiểm tra chẵn lẻ phát hiện/khắc phục khoảng 88% lỗi (đáp án tài liệu ghi chú \"không chắc chắn\").",
+          "explanation": "Theo slide bài giảng (88% là tỷ lệ lỗi 1 bit trên đường truyền), kiểm tra chẵn lẻ chỉ phát hiện (không tự sửa/khắc phục) lỗi số lẻ bit; đáp án 88% lấy theo tài liệu gốc (có ghi chú \"không chắc chắn\").",
           "answer": [
             2
           ],
@@ -3480,7 +3480,7 @@
           ]
         },
         {
-          "question": "Cho một giao thức cửa sổ trượt sử dụng 3 bits để đánh số thứ tự các vị trí cửa sổ, với kích thước cửa sổ trượt được thoả thuận giữa bên gửi và bên nhận là 4. Giả sử hiện tại cửa sổ nhận dạng đang chứa các giá trị 2, 3, 4, 5. Khung số 2 được gửi đến và không bị lỗi dữ liệu. Khi đó cửa sổ nhận sẽ ứng xử như thế nào",
+          "question": "Cho một giao thức cửa sổ trượt sử dụng 3 bits để đánh số thứ tự các vị trí cửa sổ, với kích thước cửa sổ trượt được thoả thuận giữa bên gửi và bên nhận là 4. Giả sử hiện tại cửa sổ nhận đang chứa các giá trị 2, 3, 4, 5. Khung số 2 được gửi đến và không bị lỗi dữ liệu. Khi đó cửa sổ nhận sẽ ứng xử như thế nào",
           "images": [],
           "type": "mcq",
           "options": [
@@ -3525,7 +3525,7 @@
           "type": "mcq",
           "options": [
             "Định khung",
-            "Xử lý lỗi trên trong quá trình truyền",
+            "Xử lý lỗi trong quá trình truyền",
             "Mã hoá đường truyền",
             "Điều khiển luồng"
           ],
@@ -3564,7 +3564,7 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Mạng diện trong (WAN)",
+            "Mạng diện rộng (WAN)",
             "Mạng không dây (Wireless)",
             "Mạng tuyến tính (BUS)",
             "Mạng cục bộ (LAN)"
@@ -3581,7 +3581,7 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Mạng diện trong (WAN)",
+            "Mạng diện rộng (WAN)",
             "Mạng không dây (Wireless)",
             "Mạng tuyến tính (BUS)",
             "Mạng cục bộ (LAN)"
@@ -3729,7 +3729,7 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Điều khiển các thao thác vẽ đường truyền",
+            "Điều khiển các thao tác về đường truyền",
             "Duy trì nhiều nối kết luận lý đến các Secondary Station",
             "Các khung gửi đi được gọi là các trả lời",
             "Các khung gửi đi được gọi là các lệnh"
@@ -3767,7 +3767,7 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Hỗ trợ 2 chế độ full duplex và haft duplex",
+            "Hỗ trợ 2 chế độ full duplex và half duplex",
             "Gồm một Primary Station và nhiều Secondary Station",
             "Gồm hai Combined Stations"
           ],
@@ -3841,10 +3841,10 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Kích thước tối đa của cửa sổ nhận bằng một nửa khoảng đánh số thứ tự cửa khung",
-            "Kích thước tối đa của cửa sổ nhận bằng khoảng đánh số thứ tự cửa khung",
-            "Kích thước tối đa của cửa sổ nhận bằng một phần tư khoảng đánh số thứ tự cửa khung",
-            "Kích thước tối đa của cửa sổ nhận bằng hai lần khoảng đánh số thứ tự cửa khung"
+            "Kích thước tối đa của cửa sổ nhận bằng một nửa khoảng đánh số thứ tự của khung",
+            "Kích thước tối đa của cửa sổ nhận bằng khoảng đánh số thứ tự của khung",
+            "Kích thước tối đa của cửa sổ nhận bằng một phần tư khoảng đánh số thứ tự của khung",
+            "Kích thước tối đa của cửa sổ nhận bằng hai lần khoảng đánh số thứ tự của khung"
           ],
           "explanation": "Cửa sổ nhận tối đa = 1/2 khoảng đánh số thứ tự (tránh nhầm khung cũ/mới).",
           "answer": [
@@ -3920,7 +3920,7 @@
             "data/assets/images/de04_img012.png"
           ],
           "type": "open",
-          "answerText": "Frame 1: số 5 đầu tiên, vậy lấy 5 khung là 5 – 2 – 3 – 4 – 6\nFrame 2: tiếp theo là số 8, lấy 8 khung là 8 – 1 – 8 – 9 – 0 – 1 – 2 – 3\nFrame 3: tiếp theo lấy 2 khung là 2 – 3\nFrame 4: cuối cùng lấy 5 khung là 5 – 9 – 0 – 1 – 2",
+          "answerText": "Frame 1: số 5 đầu tiên, vậy lấy 5 ký tự là 5 – 2 – 3 – 4 – 6\nFrame 2: tiếp theo là số 8, lấy 8 ký tự là 8 – 1 – 8 – 9 – 0 – 1 – 2 – 3\nFrame 3: tiếp theo lấy 2 ký tự là 2 – 3\nFrame 4: cuối cùng lấy 5 ký tự là 5 – 9 – 0 – 1 – 2",
           "id": "de04-111",
           "num": 111,
           "explanation": "Đọc ký tự đầu làm độ dài khung (tính cả chính nó): khung 1 dài 5 (5-2-3-4-6), khung 2 dài 8 (8-1-8-9-0-1-2-3), khung 3 dài 2 (2-3), khung 4 dài 5 (5-9-0-1-2) → tổng 4 khung."
@@ -3937,13 +3937,13 @@
           "explanation": "Byte stuffing: mỗi byte ESC trong dữ liệu chèn thêm 1 ESC (→ ESC ESC), mỗi byte FLAG chèn ESC phía trước (→ ESC FLAG) → A B ESC ESC ESC ESC ESC FLAG B."
         },
         {
-          "question": "Trong phương pháp định khung sử dụng cờ bắt đầu & kết thúc cùng với các bit độn, mẫu bit đặc biệt để làm cờ là 01111110, với đoạn dữ liệu gốc là",
+          "question": "Trong phương pháp định khung sử dụng cờ bắt đầu & kết thúc cùng với các bit độn, mẫu bit đặc biệt để làm cờ là 01111110, với đoạn dữ liệu gốc là 110011111111100111000111111111000000, thì đoạn dữ liệu chuyển lên kênh truyền sẽ là gì?",
           "images": [],
           "type": "open",
-          "answerText": "110011111111100111000111111111000000, thì đoạn dữ liệu chuyển lênh kênh truyền sẽ là gì?\nCứ có 5 bit 1 liên tục thì chèn bit 0 vào sau\n=> 11001111101111001110001111101111000000",
+          "answerText": "11001111101111001110001111101111000000",
           "id": "de04-113",
           "num": 113,
-          "explanation": "Bit stuffing (cờ 01111110): cứ sau 5 bit 1 liên tiếp chèn thêm 1 bit 0 → 11001111101111001110001111101111000000."
+          "explanation": "Bit stuffing (cờ 01111110): cứ có 5 bit 1 liên tiếp thì chèn thêm 1 bit 0 vào sau: 1100 11111(0) 111100 111000 11111(0) 1111000000 → 11001111101111001110001111101111000000."
         },
         {
           "question": "Với khung dữ liệu được xếp theo một khối như bảng bên dưới, sử dụng kiểm tra lẻ kết hợp với kiểm tra thêm theo chiều dọc (Longitudinal Redundancy Check or Checksum), bạn hãy cho biết giá trị của các bit chắn lẽ (Parity bits, màu xanh) và các bit LRC (LRC bits: màu vàng)? P47",
@@ -3978,7 +3978,7 @@
           "question": "Cho một giao thức cửa sổ trượt sử dụng 3 bits để đánh số thứ tự các vị trí trên cửa sổ, với kích thước của cửa sổ trượt được thỏa thuận giữa bên gởi và nhận là 4. Giả sử hiện tại cửa sổ nhận đang chứa các giá trị 3,4,5,6. Khung số 3,4 và 5 được gởi đến và không bị lỗi dữ liệu, khi đó cửa sổ nhận sẽ ứng xử như thế nào?",
           "images": [],
           "type": "open",
-          "answerText": "Nhận khung số 3, 4, 5, gởi báo nhận về bên gửi, di chuyển cửa sổ để chứa số 6.\n-------------------------------------------\nChương 5: MẠNG NỘI BỘ & LỚP CON ĐIỀU KHIỂN TRUY CẬP",
+          "answerText": "Nhận khung số 3, 4, 5, gửi báo nhận về bên gửi, di chuyển cửa sổ để chứa các số 6, 7, 0, 1",
           "id": "de04-117",
           "num": 117,
           "explanation": "3 bit → 8 vị trí (0–7), kích thước cửa sổ = 4. Đang chứa 3,4,5,6; nhận đúng thứ tự khung 3,4,5 → gửi ACK và trượt cửa sổ tiến 3 vị trí (mod 8) thành 6,7,0,1."
@@ -6988,7 +6988,7 @@
             "Sử dụng các bytes làm cờ hiệu và các bytes độn (Flag byte with byte stuffing)",
             "Đếm ký tự (Character count)"
           ],
-          "explanation": "Bốn phương pháp: đếm ký tự, byte cờ + độn byte, cờ + độn bit (và vi phạm mã vật lý) → tất cả.",
+          "explanation": "Theo slide bài giảng (EN-5), tầng liên kết dữ liệu dùng 3 phương pháp định khung: đếm ký tự (Character count), byte cờ + độn byte (Flag byte with byte stuffing) và cờ bit + độn bit (Flag bits with bit stuffing) → chọn tất cả các đáp án đều đúng.",
           "answer": [
             1
           ],
@@ -9401,10 +9401,10 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Đa sử dụng tự quá hạn (time-out)",
+            "Sử dụng sự quá hạn (time-out)",
             "Sử dụng bộ đếm thời gian (timer)",
-            "Sử dụng Khung bảo nhận (acknowledgement)",
-            "Gần số thứ tự cho khung"
+            "Sử dụng Khung báo nhận (acknowledgement)",
+            "Gán số thứ tự cho khung"
           ],
           "explanation": "Bên gửi biết khung đã đến nhờ khung báo nhận.",
           "answer": [
@@ -9435,14 +9435,14 @@
           "num": 3
         },
         {
-          "question": "Phát biểu nào không đúng về phương pháp định khung sử dụng cơ bắt đầu và kết thúc cũng với bịt đồn?",
+          "question": "Phát biểu nào không đúng về phương pháp định khung sử dụng cờ bắt đầu và kết thúc cùng với bit độn?",
           "images": [],
           "type": "mcq",
           "options": [
-            "Tổng số bịt dữ liệu trong khung truyền đi có thể nhiều hơn số bits dữ liệu thực sự",
+            "Tổng số bit dữ liệu trong khung truyền đi có thể nhiều hơn số bits dữ liệu thực sự",
             "Sử dụng một chuỗi bits đặc biệt để đánh dấu điểm bắt đầu và kết thúc của khung",
-            "Dùng kỹ thuật độn bịt để loại bỏ sự xuất hiện của cơ trong dữ liệu truyền",
-            "Sử dụng một bịt đặc biệt để đánh dấu điểm bắt đầu và kết thúc của khung"
+            "Dùng kỹ thuật độn bit để loại bỏ sự xuất hiện của cờ trong dữ liệu truyền",
+            "Sử dụng một bit đặc biệt để đánh dấu điểm bắt đầu và kết thúc của khung"
           ],
           "explanation": "Cờ là một CHUỖI bit (01111110), không phải một bit.",
           "answer": [
@@ -9813,7 +9813,7 @@
           "num": 23
         },
         {
-          "question": "\"Để bên gửi truyền lại tất cả các khung bị lỗi, bên nhận cần xác định cách thức xử lý nào của bên nhận khi khung bị lỗi?\"",
+          "question": "\"Để bên gửi truyền lại tất cả các khung bắt đầu từ khung bị lỗi\", cần xác định cách thức xử lý nào của bên nhận khi khung bị lỗi?",
           "images": [],
           "type": "mcq",
           "options": [
@@ -9851,16 +9851,16 @@
           "num": 25
         },
         {
-          "question": "Giả sử hệ thống sử dụng phương pháp Kiểm tra phần dư tuần hoàn (Cycle Redundancy Check) để phát hiện lỗi khung P-1011. Hãy cho biết dữ liệu truyền đi (I) sau khi đã thêm chuỗi kiểm tra khung (F) là gì? Đáp án: Không thể xác định được.",
+          "question": "Giả sử hệ thống sử dụng phương pháp Kiểm tra phần dư tuần hoàn (Cycle Redundancy Check) để phát hiện lỗi khung P=1011. Hãy cho biết dữ liệu truyền đi (T) sau khi đã thêm chuỗi kiểm tra khung (F) là gì?",
           "images": [],
           "type": "open",
-          "explanation": "Đề không cho thông điệp M nên không tính được chuỗi kiểm tra F.",
+          "explanation": "Đề cho P = 1011 nhưng không cho thông điệp M nên không tính được chuỗi kiểm tra F và khung truyền đi T.",
           "answerText": "Không thể xác định được",
           "id": "de08-26",
           "num": 26
         },
         {
-          "question": "Cho một giao thức của số trượt sử dụng 2 bits để đánh số thứ tự các vị trí trên cửa sổ. Vùng bộ nhớ đệm của bên nhận có thể chứa được 2 khung của cửa sổ trượt trong trường hợp này là bao nhiêu? Đáp án: 4 khung",
+          "question": "Cho một giao thức cửa sổ trượt sử dụng 2 bits để đánh số thứ tự các vị trí trên cửa sổ. Vùng bộ nhớ đệm của bên nhận có thể chứa được 2 khung. Kích thước của cửa sổ trượt trong trường hợp này là bao nhiêu?",
           "images": [],
           "type": "open",
           "explanation": "2 bit → 4 số thứ tự → cửa sổ tối đa 4/2 = 2; buffer cũng 2 → kích thước cửa sổ = 2 (tài liệu ghi \"4 khung\" là số vị trí đánh số, không phải kích thước cửa sổ).",
@@ -11292,14 +11292,14 @@
           "num": 53
         },
         {
-          "question": "Trong phương pháp sử dung cờ bắt đầu & kết thúc khung cùng với các bit độn, với mẫu bit đặc biệt để làm cờ là 01111110, với đoạn dữ liệu gốc là 11001111111001110001111111000000, thi dữ liệu chuyển lênh kênh truyền sẽ là:",
+          "question": "Trong phương pháp sử dụng cờ bắt đầu & kết thúc khung cùng với các bit độn, với mẫu bit đặc biệt để làm cờ là 01111110, với đoạn dữ liệu gốc là 11001111111001110001111111000000, thì dữ liệu chuyển lên kênh truyền sẽ là:",
           "images": [
             "data/assets/images/de09_q054.png"
           ],
           "type": "mcq",
           "options": [
             "1100111111110011100011111111000000.",
-            "_ 1100111111010011100011111101000000.",
+            "1100111111010011100011111101000000.",
             "1100111110110011100011111011000000.",
             "1100111111100011100011111110000000"
           ],
@@ -19296,7 +19296,7 @@
           "options": [
             "Sử dụng cờ bắt đầu và kết thúc cùng với các bit độn",
             "Sử dụng cờ bắt đầu và kết thúc cùng với các byte độn",
-            "Sử byte làm cờ và các byte làm độn",
+            "Sử dụng byte làm cờ và các byte làm độn",
             "Đếm kí tự"
           ],
           "explanation": "Phương pháp định khung bằng đếm ký tự (Character Count): Nếu trường độ dài bị sai bit do nhiễu, bên nhận sẽ mất đồng bộ khung và không thể xác định được điểm bắt đầu của khung kế tiếp.",
@@ -19333,7 +19333,7 @@
             "88%",
             "12%"
           ],
-          "explanation": "Theo giáo trình CT112, phương pháp kiểm tra chẵn lẻ (Parity check) giúp phát hiện/khắc phục khoảng 88% các lỗi thường xảy ra trên đường truyền (phát hiện được mọi lỗi đảo số lẻ bit).",
+          "explanation": "Theo slide bài giảng (88% là tỷ lệ lỗi 1 bit trên đường truyền), kiểm tra chẵn lẻ chỉ phát hiện (không tự sửa/khắc phục) lỗi số lẻ bit; đáp án 88% lấy theo tài liệu gốc (có ghi chú \"không chắc chắn\").",
           "answer": [
             2
           ],
@@ -19392,7 +19392,7 @@
           "num": 211
         },
         {
-          "question": "Cho một giao thức cửa sổ trượt sử dụng 3 bits để đánh số thứ tự các vị trí cửa sổ, với kích thước cửa sổ trượt được thoả thuận giữa bên gửi và bên nhận là 4. Giả sử hiện tại cửa sổ nhận dạng đang chứa các giá trị 2, 3, 4, 5. Khung số 2 được gửi đến và không bị lỗi dữ liệu. Khi đó cửa sổ nhận sẽ ứng xử như thế nào",
+          "question": "Cho một giao thức cửa sổ trượt sử dụng 3 bits để đánh số thứ tự các vị trí cửa sổ, với kích thước cửa sổ trượt được thoả thuận giữa bên gửi và bên nhận là 4. Giả sử hiện tại cửa sổ nhận đang chứa các giá trị 2, 3, 4, 5. Khung số 2 được gửi đến và không bị lỗi dữ liệu. Khi đó cửa sổ nhận sẽ ứng xử như thế nào",
           "images": [],
           "type": "mcq",
           "options": [
@@ -19433,7 +19433,7 @@
           "type": "mcq",
           "options": [
             "Định khung",
-            "Xử lý lỗi trên trong quá trình truyền",
+            "Xử lý lỗi trong quá trình truyền",
             "Mã hoá đường truyền",
             "Điều khiển luồng"
           ],
@@ -19466,7 +19466,7 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Mạng diện trong (WAN)",
+            "Mạng diện rộng (WAN)",
             "Mạng không dây (Wireless)",
             "Mạng tuyến tính (BUS)",
             "Mạng cục bộ (LAN)"
@@ -19483,7 +19483,7 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Mạng diện trong (WAN)",
+            "Mạng diện rộng (WAN)",
             "Mạng không dây (Wireless)",
             "Mạng tuyến tính (BUS)",
             "Mạng cục bộ (LAN)"
@@ -19619,7 +19619,7 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Điều khiển các thao thác vẽ đường truyền",
+            "Điều khiển các thao tác về đường truyền",
             "Duy trì nhiều nối kết luận lý đến các Secondary Station",
             "Các khung gửi đi được gọi là các trả lời",
             "Các khung gửi đi được gọi là các lệnh"
@@ -19649,11 +19649,11 @@
           "num": 226
         },
         {
-          "question": "Phát biểu nào sau đây không đúng về cấu hình đường kêt nối “không cân bằng” trong giao thức HDLC",
+          "question": "Phát biểu nào sau đây không đúng về cấu hình đường kết nối “không cân bằng” trong giao thức HDLC",
           "images": [],
           "type": "mcq",
           "options": [
-            "Hỗ trợ 2 chế độ full duplex và haft duplex",
+            "Hỗ trợ 2 chế độ full duplex và half duplex",
             "Gồm một Primary Station và nhiều Secondary Station",
             "Gồm hai Combined Stations"
           ],
@@ -19754,10 +19754,10 @@
           "images": [],
           "type": "mcq",
           "options": [
-            "Kích thước tối đa của cửa sổ nhận bằng một nửa khoảng đánh số thứ tự cửa khung",
-            "Kích thước tối đa của cửa sổ nhận bằng khoảng đánh số thứ tự cửa khung",
-            "Kích thước tối đa của cửa sổ nhận bằng một phần tư khoảng đánh số thứ tự cửa khung",
-            ". Kích thước tối đa của cửa sổ nhận bằng hai lần khoảng đánh số thứ tự cửa khung"
+            "Kích thước tối đa của cửa sổ nhận bằng một nửa khoảng đánh số thứ tự của khung",
+            "Kích thước tối đa của cửa sổ nhận bằng khoảng đánh số thứ tự của khung",
+            "Kích thước tối đa của cửa sổ nhận bằng một phần tư khoảng đánh số thứ tự của khung",
+            "Kích thước tối đa của cửa sổ nhận bằng hai lần khoảng đánh số thứ tự của khung"
           ],
           "explanation": "Trong giao thức cửa sổ trượt, kích thước tối đa của cửa sổ nhận (và gửi ở Selective Repeat) bằng một nửa khoảng đánh số thứ tự khung (2^m / 2 = 2^(m−1)) để tránh nhầm lẫn khung mới với khung cũ truyền lại.",
           "answer": [

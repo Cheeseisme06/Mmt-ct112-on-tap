@@ -30,7 +30,7 @@ PURE_THEORY_CALC_EXCLUDE = re.compile(
     r"(?:"
     r"mã hóa đường truyền|line cod|băng tần\s+(?:ism|wi-?fi|2\.4|5\s*ghz)|"
     r"khoảng cách tối đa.*10gbase|10gbase-t.*khoảng cách|"
-    r"khả năng phát hiện lỗi của.*parity|parity.*sửa được bao nhiêu %|parity.*chỉnh sửa|"
+    r"khả năng phát hiện lỗi của.*parity|(?:parity|kiểm tra ch[ẵẳ]n l[ẽẻ]).*(?:khắc phục|sửa) được bao nhiêu %|parity.*chỉnh sửa|"
     r"nhược điểm của rip|ripv2.*metric|ospfv2.*cost.*dựa trên|"
     r"công thức (?:nyquist|shannon) (?:là|nào)|định lý (?:nyquist|shannon) (?:phát biểu|nào)|"
     r"cáp quang.*(?:phản xạ|vật lý|nguyên lý)|"
@@ -41,13 +41,14 @@ PURE_THEORY_CALC_EXCLUDE = re.compile(
     r"trailer.*fcs.*tầng nào|tầng nào.*trailer|"
     r"kích thước.*payload.*ethernet.*(?:tối thiểu|tối đa)|"
     r"thứ tự đóng gói.*osi|encapsulation.*thứ tự|"
-    r"hdlc.*phương pháp định khung|byte.*(?:sof|sfd|bắt đầu khung).*ethernet|"
+    r"hdlc.*phương pháp định khung|hdlc.*sử dụng (?:bao nhiêu|mấy) (?:loại )?khung|byte.*(?:sof|sfd|bắt đầu khung).*ethernet|"
     r"không phải.*phương pháp định khung|"
     r"thời gian chờ có giới hạn|tối đa bao nhiêu máy.*truyền đồng thời.*bus|"
     r"hdlc.*trường.*số thứ tự.*bao nhiêu bit|ý nghĩa.*sequence number.*tcp|"
     r"kênh quảng bá là gì|dhcp.*cung cấp.*tham số|địa chỉ mac.*bao nhiêu bit|"
     r"cạn kiệt.*ipv4|ipv4.*bao nhiêu bit|ipv6.*bao nhiêu bit|chiều dài.*địa chỉ ip|"
     r"phương pháp.*môi trường truyền dùng chung|phân kênh.*port.*tình huống|"
+    r"traceroute.*trường nào|khai thác trường nào.*ipv4|"
     r"cổng mặc định|default port|port của (?:smtp|pop3|http|https|ftp|dns|ssh|telnet|imap)"
     r")",
     re.I,
@@ -56,7 +57,7 @@ PURE_THEORY_CALC_EXCLUDE = re.compile(
 # Dấu hiệu câu thực sự yêu cầu tính toán / đếm / chuyển đổi / xác định giá trị
 HAS_CALC_ACTION = re.compile(
     r"(?:"
-    r"\btính\b|\bbao nhiêu\b|\bbao lâu\b|\bkết quả\b|\bgiá trị\b|\bxác định\b|"
+    r"\btính\b(?!\s+chất\b)|\bbao nhiêu\b|\bbao lâu\b|\bkết quả\b|\bgiá trị\b|\bxác định\b|"
     r"\bchuyển đổi\b|\bđổi\b|\brút gọn\b|\bbung\b|\bmở rộng\b|\bnhồi\b|\bchèn\b|"
     r"\bchia mạng\b|\bsubnet\b|\bnetmask\b|\bmặt nạ\b|\bcidr\b|\bnetwork id\b|"
     r"\bđịa chỉ mạng\b|\bđịa chỉ broadcast\b|\bsố host\b|\bsố máy\b|\bnhị phân\b|"
@@ -65,6 +66,7 @@ HAS_CALC_ACTION = re.compile(
     r"\bseq\s*=|\back\s*=|\bsequence number\s*=|\backnowledg|\bmiền đụng độ\b|\bcollision domain\b|\bbroadcast domain\b|"
     r"\bsố hóa\b|\bpixel\b|\bđiểm ảnh\b|\b[01]{6,}\b|\b2\^\d+\b|"
     r"địa chỉ ipv6 nào|chia mạng con.*ipv6|đường truyền có tốc độ.*người dùng|"
+    r"với đoạn dữ liệu gốc như bên dưới|đoạn dữ liệu chuyển lên kênh truyền|"
     r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(?:/\d{1,2})?\b|"
     r"[0-9a-f]{1,4}::|::[0-9a-f]{1,4}|(?:[0-9a-f]{1,4}:){3,}[0-9a-f]{1,4}"
     r")",
@@ -112,7 +114,7 @@ CALC_SPECIFIC_RULES = [
     )),
     # c7: Bit/Byte Stuffing & Character Count framing
     ("c7", re.compile(
-        r"(?:\bstuffing\b|nhồi bit|nhồi byte|chèn bit|chèn byte|định khung đếm ký tự|\b01111110\b|\bflag\b.*\besc\b)",
+        r"(?:\bstuffing\b|nhồi bit|nhồi byte|chèn bit|chèn byte|định khung đếm ký tự|\b01111110\b|\bflag\b.*\besc\b|đoạn dữ liệu gốc.*kênh truyền)",
         re.I,
     )),
     # c6: LRC / Checksum
@@ -205,7 +207,7 @@ def classify_calc(q):
     has_concrete_data = bool(
         re.search(
             r"\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}|[0-9a-f]{1,4}::|::[0-9a-f]{1,4}|"
-            r"(?:[0-9a-f]{1,4}:){3,}[0-9a-f]{1,4}|\b[01]{5,}\b|\bx\^\d+|"
+            r"(?:[0-9a-f]{1,4}:){3,}[0-9a-f]{1,4}|\b[01]{5,}\b|\bp\s*=\s*[01]{4,}\b|\bx\^\d+|"
             r"\b\d+(?:[.,]\d+)?\s*(?:hz|khz|mhz|ghz|bps|kbps|mbps|gbps|db|ms|ns|μs|us|byte|bytes|bit|bits|kb|mb|gb|pixel|m|km)\b|"
             r"\b(?:seq|ack)\s*=\s*\d+|\b\d+\s*x\s*\d+\b",
             q_text,
@@ -214,7 +216,7 @@ def classify_calc(q):
     )
     if IP_THEORY_ONLY.search(q_text) and not has_concrete_data:
         # Ngoại lệ: câu hỏi đếm miền xung đột / quảng bá có hình, hoặc câu hỏi IPv6 chọn địa chỉ cụ thể trong options
-        if not re.search(r"miền đụng độ|collision domain|broadcast domain|miền quảng bá|số hóa|số hoá|bắt tay|kịch bản", q_text, re.I):
+        if not re.search(r"miền đụng độ|collision domain|broadcast domain|miền quảng bá|số hóa|số hoá|bắt tay|kịch bản|đoạn dữ liệu gốc", q_text, re.I):
             if not (re.search(r"ipv6", q_text, re.I) and any(":" in o for o in opts)):
                 return "theory", []
 
@@ -409,11 +411,11 @@ def norm_dedup_ans(txt, strip_parens=False):
 
 
 def ratio(a, b):
-    return difflib.SequenceMatcher(None, a, b).ratio()
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 
 
 def fast_ratio(a, b, min_r=0.70):
-    sm = difflib.SequenceMatcher(None, a, b)
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     if sm.quick_ratio() < min_r:
         return 0.0
     return sm.ratio()
@@ -454,7 +456,7 @@ LAYER_PATS = (
 OCR_LINKS = {
     "de09-2": "de04-147", "de09-3": "de04-102", "de09-9": "de04-125", "de09-11": "de04-208",
     "de09-18": "de04-164", "de09-22": "de04-170", "de09-37": "de04-129", "de09-73": "de04-152",
-    "de09-80": "de04-144", "de09-87": "de04-98", "de09-88": "de04-167", "de09-89": "de04-190",
+    "de09-80": "de04-144", "de09-84": "de04-89", "de09-87": "de04-98", "de09-88": "de04-167", "de09-89": "de04-190",
     "de09-98": "de04-130",
 }
 
@@ -468,6 +470,9 @@ MANUAL_TYPO_LINKS = {
     "de08-32": "de03-15",
     "de08-10": "de03-2",
     "thapcam-49": "de04-63",
+    "de07-44": "de04-120",
+    "thapcam-106": "de04-120",
+    "de04-118": "de04-93",
 }
 
 
@@ -702,9 +707,9 @@ def find_duplicate_groups(exams):
 # Danh sách đối chiếu tay với 10 file PDF trong Slides/ (EN-1..EN-9):
 #   - SLIDE_OUT_CAT_A (229 câu): hoàn toàn ngoài Slide (Wi-Fi 802.11, IPv6, OSPF, Linux/Kathará,
 #     HTTPS/TLS ports, VLAN/STP, RIP/BGP, DHCP, NAT/PAT, UDP pseudo-header, v.v.) -> slideScope="out", inSlides=False
-#   - SLIDE_PARTIAL_CAT_B (100 câu): chỉ nhắc thoáng qua hoặc chi tiết nâng cao vượt Slide -> slideScope="partial", inSlides=False
-#   - SLIDE_OUT_CAT_C (1 câu): ảnh/OCR không đọc được (de09-84) -> slideScope="out", inSlides=False
-#   - Các câu còn lại (1,055 câu): nằm trong Slide -> slideScope="in", inSlides=True
+#   - SLIDE_PARTIAL_CAT_B: chỉ nhắc thoáng qua hoặc chi tiết nâng cao vượt Slide -> slideScope="partial", inSlides=False
+#   - SLIDE_OUT_CAT_C: ảnh/OCR không đọc được (hiện 0 câu; de09-84 đã đọc rõ, trùng de04-89) -> slideScope="out", inSlides=False
+#   - Các câu còn lại: nằm trong Slide -> slideScope="in", inSlides=True
 SLIDE_OUT_CAT_A = {
     "ct112-html-1", "ct112-html-3", "ct112-html-13", "ct112-html-16", "ct112-html-22", "ct112-html-27", "ct112-html-29", "ct112-html-35",
     "ct112-html-43", "ct112-html-44", "ct112-html-52", "ct112-html-67", "ct112-html-77", "ct112-html-90", "ct112-html-100", "ct112-html-101",
@@ -740,7 +745,7 @@ SLIDE_OUT_CAT_A = {
 SLIDE_PARTIAL_CAT_B = {
     "ct112-html-17", "ct112-html-18", "ct112-html-28", "ct112-html-33", "ct112-html-40", "ct112-html-51", "ct112-html-53", "ct112-html-92",
     "ct112-html-97", "ct112-html-116", "ct112-html-120", "ct112-html-122", "ct112-html-170", "ct112-html-185", "ct112-html-187", "ct112-html-190",
-    "ct112-html-191", "ct112-html-192", "ct112-html-197", "ct112-html-242", "ct112-html-245", "ct112-html-246", "ct112-html-247", "ct112-html-248",
+    "ct112-html-191", "ct112-html-192", "ct112-html-197", "ct112-html-224", "ct112-html-242", "ct112-html-245", "ct112-html-246", "ct112-html-247", "ct112-html-248",
     "ct112-html-249", "ct112-html-266", "ct112-html-267", "ct112-html-335", "ct112-html-336", "ct112-html-353", "ct112-html-355", "ct112-html-358",
     "ct112-html-361", "ct112-html-383", "ct112-html-384", "ct112-html-431", "ct112-html-440", "ct112-html-459", "ct112-html-460", "ct112-html-470",
     "ct112-html-484", "de01-21", "de01-28", "de02-17", "de02-27", "de04-34", "de04-48", "de04-50",
@@ -749,13 +754,11 @@ SLIDE_PARTIAL_CAT_B = {
     "de04-181", "de04-216", "de04-217", "de05-9", "de05-15", "de05-24", "de05-29", "de05-33",
     "de06-1", "de06-14", "de07-35", "de07-39", "de07-40", "de07-41", "de07-43", "de07-85",
     "de08-1", "de08-31", "de09-9", "de09-12", "de09-21", "de09-26", "de09-42", "de09-68",
-    "de09-75", "de09-76", "de09-92", "thapcam-18", "thapcam-23", "thapcam-86", "thapcam-90", "thapcam-102",
+    "de09-75", "de09-76", "de09-92", "thapcam-18", "thapcam-23", "thapcam-86", "thapcam-90", "thapcam-101", "thapcam-102",
     "thapcam-103", "thapcam-105", "thapcam-151", "thapcam-156",
 }
 
-SLIDE_OUT_CAT_C = {
-    "de09-84",
-}
+SLIDE_OUT_CAT_C = set()
 
 
 def get_slide_coverage(qid):
