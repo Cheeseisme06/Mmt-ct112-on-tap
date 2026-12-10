@@ -15791,8 +15791,8 @@
       ]
     },
     {
-      "id": "CT112-HTML",
-      "title": "Ôn Tập Trắc Nghiệm Mạng Máy Tính - CT112 (Cả Học Kỳ GK + CK)",
+      "id": "CT112-HTML-P1",
+      "title": "Ôn Tập Trắc Nghiệm Mạng Máy Tính - CT112 (Phần 1)",
       "questions": [
         {
           "question": "Trang thiết bị mạng nào dùng để nối các mạng và kiểm soát được broadcast:",
@@ -19937,7 +19937,13 @@
           ],
           "id": "ct112-html-243",
           "num": 243
-        },
+        }
+      ]
+    },
+    {
+      "id": "CT112-HTML-P2",
+      "title": "Ôn Tập Trắc Nghiệm Mạng Máy Tính - CT112 (Phần 2)",
+      "questions": [
         {
           "question": "Chuẩn mạng Ethernet 1000-base-X sử dụng phương pháp mã hoá đường truyền nào ?",
           "images": [],
@@ -19953,7 +19959,7 @@
             1
           ],
           "id": "ct112-html-244",
-          "num": 244
+          "num": 1
         },
         {
           "question": "Chuẩn mạng Ethernet 1000Base-LX cho phép kết nối hai máy tính có khoảng cách xa nhất là ?",
@@ -19970,7 +19976,7 @@
             0
           ],
           "id": "ct112-html-245",
-          "num": 245
+          "num": 2
         },
         {
           "question": "Chuẩn mạng Ethernet 10Base-2 cho phép kết nối trực tiếp 2 nút mạng có khoảng cách xa nhất là bao nhiêu ?",
@@ -19987,7 +19993,7 @@
             1
           ],
           "id": "ct112-html-246",
-          "num": 246
+          "num": 3
         },
         {
           "question": "Chuẩn mạng Ethernet 10Base-5 cho phép kết nối trực tiếp 2 nút mạng có khoảng cách xa nhất là bảo nhiêu ?",
@@ -20004,7 +20010,7 @@
             1
           ],
           "id": "ct112-html-247",
-          "num": 247
+          "num": 4
         },
         {
           "question": "Chuẩn mạng Ethernet 10Base-T cho phép kết nối trực tiếp 2 nút mạng có khoảng cách xa nhất là bảo nhiêu ?",
@@ -20021,7 +20027,7 @@
             3
           ],
           "id": "ct112-html-248",
-          "num": 248
+          "num": 5
         },
         {
           "question": "Chuẩn mạng Ethernet 10GBASE-LR cho phép kết nối hai máy tính có khoảng cách xa nhất là ?",
@@ -20038,7 +20044,7 @@
             0
           ],
           "id": "ct112-html-249",
-          "num": 249
+          "num": 6
         },
         {
           "question": "Có bao nhiêu phương pháp chia sẻ đường truyển chung giữa các máy tính trên mạng ?",
@@ -20055,7 +20061,7 @@
             0
           ],
           "id": "ct112-html-250",
-          "num": 250
+          "num": 7
         },
         {
           "question": "Ethernet được IEEE định nghĩa trong dự án 802 ?",
@@ -20072,7 +20078,7 @@
             2
           ],
           "id": "ct112-html-251",
-          "num": 251
+          "num": 8
         },
         {
           "question": "Giao thức CSMA/CD được sử dụng trong chuẩn mạng nào?",
@@ -20089,7 +20095,7 @@
             3
           ],
           "id": "ct112-html-252",
-          "num": 252
+          "num": 9
         },
         {
           "question": "Hai mã S và T có cùng chiều dài m bit được gọi là trực giao khi?",
@@ -20106,7 +20112,7 @@
             1
           ],
           "id": "ct112-html-253",
-          "num": 253
+          "num": 10
         },
         {
           "question": "Local Link Control (LLC) được IEEE định nghĩa trong dự án 802 là?",
@@ -20123,7 +20129,7 @@
             3
           ],
           "id": "ct112-html-254",
-          "num": 254
+          "num": 11
         },
         {
           "question": "Mệnh đề nào sau đây KHÔNG đề cập tới phương pháp phân lượt truy cập “Thăm dò phân tán”?",
@@ -20140,7 +20146,7 @@
             0
           ],
           "id": "ct112-html-255",
-          "num": 255
+          "num": 12
         },
         {
           "question": "Phương pháp chia kênh nào dưới đây không dựa trên tần số và thời gian sử dụng của kênh truyền",
@@ -20157,7 +20163,7 @@
             1
           ],
           "id": "ct112-html-256",
-          "num": 256
+          "num": 13
         },
         {
           "question": "Phương pháp chia sẻ đường truyền nào dưới đây không phải là phương pháp chia kênh?",
@@ -20174,7 +20180,7 @@
             0
           ],
           "id": "ct112-html-257",
-          "num": 257
+          "num": 14
         },
         {
           "question": "Phương pháp chia sẻ đường truyền nào dưới đây KHÔNG phải là phương pháp truy cập đường truyền ngẫu nhiên?",
@@ -20191,7 +20197,7 @@
             3
           ],
           "id": "ct112-html-258",
-          "num": 258
+          "num": 15
         },
         {
           "question": "Phương pháp chia sẻ đường truyền nào dưới đây là phương pháp phân lượt truy cập?",
@@ -20208,7 +20214,7 @@
             2
           ],
           "id": "ct112-html-259",
-          "num": 259
+          "num": 16
         },
         {
           "question": "Pure ALOHA thuộc loại giao thức điều khiển truy cập đường truyền nào?",
@@ -20225,7 +20231,7 @@
             3
           ],
           "id": "ct112-html-260",
-          "num": 260
+          "num": 17
         },
         {
           "question": "Tầng nào trong mô hình OSI được IEEE chia thành hai tầng con?",
@@ -20242,7 +20248,7 @@
             1
           ],
           "id": "ct112-html-261",
-          "num": 261
+          "num": 18
         },
         {
           "question": "TDMA thuộc loại giao thức điều khiển truy cập đường truyền nào?",
@@ -20259,7 +20265,7 @@
             0
           ],
           "id": "ct112-html-262",
-          "num": 262
+          "num": 19
         },
         {
           "question": "Trong mô hình IEEE 802, tầng liên kết dữ liệu được chia thành mấy tầng con?",
@@ -20276,7 +20282,7 @@
             3
           ],
           "id": "ct112-html-263",
-          "num": 263
+          "num": 20
         },
         {
           "question": "Trong phương pháp CDMA, hai người dùng A và B có mã tương ứng là 11101000 và 101110111, hai người dùng có mã trực giao hay không?",
@@ -20291,7 +20297,7 @@
             1
           ],
           "id": "ct112-html-264",
-          "num": 264
+          "num": 21
         },
         {
           "question": "Trong phương pháp CDMA, hai người dùng A và B có mã tương ứng là 11101000 và 101110111, nếu người dùng A gửi đi bit 0 và người dùng B gửi đi bit , thì tín hiệu tổng trên kênh truyền sẽ là?",
@@ -20308,7 +20314,7 @@
             3
           ],
           "id": "ct112-html-265",
-          "num": 265
+          "num": 22
         },
         {
           "question": "Với chuẩn mạng Ethernet 10GBASE-T sử dụng cáp UTP Cat 6, cho phép kết nối trực tiếp 2 nút mạng có khoảng cách xa nhất là?",
@@ -20325,7 +20331,7 @@
             3
           ],
           "id": "ct112-html-266",
-          "num": 266
+          "num": 23
         },
         {
           "question": "Với chuẩn mạng Ethernet 10GBASE-T sử dụng cáp UTP Cat 6A, cho phép kết nối trực tiếp 2 nút mạng có khoảng cách xa nhất là?",
@@ -20342,7 +20348,7 @@
             0
           ],
           "id": "ct112-html-267",
-          "num": 267
+          "num": 24
         },
         {
           "question": "Địa chỉ nguồn và đích của gói tin trong mạng Ehternet dài bao nhiêu byte?",
@@ -20359,7 +20365,7 @@
             3
           ],
           "id": "ct112-html-268",
-          "num": 268
+          "num": 25
         },
         {
           "question": "“Theo nguyên tắc phân mạng con: (1) Phận dạng mạng máy tính của địa chỉ mạng ban đầu được giữ nguyên (2) Phần nhận dạng mạng của đại chỉ mạng ban đầu được chia thành hai phần: phần nhận dạng mạng con và phần nhận dạng mạng máy tính trong mạng con”, mệnh đề này là đúng hay sai?",
@@ -20374,7 +20380,7 @@
             0
           ],
           "id": "ct112-html-269",
-          "num": 269
+          "num": 26
         },
         {
           "question": "Chọn một mạng con 202.168.41.160/29, địa chỉ IP nào dưới đây KHÔNG thuộc mạng con đó?",
@@ -20391,7 +20397,7 @@
             0
           ],
           "id": "ct112-html-270",
-          "num": 270
+          "num": 27
         },
         {
           "question": "Cho một mạng mà ở đó mỗi router phải tự tính toán và tim kiếm thông tin về các đường đi đến những điểm khác nhau trên mạng. Mạng này đang sử dụng giải thuật chọn loại nào?",
@@ -20408,7 +20414,7 @@
             3
           ],
           "id": "ct112-html-271",
-          "num": 271
+          "num": 28
         },
         {
           "question": "Cho sơ đồ mạng như hình, bạn hãy cho biết có bao nhiêu miền đụng độ (Collision Domain) và bao nhiêu miền quảng bá (Broadcast) - R1, R2: là các Router - S1, S2: là các Switch - B1: là Brigde - H1: là Hub",
@@ -20427,7 +20433,7 @@
             0
           ],
           "id": "ct112-html-272",
-          "num": 272
+          "num": 29
         },
         {
           "question": "Cho địa chỉ IP=10.1.20.1 với mặt nạ mạng con là 255.255.240.0, địa chỉ IP này thuộc mạng con nào sau đây?",
@@ -20444,7 +20450,7 @@
             0
           ],
           "id": "ct112-html-273",
-          "num": 273
+          "num": 30
         },
         {
           "question": "Giao thức IP hoạt động ở tầng nào trong mô hình OSI?",
@@ -20461,7 +20467,7 @@
             0
           ],
           "id": "ct112-html-274",
-          "num": 274
+          "num": 31
         },
         {
           "question": "Giao thức nào sau đây không tầng mạng của bộ giao thức TCP/IP",
@@ -20478,7 +20484,7 @@
             3
           ],
           "id": "ct112-html-275",
-          "num": 275
+          "num": 32
         },
         {
           "question": "Khi cài đặt giao thức IP cho một máy tính, máy tính đó mặc nhiên sẽ gán được gián địa chỉ IP?",
@@ -20495,7 +20501,7 @@
             3
           ],
           "id": "ct112-html-276",
-          "num": 276
+          "num": 33
         },
         {
           "question": "Mặt nạ mạng con (Subnet Mask) của mạng con 31.16.21.8/27 là gì?",
@@ -20512,7 +20518,7 @@
             3
           ],
           "id": "ct112-html-277",
-          "num": 277
+          "num": 34
         },
         {
           "question": "Phát biểu nào sau đây là đúng khi đề cập đến mặt nạ mạng (Subnet Mask)?",
@@ -20529,7 +20535,7 @@
             0
           ],
           "id": "ct112-html-278",
-          "num": 278
+          "num": 35
         },
         {
           "question": "Phát biểu nào sau đây là đúng khi đề cập đến địa chỉ mạng (Network Address)?",
@@ -20546,7 +20552,7 @@
             0
           ],
           "id": "ct112-html-279",
-          "num": 279
+          "num": 36
         },
         {
           "question": "Phát biểu nào sau đây là đúng khi đề cập đến địa chỉ mạng quảng bá (Broadcast Address)?",
@@ -20563,7 +20569,7 @@
             1
           ],
           "id": "ct112-html-280",
-          "num": 280
+          "num": 37
         },
         {
           "question": "Theo chuẩn phân lớp mạng hoàn toàn nếu ta cần 5 mạng con, thì ta sẽ sử dụng?",
@@ -20580,7 +20586,7 @@
             2
           ],
           "id": "ct112-html-281",
-          "num": 281
+          "num": 38
         },
         {
           "question": "Theo chuẩn phân lớp mạng hoàn toàn nếu ta sử dụng 3 bit trong phần định địa chỉ máy tính của một mạng để chia mạng con ta sẽ có?",
@@ -20597,7 +20603,7 @@
             0
           ],
           "id": "ct112-html-282",
-          "num": 282
+          "num": 39
         },
         {
           "question": "Theo lượt đồ phân lớp địa chỉ IP, mặt nạ mạng “255.255.0.0” là của lớp nào?",
@@ -20614,7 +20620,7 @@
             2
           ],
           "id": "ct112-html-283",
-          "num": 283
+          "num": 40
         },
         {
           "question": "Theo lượt đồ phân lớp địa chỉ IP, mặt nạ mạng “255.255.255.0” là của lớp nào?",
@@ -20631,7 +20637,7 @@
             1
           ],
           "id": "ct112-html-284",
-          "num": 284
+          "num": 41
         },
         {
           "question": "Theo phân lớp địa chỉ IP, địa chỉ IP nào sau đây thuộc lớp A",
@@ -20648,7 +20654,7 @@
             0
           ],
           "id": "ct112-html-285",
-          "num": 285
+          "num": 42
         },
         {
           "question": "Theo phân lớp địa chỉ IP, địa chỉ IP nào sau đây thuộc lớp B",
@@ -20665,7 +20671,7 @@
             3
           ],
           "id": "ct112-html-286",
-          "num": 286
+          "num": 43
         },
         {
           "question": "Theo phân lớp địa chỉ IP, địa chỉ IP nào sau đây thuộc lớp C",
@@ -20682,7 +20688,7 @@
             0
           ],
           "id": "ct112-html-287",
-          "num": 287
+          "num": 44
         },
         {
           "question": "Theo phân lớp địa chỉ IP, địa chỉ thuộc lớp B luôn có 2 bit đầu tiên là?",
@@ -20699,7 +20705,7 @@
             3
           ],
           "id": "ct112-html-288",
-          "num": 288
+          "num": 45
         },
         {
           "question": "Theo phân lớp địa chỉ IP, địa chỉ thuộc lớp C luôn có 3 bit đầu tiên là?",
@@ -20716,7 +20722,7 @@
             2
           ],
           "id": "ct112-html-289",
-          "num": 289
+          "num": 46
         },
         {
           "question": "Theo phương pháp vạch đường liên miền không phân lớp (CIDR), địa chỉ IP được viết dưới dạng X.X.X.X/Y, trong đó Y có ý nghĩa gì?",
@@ -20733,7 +20739,7 @@
             2
           ],
           "id": "ct112-html-290",
-          "num": 290
+          "num": 47
         },
         {
           "question": "Thiết bị chọn đường (Router) hoạt động ở tầng nào trong mô hinh OSI?",
@@ -20750,7 +20756,7 @@
             1
           ],
           "id": "ct112-html-291",
-          "num": 291
+          "num": 48
         },
         {
           "question": "Trong một mạng mà ở đó các router sẽ tự động cập nhật lại thông tin vẽ đường di khi hình trạng mạng thay đổi. Mạng này đang sử dụng giải thuật (cách) chọn đường nào?",
@@ -20767,7 +20773,7 @@
             3
           ],
           "id": "ct112-html-292",
-          "num": 292
+          "num": 49
         },
         {
           "question": "Với địa chỉ mạng 10.16.1.0/23, ta có thể?",
@@ -20784,7 +20790,7 @@
             2
           ],
           "id": "ct112-html-293",
-          "num": 293
+          "num": 50
         },
         {
           "question": "Với địa chỉ mạng con 192.168.0.0/30, ta có thể?",
@@ -20801,7 +20807,7 @@
             1
           ],
           "id": "ct112-html-294",
-          "num": 294
+          "num": 51
         },
         {
           "question": "Với địa chỉ mạng con 172.18.100.0/29, ta có thể?",
@@ -20818,7 +20824,7 @@
             2
           ],
           "id": "ct112-html-295",
-          "num": 295
+          "num": 52
         },
         {
           "question": "Địa chỉ mạng quảng bá (Broadcast) của mạng con 181.16.21.8/29 là gì?",
@@ -20835,7 +20841,7 @@
             1
           ],
           "id": "ct112-html-296",
-          "num": 296
+          "num": 53
         },
         {
           "question": "“Khi một bên cắt nối kết, kết nối sẽ bị huỷ bỏ”, mệnh đề này đề cập đến phương pháp giải phóng kết nối nào ở tầng vận chuyển?",
@@ -20852,7 +20858,7 @@
             1
           ],
           "id": "ct112-html-297",
-          "num": 297
+          "num": 54
         },
         {
           "question": "“Một nút phải tiếp nhận dữ liệu sau khi gửi đi yêu cầu giải phóng nối kết, cho đến khi nhận được chấp thuận huỷ bỏ nối kết của bên đối tác”, mệnh đề này đề cập đến phương pháp giải phóng kết nào ở tầng vận chuyển?",
@@ -20869,7 +20875,7 @@
             1
           ],
           "id": "ct112-html-298",
-          "num": 298
+          "num": 55
         },
         {
           "question": "“TCP sử dụng giao thức cửa sổ trượt với kích thước cửa sổ của bên gửi và bên nhiên là như nhau”, mệnh dù này về giao thức TCP là dùng hay sai?",
@@ -20884,7 +20890,7 @@
             1
           ],
           "id": "ct112-html-299",
-          "num": 299
+          "num": 56
         },
         {
           "question": "“TCP và UDF là giao thức hỗ trợ cơ chế ưa hợp, nghĩa là nhiều tiến trình trên một máy có thể đồng thời thực hiện đối thoại với đối tác của chúng”, Mệnh đề này là đúng hay sai?",
@@ -20899,7 +20905,7 @@
             0
           ],
           "id": "ct112-html-300",
-          "num": 300
+          "num": 57
         },
         {
           "question": "Giao thức của số trượt ở tầng vận chuyến khác với tăng liên kết dữ liệu ở chỗ nào?",
@@ -20916,7 +20922,7 @@
             1
           ],
           "id": "ct112-html-301",
-          "num": 301
+          "num": 58
         },
         {
           "question": "Giao thức UDP cung cấp dịch vụ vận chuyển tin cậy hơn so với giao thức TCP?",
@@ -20931,7 +20937,7 @@
             0
           ],
           "id": "ct112-html-302",
-          "num": 302
+          "num": 59
         },
         {
           "question": "Hàm cơ sở nào sao đây không thuộc dịch vụ KHÔNG nối kết?",
@@ -20948,7 +20954,7 @@
             0
           ],
           "id": "ct112-html-303",
-          "num": 303
+          "num": 60
         },
         {
           "question": "Khi bên gửi ở trạng thái “Bên gửi đã không chờ nhận đủ các bytes để lấp đầy một segment, trong buffer gửi dù có bao nhiêu bytes dữ liệu cũng được bên gửi đóng vào segment và gửi đi” thì bên gửi sẽ sử dụng cờ?",
@@ -20965,7 +20971,7 @@
             3
           ],
           "id": "ct112-html-304",
-          "num": 304
+          "num": 61
         },
         {
           "question": "Mệnh đề nào dưới đây là KHÔNG đúng khi đề cập đến giao thức TCP?",
@@ -20982,7 +20988,7 @@
             1
           ],
           "id": "ct112-html-305",
-          "num": 305
+          "num": 62
         },
         {
           "question": "Mệnh đề nào dưới đây là không đúng khi đề cập đến giao thức UDP?",
@@ -20999,7 +21005,7 @@
             2
           ],
           "id": "ct112-html-306",
-          "num": 306
+          "num": 63
         },
         {
           "question": "Phân header ảo của gói UDP chứa?",
@@ -21016,7 +21022,7 @@
             2
           ],
           "id": "ct112-html-307",
-          "num": 307
+          "num": 64
         },
         {
           "question": "Tầng vận chuyển của mô hình TCP/IP phân biệt các tiến trình bằng cách sử dụng?",
@@ -21033,7 +21039,7 @@
             3
           ],
           "id": "ct112-html-308",
-          "num": 308
+          "num": 65
         },
         {
           "question": "TCP là giao thức hướng?",
@@ -21050,7 +21056,7 @@
             3
           ],
           "id": "ct112-html-309",
-          "num": 309
+          "num": 66
         },
         {
           "question": "Trong giao thức của số trước được sử dụng bởi TCP, khi bên nhân nhận được n bytes trong một segment, bắt đầu từ byte thử SequeniceNum, nó sẽ bảo. nhận tốt n Bytes này và chờ nhân tiếp từ byte thứ Acknowledgement?",
@@ -21067,7 +21073,7 @@
             0
           ],
           "id": "ct112-html-310",
-          "num": 310
+          "num": 67
         },
         {
           "question": "Trong giao thức TCP, khi segment chứa dữ liệu khẩn cấp thì dùng cờ (Flags) nào đề đánh dâu?",
@@ -21084,7 +21090,7 @@
             1
           ],
           "id": "ct112-html-311",
-          "num": 311
+          "num": 68
         },
         {
           "question": "Trong mô hình truyền dữ liệu đơn giản ở tầng vận chuyển của bộ giao thức TCP/IP dưới đây, giá trị SEQ (còn trống) được bên gửi thiết đặt là bao nhiêu?",
@@ -21103,7 +21109,7 @@
             1
           ],
           "id": "ct112-html-312",
-          "num": 312
+          "num": 69
         },
         {
           "question": "Trong segment của giao thức TCP, trường SequenceNum chưa?",
@@ -21120,7 +21126,7 @@
             0
           ],
           "id": "ct112-html-313",
-          "num": 313
+          "num": 70
         },
         {
           "question": "Trong tầng vận chuyển của bộ giao thức TCP/ID, giao thức nào cũng cấp dịch vụ KHÔNG nối kết",
@@ -21137,7 +21143,7 @@
             2
           ],
           "id": "ct112-html-314",
-          "num": 314
+          "num": 71
         },
         {
           "question": "Trong tầng vận chuyển của bộ giao thức TCP/ID, giao thức nào cũng cấp dịch vụ có nối kết",
@@ -21154,7 +21160,7 @@
             1
           ],
           "id": "ct112-html-315",
-          "num": 315
+          "num": 72
         },
         {
           "question": "Để điều khiển thông lượng, giao thức TCP sử dụng phương pháp nào?",
@@ -21171,7 +21177,7 @@
             2
           ],
           "id": "ct112-html-316",
-          "num": 316
+          "num": 73
         },
         {
           "question": "“Tất cả máy chủ tên miền mặc nhiên đều biết được địa chỉ IP của các máy chủ tên miền quản lý miền root (.)”, Mệnh đề đúng hay sai?",
@@ -21186,7 +21192,7 @@
             0
           ],
           "id": "ct112-html-317",
-          "num": 317
+          "num": 74
         },
         {
           "question": "Dịch vụ DNS dựa trên giao thức của tầng vận chuyển?",
@@ -21203,7 +21209,7 @@
             3
           ],
           "id": "ct112-html-318",
-          "num": 318
+          "num": 75
         },
         {
           "question": "Dịch vụ FTP dựa trên giao thức tầng vận chuyển?",
@@ -21220,7 +21226,7 @@
             1
           ],
           "id": "ct112-html-319",
-          "num": 319
+          "num": 76
         },
         {
           "question": "Email Client gửi thư cho máy email sử dụng giao thức?",
@@ -21237,7 +21243,7 @@
             0
           ],
           "id": "ct112-html-320",
-          "num": 320
+          "num": 77
         },
         {
           "question": "Giao thức cho phép người dùng đọc trực tiếp email trong mailbox trên máy chủ email?",
@@ -21254,7 +21260,7 @@
             3
           ],
           "id": "ct112-html-321",
-          "num": 321
+          "num": 78
         },
         {
           "question": "Giao thức nào được sử dụng trong dịch vụ web (WWW)?",
@@ -21271,7 +21277,7 @@
             1
           ],
           "id": "ct112-html-322",
-          "num": 322
+          "num": 79
         },
         {
           "question": "Hai máy chủ email thực hiện việc chuyển email qua các giai đoạn?",
@@ -21288,7 +21294,7 @@
             2
           ],
           "id": "ct112-html-323",
-          "num": 323
+          "num": 80
         },
         {
           "question": "Hai máy chủ thư điện tử trao đổi thư với nhau qua giao thức?",
@@ -21305,7 +21311,7 @@
             0
           ],
           "id": "ct112-html-324",
-          "num": 324
+          "num": 81
         },
         {
           "question": "Hãy cho biết cổng mặc định của giao thức DNS là bao nhiêu?",
@@ -21322,7 +21328,7 @@
             3
           ],
           "id": "ct112-html-325",
-          "num": 325
+          "num": 82
         },
         {
           "question": "Hãy cho biết cổng mặc định của giao thức HTTP và HTTPS là bao nhiêu?",
@@ -21339,7 +21345,7 @@
             1
           ],
           "id": "ct112-html-326",
-          "num": 326
+          "num": 83
         },
         {
           "question": "Hãy cho biết cổng mặc định của giao thức POP3 và POPS3S là bao nhiêu?",
@@ -21356,7 +21362,7 @@
             2
           ],
           "id": "ct112-html-327",
-          "num": 327
+          "num": 84
         },
         {
           "question": "Hãy cho biết cổng mặc định của giao thức SMTP và SMTPS là bao nhiêu?",
@@ -21373,7 +21379,7 @@
             3
           ],
           "id": "ct112-html-328",
-          "num": 328
+          "num": 85
         },
         {
           "question": "HTTP “request Line” gồm những trường nào?",
@@ -21390,7 +21396,7 @@
             1
           ],
           "id": "ct112-html-329",
-          "num": 329
+          "num": 86
         },
         {
           "question": "IMAP là chữ viết tắt của?",
@@ -21407,7 +21413,7 @@
             1
           ],
           "id": "ct112-html-330",
-          "num": 330
+          "num": 87
         },
         {
           "question": "Mã lỗi nào mà Web Server trả nó khi nó thất bại trong việc đáp ứng yêu cầu hợp lệ?",
@@ -21424,7 +21430,7 @@
             2
           ],
           "id": "ct112-html-331",
-          "num": 331
+          "num": 88
         },
         {
           "question": "Mã lỗi nào mà Web Server trả nó khi yêu cầu có cú pháp sai hoặc không thể đáp ứng?",
@@ -21441,7 +21447,7 @@
             3
           ],
           "id": "ct112-html-332",
-          "num": 332
+          "num": 89
         },
         {
           "question": "Mệnh đề nào dưới đây là sai khi đề cập tới máy chủ DNS quản lý các vùng (Zone)?",
@@ -21458,7 +21464,7 @@
             3
           ],
           "id": "ct112-html-333",
-          "num": 333
+          "num": 90
         },
         {
           "question": "Mệnh đề nào dưới đây đề cập tới “máy chủ tên gốc” (Root Name Server)",
@@ -21475,7 +21481,7 @@
             0
           ],
           "id": "ct112-html-334",
-          "num": 334
+          "num": 91
         },
         {
           "question": "MIME sử dụng phương pháp mã hoá nào để mã hoá các kiểu dữ liệu đa phương tiện thành ASCII trên các thư điện tử?",
@@ -21492,7 +21498,7 @@
             1
           ],
           "id": "ct112-html-335",
-          "num": 335
+          "num": 92
         },
         {
           "question": "MIME cho phép một thư điện tử mang được nhiều loại dữ liệu khác nhau như audio, video, hình ảnh, tài liêu,… trường nào dưới đây chỉ ra loại dữ liệu có trong thư điện tử ?",
@@ -21509,7 +21515,7 @@
             3
           ],
           "id": "ct112-html-336",
-          "num": 336
+          "num": 93
         },
         {
           "question": "Người dùng có thể nhận và đọc mail của mình qua các giao thức nào ?",
@@ -21526,7 +21532,7 @@
             1
           ],
           "id": "ct112-html-337",
-          "num": 337
+          "num": 94
         },
         {
           "question": "Phiên bản mới nhất của HTTP là?",
@@ -21542,7 +21548,7 @@
             1
           ],
           "id": "ct112-html-338",
-          "num": 338
+          "num": 95
         },
         {
           "question": "Phương thức nào cho phép Webclient cung cấp thông tin cho Webserver?",
@@ -21559,7 +21565,7 @@
             2
           ],
           "id": "ct112-html-339",
-          "num": 339
+          "num": 96
         },
         {
           "question": "Tất cả thư gửi đến cho người sử dụng được chuyển vào trong hộp thư (Mailbox) của họ, hộp thư này năm ở?",
@@ -21576,7 +21582,7 @@
             3
           ],
           "id": "ct112-html-340",
-          "num": 340
+          "num": 97
         },
         {
           "question": "Theo RFC 822, một thư điện tử gồm những “header line” nào?",
@@ -21593,7 +21599,7 @@
             1
           ],
           "id": "ct112-html-341",
-          "num": 341
+          "num": 98
         },
         {
           "question": "Tiện ích (công cụ) được dùng để truy vấn các mẫu tin của DNS trên các hệ điều hành Linux và Windows là?",
@@ -21610,7 +21616,7 @@
             3
           ],
           "id": "ct112-html-342",
-          "num": 342
+          "num": 99
         },
         {
           "question": "Trong cơ sở dữ liệu của dịch vụ DNS, kiểu mẫu tin kiểu nào được dùng để chỉ một máy chủ DNS của một miền nào đó?",
@@ -21627,7 +21633,7 @@
             2
           ],
           "id": "ct112-html-343",
-          "num": 343
+          "num": 100
         },
         {
           "question": "Trong cơ sở dữ liệu của dịch vụ DNS, kiểu mẫu tin kiểu nào được dùng để chỉ một máy chủ Email của một miền nào đó?",
@@ -21644,7 +21650,7 @@
             2
           ],
           "id": "ct112-html-344",
-          "num": 344
+          "num": 101
         },
         {
           "question": "Trong cơ sở dữ liệu của dịch vụ DNS, kiểu mẫu tin kiểu ngược với kiểu A, dùng để ánh xạ IP sang tên miền?",
@@ -21661,7 +21667,7 @@
             2
           ],
           "id": "ct112-html-345",
-          "num": 345
+          "num": 102
         },
         {
           "question": "Trong cơ sở dữ liệu của dịch vụ DNS, kiểu mẫu tin kiểu nào được dùng để ánh xạ một tên sang địa chỉ IP?",
@@ -21678,7 +21684,7 @@
             2
           ],
           "id": "ct112-html-346",
-          "num": 346
+          "num": 103
         },
         {
           "question": "Trong kiến trúc Internet, thành phần nào thuộc Đường biên mạng (Network Edge)?",
@@ -21695,7 +21701,7 @@
             1
           ],
           "id": "ct112-html-347",
-          "num": 347
+          "num": 104
         },
         {
           "question": "Thành phần nào đóng vai trò nối trực tiếp máy tính người dùng (Host) với bộ định tuyến ngoài bìa (Edge Router)?",
@@ -21712,7 +21718,7 @@
             1
           ],
           "id": "ct112-html-348",
-          "num": 348
+          "num": 105
         },
         {
           "question": "So sánh giữa mạng chuyển mạch (Circuit Switching) và mạng chuyển gói (Packet Switching), phát biểu nào ĐÚNG?",
@@ -21729,7 +21735,7 @@
             2
           ],
           "id": "ct112-html-349",
-          "num": 349
+          "num": 106
         },
         {
           "question": "Phân biệt giữa Giao thức (Protocol), Dịch vụ (Service) và Giao diện (Interface), phát biểu nào SAI?",
@@ -21746,7 +21752,7 @@
             3
           ],
           "id": "ct112-html-350",
-          "num": 350
+          "num": 107
         },
         {
           "question": "Máy tính A và máy tính B cùng kết nối vào một bộ phát Wi-Fi trong phòng học, nhưng bộ phát Wi-Fi này KHÔNG kết nối ra Internet. Vậy A và B thuộc loại mạng nào?",
@@ -21763,7 +21769,7 @@
             2
           ],
           "id": "ct112-html-351",
-          "num": 351
+          "num": 108
         },
         {
           "question": "Để phân loại các mạng máy tính thành LAN, MAN và WAN, người ta chủ yếu dựa vào yếu tố nào?",
@@ -21780,7 +21786,7 @@
             1
           ],
           "id": "ct112-html-352",
-          "num": 352
+          "num": 109
         },
         {
           "question": "Trong kiến trúc mạng dạng BUS (tuyến tính), hai đầu của sợi cáp trục chính bắt buộc phải gắn thiết bị nào?",
@@ -21797,7 +21803,7 @@
             1
           ],
           "id": "ct112-html-353",
-          "num": 353
+          "num": 110
         },
         {
           "question": "Trong mạng dạng BUS (không dùng Switch), tại mỗi thời điểm có tối đa bao nhiêu trạm được phép gửi dữ liệu để không xảy ra xung đột?",
@@ -21814,7 +21820,7 @@
             0
           ],
           "id": "ct112-html-354",
-          "num": 354
+          "num": 111
         },
         {
           "question": "Khoảng cách truyền tối đa của chuẩn cáp đồng trục mảnh 10BASE-2 và cáp đồng trục dày 10BASE-5 lần lượt là:",
@@ -21831,7 +21837,7 @@
             1
           ],
           "id": "ct112-html-355",
-          "num": 355
+          "num": 112
         },
         {
           "question": "Trong mạng dạng hình sao (Star Topology), hậu quả gì xảy ra khi thiết bị trung tâm (Hub/Switch) bị hỏng?",
@@ -21848,7 +21854,7 @@
             1
           ],
           "id": "ct112-html-356",
-          "num": 356
+          "num": 113
         },
         {
           "question": "Trong mạng dạng vòng (Token Ring), điều kiện để một máy tính có quyền truyền dữ liệu lên mạng là gì?",
@@ -21865,7 +21871,7 @@
             1
           ],
           "id": "ct112-html-357",
-          "num": 357
+          "num": 114
         },
         {
           "question": "Cáp mạng xoắn đôi (Twisted Pair) được xoắn các cặp dây đồng lại với nhau nhằm mục đích chính là gì?",
@@ -21882,7 +21888,7 @@
             2
           ],
           "id": "ct112-html-358",
-          "num": 358
+          "num": 115
         },
         {
           "question": "Sự khác biệt cơ bản giữa cáp xoắn đôi UTP và STP là gì?",
@@ -21899,7 +21905,7 @@
             1
           ],
           "id": "ct112-html-359",
-          "num": 359
+          "num": 116
         },
         {
           "question": "Tính chất vật lý cốt lõi trong lõi của sợi cáp quang (Fiber Optic) là gì?",
@@ -21916,7 +21922,7 @@
             1
           ],
           "id": "ct112-html-360",
-          "num": 360
+          "num": 117
         },
         {
           "question": "Để nối trực tiếp hai thiết bị KHÁC LOẠI (PC ↔ Switch hoặc Router ↔ Switch) và CÙNG LOẠI (PC ↔ PC hoặc Switch ↔ Switch) theo chuẩn cổ điển, ta lần lượt dùng loại cáp nào?",
@@ -21933,7 +21939,7 @@
             1
           ],
           "id": "ct112-html-361",
-          "num": 361
+          "num": 118
         },
         {
           "question": "So sánh mô hình OSI (7 tầng) và mô hình TCP/IP (4 tầng), phát biểu nào ĐÚNG?",
@@ -21950,7 +21956,7 @@
             2
           ],
           "id": "ct112-html-362",
-          "num": 362
+          "num": 119
         },
         {
           "question": "Thành phần Trailer (chứa mã kiểm tra lỗi CRC/FCS) được gắn ở vị trí nào và thuộc tầng nào của mô hình OSI?",
@@ -21967,7 +21973,7 @@
             1
           ],
           "id": "ct112-html-363",
-          "num": 363
+          "num": 120
         },
         {
           "question": "Trong mô hình OSI, khi bên đích NHẬN dữ liệu, dữ liệu từ tầng Mạng (Network) sẽ được chuyển trực tiếp sang tầng kế tiếp nào?",
@@ -21984,7 +21990,7 @@
             2
           ],
           "id": "ct112-html-364",
-          "num": 364
+          "num": 121
         },
         {
           "question": "Trong mô hình OSI, đơn vị dữ liệu tương ứng với các tầng Vật lý (1) – Liên kết dữ liệu (2) – Mạng (3) – Giao vận (4) lần lượt là:",
@@ -22001,7 +22007,7 @@
             1
           ],
           "id": "ct112-html-365",
-          "num": 365
+          "num": 122
         },
         {
           "question": "Trong tầng Liên kết dữ liệu (Data Link - Tầng 2), chức năng của hai tầng con LLC và MAC lần lượt là:",
@@ -22018,7 +22024,7 @@
             1
           ],
           "id": "ct112-html-366",
-          "num": 366
+          "num": 123
         },
         {
           "question": "Địa chỉ MAC (Media Access Control) của một máy tính được ghi cố định trong thành phần nào?",
@@ -22035,7 +22041,7 @@
             1
           ],
           "id": "ct112-html-367",
-          "num": 367
+          "num": 124
         },
         {
           "question": "Đâu KHÔNG phải là một phương pháp định khung (Framing) ở tầng Liên kết dữ liệu?",
@@ -22052,7 +22058,7 @@
             3
           ],
           "id": "ct112-html-368",
-          "num": 368
+          "num": 125
         },
         {
           "question": "Kỹ thuật kiểm tra bit chẵn lẻ (Parity Bit) có khả năng chính là gì?",
@@ -22069,7 +22075,7 @@
             1
           ],
           "id": "ct112-html-369",
-          "num": 369
+          "num": 126
         },
         {
           "question": "Kỹ thuật Piggybacking trong truyền dữ liệu hai chiều hoạt động như thế nào?",
@@ -22086,7 +22092,7 @@
             1
           ],
           "id": "ct112-html-370",
-          "num": 370
+          "num": 127
         },
         {
           "question": "Trong giao thức cửa sổ trượt (Sliding Window), điểm khác biệt giữa Go-Back-N và Selective Repeat khi phát hiện một khung bị lỗi là gì?",
@@ -22103,7 +22109,7 @@
             1
           ],
           "id": "ct112-html-371",
-          "num": 371
+          "num": 128
         },
         {
           "question": "Các bước hoạt động đúng của phương pháp truy cập đường truyền CSMA/CD trong Ethernet có dây là:",
@@ -22120,7 +22126,7 @@
             1
           ],
           "id": "ct112-html-372",
-          "num": 372
+          "num": 129
         },
         {
           "question": "Ba kỹ thuật đa truy cập chia sẻ băng thông phổ biến trong mạng di động TDMA, FDMA và CDMA lần lượt phân chia tài nguyên theo tiêu chí nào?",
@@ -22137,7 +22143,7 @@
             0
           ],
           "id": "ct112-html-373",
-          "num": 373
+          "num": 130
         },
         {
           "question": "Đặc điểm nào sau đây ĐÚNG về mạng quảng bá (Broadcast Network)?",
@@ -22154,7 +22160,7 @@
             1
           ],
           "id": "ct112-html-374",
-          "num": 374
+          "num": 131
         },
         {
           "question": "Địa chỉ IP `127.0.0.1` là địa chỉ gì và được dùng để làm gì?",
@@ -22171,7 +22177,7 @@
             2
           ],
           "id": "ct112-html-375",
-          "num": 375
+          "num": 132
         },
         {
           "question": "Vai trò của Default Gateway đối với một máy tính trong mạng nội bộ (LAN) là gì?",
@@ -22188,7 +22194,7 @@
             1
           ],
           "id": "ct112-html-376",
-          "num": 376
+          "num": 133
         },
         {
           "question": "Dãy địa chỉ nào sau đây chứa TOÀN BỘ là các dải địa chỉ IP Private (IP nội bộ dùng trong mạng LAN)?",
@@ -22205,7 +22211,7 @@
             0
           ],
           "id": "ct112-html-377",
-          "num": 377
+          "num": 134
         },
         {
           "question": "Chức năng chính của kỹ thuật NAT (Network Address Translation) trên Router gia đình là gì?",
@@ -22222,7 +22228,7 @@
             2
           ],
           "id": "ct112-html-378",
-          "num": 378
+          "num": 135
         },
         {
           "question": "Phân biệt chuẩn xác giữa Địa chỉ Mạng (Network Address), Địa chỉ Quảng bá (Broadcast Address) và Mặt nạ mạng (Subnet Mask / Netmask):",
@@ -22239,7 +22245,7 @@
             1
           ],
           "id": "ct112-html-379",
-          "num": 379
+          "num": 136
         },
         {
           "question": "Một mạng lớp C chuẩn (/24) có tối đa bao nhiêu địa chỉ IP hợp lệ có thể gán cho các máy trạm (Host)?",
@@ -22256,7 +22262,7 @@
             2
           ],
           "id": "ct112-html-380",
-          "num": 380
+          "num": 137
         },
         {
           "question": "Mặt nạ mạng con (Subnet Mask) mặc định của các lớp mạng A, B, C lần lượt là:",
@@ -22273,7 +22279,7 @@
             0
           ],
           "id": "ct112-html-381",
-          "num": 381
+          "num": 138
         },
         {
           "question": "Ba nhược điểm kinh điển của giao thức định tuyến RIPv2 là gì?",
@@ -22290,7 +22296,7 @@
             1
           ],
           "id": "ct112-html-382",
-          "num": 382
+          "num": 139
         },
         {
           "question": "Trong TCP, trường Advertised Window (Window Size) có ý nghĩa gì, và khi máy nhận gửi gói tin có `Window = 0` thì điều gì xảy ra?",
@@ -22307,7 +22313,7 @@
             1
           ],
           "id": "ct112-html-383",
-          "num": 383
+          "num": 140
         },
         {
           "question": "Quy trình thiết lập kết nối (bắt tay 3 bước) và hủy kết nối (4 bước) chuẩn trong giao thức TCP lần lượt là:",
@@ -22324,7 +22330,7 @@
             0
           ],
           "id": "ct112-html-384",
-          "num": 384
+          "num": 141
         },
         {
           "question": "Trong hệ thống tên miền DNS, nếu miền `E` là miền con của `F`, miền `F` là miền con của `G`, và miền `G` là miền con của `Root`, thì tên miền đầy đủ của `E` được viết là:",
@@ -22341,7 +22347,7 @@
             1
           ],
           "id": "ct112-html-385",
-          "num": 385
+          "num": 142
         },
         {
           "question": "Trình tự tra cứu phân cấp chuẩn của máy chủ DNS (DNS Resolver) khi phân giải tên miền `abc.com` chưa có trong cache là:",
@@ -22358,7 +22364,7 @@
             1
           ],
           "id": "ct112-html-386",
-          "num": 386
+          "num": 143
         },
         {
           "question": "Trên hệ điều hành Linux (và máy ảo Router trong Kathará), lệnh nào dùng để BẬT chức năng chuyển tiếp gói tin IP (IP Forwarding) biến máy Linux thành Router?",
@@ -22375,7 +22381,7 @@
             0
           ],
           "id": "ct112-html-387",
-          "num": 387
+          "num": 144
         },
         {
           "question": "Trong cấu hình vạch đường tĩnh trên Linux/Kathará, lệnh `route add -net 192.168.2.0/24 gw 192.168.4.2` có ý nghĩa gì?",
@@ -22394,7 +22400,7 @@
             1
           ],
           "id": "ct112-html-388",
-          "num": 388
+          "num": 145
         },
         {
           "question": "Trên máy trạm (PC) trong mạng LAN, lệnh nào khai báo cổng ra mặc định (Default Gateway) là `192.168.1.1`?",
@@ -22411,7 +22417,7 @@
             1
           ],
           "id": "ct112-html-389",
-          "num": 389
+          "num": 146
         },
         {
           "question": "Khi tra cứu bảng định tuyến (Routing Table), nếu địa chỉ IP đích của gói tin khớp đồng thời với nhiều dòng tuyến (ví dụ vừa khớp `0.0.0.0/0`, `192.168.0.0/16` và `192.168.1.0/24`), Router sẽ chọn tuyến nào?",
@@ -22428,7 +22434,7 @@
             1
           ],
           "id": "ct112-html-390",
-          "num": 390
+          "num": 147
         },
         {
           "question": "So sánh giữa vạch đường tĩnh (Static Routing) và vạch đường động (Dynamic Routing), ưu điểm lớn nhất của vạch đường động là gì?",
@@ -22445,7 +22451,7 @@
             1
           ],
           "id": "ct112-html-391",
-          "num": 391
+          "num": 148
         },
         {
           "question": "Trong phân loại giao thức định tuyến Internet, các giao thức nào là giao thức định tuyến nội vùng (IGP – chạy bên trong một AS) và giao thức nào là định tuyến ngoại vùng (EGP – chạy giữa các AS)?",
@@ -22462,7 +22468,7 @@
             1
           ],
           "id": "ct112-html-392",
-          "num": 392
+          "num": 149
         },
         {
           "question": "Giao thức RIPv2 thuộc nhóm thuật toán định tuyến nào và sử dụng giải thuật toán học nền tảng nào?",
@@ -22479,7 +22485,7 @@
             1
           ],
           "id": "ct112-html-393",
-          "num": 393
+          "num": 150
         },
         {
           "question": "Giao thức OSPFv2 thuộc nhóm thuật toán định tuyến nào và sử dụng giải thuật tìm đường đi ngắn nhất nào?",
@@ -22496,7 +22502,7 @@
             1
           ],
           "id": "ct112-html-394",
-          "num": 394
+          "num": 151
         },
         {
           "question": "Trong giao thức RIPv2, chi phí (metric) dùng để chọn đường đi ngắn nhất là gì và giá trị bằng bao nhiêu thì coi là không tới được (vô cực / unreachable)?",
@@ -22513,7 +22519,7 @@
             1
           ],
           "id": "ct112-html-395",
-          "num": 395
+          "num": 152
         },
         {
           "question": "Khi bắt gói tin RIPv2 bằng Wireshark (Bài tập 12 CTU), gói tin cập nhật định tuyến RIPv2 sử dụng giao thức tầng vận chuyển, số cổng (port) và địa chỉ IP đích nào?",
@@ -22530,7 +22536,7 @@
             1
           ],
           "id": "ct112-html-396",
-          "num": 396
+          "num": 153
         },
         {
           "question": "So với RIPv1, cải tiến quan trọng của RIPv2 giúp hỗ trợ định tuyến mạng con có độ dài biến đổi (VLSM/CIDR) là gì?",
@@ -22547,7 +22553,7 @@
             1
           ],
           "id": "ct112-html-397",
-          "num": 397
+          "num": 154
         },
         {
           "question": "Theo mặc định, Router chạy RIPv2 gửi định kỳ thông điệp cập nhật bảng định tuyến sau mỗi bao lâu?",
@@ -22564,7 +22570,7 @@
             2
           ],
           "id": "ct112-html-398",
-          "num": 398
+          "num": 155
         },
         {
           "question": "Trong định tuyến Distance Vector (như RIP), kỹ thuật Split Horizon (Chân trời phân chia) dùng để chống hiện tượng gì?",
@@ -22581,7 +22587,7 @@
             1
           ],
           "id": "ct112-html-399",
-          "num": 399
+          "num": 156
         },
         {
           "question": "Khi bắt gói tin OSPFv2 trên Wireshark (Bài tập 13 CTU), gói tin OSPF được đóng gói trực tiếp trong giao thức nào và dùng địa chỉ IP Multicast nào cho tất cả các Router OSPF?",
@@ -22598,7 +22604,7 @@
             2
           ],
           "id": "ct112-html-400",
-          "num": 400
+          "num": 157
         },
         {
           "question": "Trong giao thức OSPFv2, khu vực xương sống (Backbone Area) bắt buộc phải có mã định danh Area ID bằng bao nhiêu?",
@@ -22615,7 +22621,7 @@
             1
           ],
           "id": "ct112-html-401",
-          "num": 401
+          "num": 158
         },
         {
           "question": "Trong OSPFv2, giá trị chi phí (Cost) mặc định của một liên kết thường được tính dựa trên đại lượng nào?",
@@ -22632,7 +22638,7 @@
             1
           ],
           "id": "ct112-html-402",
-          "num": 402
+          "num": 159
         },
         {
           "question": "Trong gói tin OSPF (xem trên Wireshark ở Bài tập 13), trường `Designated Router (DR)` và `Backup Designated Router (BDR)` được bầu chọn trong mạng đa truy cập (như Ethernet) nhằm mục đích gì?",
@@ -22649,7 +22655,7 @@
             1
           ],
           "id": "ct112-html-403",
-          "num": 403
+          "num": 160
         },
         {
           "question": "Gói tin nào trong 5 loại gói tin của OSPF được dùng để phát hiện láng giềng (Neighbor) và duy trì quan hệ láng giềng (Active Neighbor)?",
@@ -22666,7 +22672,7 @@
             0
           ],
           "id": "ct112-html-404",
-          "num": 404
+          "num": 161
         },
         {
           "question": "Khi sử dụng bộ dịch vụ định tuyến Quagga trên Kathará (Bài tập 12 & 13 CTU), tập tin `/etc/quagga/daemons` có vai trò gì?",
@@ -22683,7 +22689,7 @@
             1
           ],
           "id": "ct112-html-405",
-          "num": 405
+          "num": 162
         },
         {
           "question": "Trong cấu hình Quagga, tiến trình `zebra` có chức năng gì mà bắt buộc phải đặt `zebra=yes` cùng với `ripd` hoặc `ospfd`?",
@@ -22700,7 +22706,7 @@
             1
           ],
           "id": "ct112-html-406",
-          "num": 406
+          "num": 163
         },
         {
           "question": "Trong file cấu hình `ripd.conf` (Bài tập 12 CTU) có hai dòng:\n`network 100.1.0.0/16`\n`redistribute connected`\nÝ nghĩa của dòng `redistribute connected` là gì?",
@@ -22717,7 +22723,7 @@
             1
           ],
           "id": "ct112-html-407",
-          "num": 407
+          "num": 164
         },
         {
           "question": "Trong Bài tập 12 (RIPv2 trên Quagga), lệnh `network 100.1.0.0/16` trong `ripd.conf` quy định điều gì?",
@@ -22734,7 +22740,7 @@
             1
           ],
           "id": "ct112-html-408",
-          "num": 408
+          "num": 165
         },
         {
           "question": "Trong Bài tập 12 (Quagga RIPv2), sau khi chạy `/etc/init.d/quagga status`, kết quả nào cho thấy dịch vụ RIPv2 và Quagga đã khởi động HOÀN TOÀN CHÍNH XÁC?",
@@ -22751,7 +22757,7 @@
             2
           ],
           "id": "ct112-html-409",
-          "num": 409
+          "num": 166
         },
         {
           "question": "Để đăng nhập vào giao diện dòng lệnh quản trị của dịch vụ RIPv2 (hoặc OSPFv2) trên Quagga và xem bảng định tuyến RIP, ta dùng cặp lệnh nào?",
@@ -22768,7 +22774,7 @@
             1
           ],
           "id": "ct112-html-410",
-          "num": 410
+          "num": 167
         },
         {
           "question": "Trong file cấu hình `ospfd.conf` (Bài tập 13 CTU):\n`interface eth0`\n`  ospf cost 30`\nNếu giao diện `eth3` KHÔNG được liệt kê với lệnh `ospf cost` hoặc nằm ngoài vùng `network`, điều gì xảy ra với chi phí đường đi trên `eth0`?",
@@ -22787,7 +22793,7 @@
             0
           ],
           "id": "ct112-html-411",
-          "num": 411
+          "num": 168
         },
         {
           "question": "Khi một liên kết trực tiếp giữa Router1 và Router3 bị tắt (`ifconfig eth1 down`), nhận xét nào ĐÚNG khi so sánh sự thích nghi giữa RIPv2 và OSPFv2?",
@@ -22804,7 +22810,7 @@
             1
           ],
           "id": "ct112-html-412",
-          "num": 412
+          "num": 169
         },
         {
           "question": "Xét mô hình Bài tập 13 (OSPFv2): Đường đi từ Router1 tới Router3 có 2 tuyến:\n• Tuyến trực tiếp `R1 —(cost 80)—> R3`\n• Tuyến vòng `R1 —(cost 20)—> R2 —(cost 15)—> R3`\nGiao thức OSPFv2 trên Router1 sẽ chọn tuyến nào và vì sao?",
@@ -22823,7 +22829,7 @@
             1
           ],
           "id": "ct112-html-413",
-          "num": 413
+          "num": 170
         },
         {
           "question": "Trong bảng định tuyến Linux (xem bằng lệnh `route` hoặc `route -n`), cờ `U` và `G` ở cột `Flags` có ý nghĩa lần lượt là gì?",
@@ -22840,7 +22846,7 @@
             1
           ],
           "id": "ct112-html-414",
-          "num": 414
+          "num": 171
         },
         {
           "question": "Tại sao trong mô hình nối trực tiếp giữa 2 Router (Point-to-Point link ở Bài tập 12 & 13), người quản trị thường sử dụng mặt nạ mạng con `/30` (như `100.1.0.1/30` và `100.1.0.2/30`)?",
@@ -22857,7 +22863,7 @@
             0
           ],
           "id": "ct112-html-415",
-          "num": 415
+          "num": 172
         },
         {
           "question": "Giao thức định tuyến BGP (Border Gateway Protocol) trên Internet thuộc loại giao thức nào và chạy trên giao thức tầng vận chuyển nào?",
@@ -22874,7 +22880,7 @@
             1
           ],
           "id": "ct112-html-416",
-          "num": 416
+          "num": 173
         },
         {
           "question": "Hai thành phần cấu tạo cơ bản của một thiết bị Switch tầng 2 (theo giáo trình CTU) là gì?",
@@ -22891,7 +22897,7 @@
             1
           ],
           "id": "ct112-html-417",
-          "num": 417
+          "num": 174
         },
         {
           "question": "Switch tầng 2 học địa chỉ MAC vào bảng MAC Learning Table bằng cách nào?",
@@ -22908,7 +22914,7 @@
             1
           ],
           "id": "ct112-html-418",
-          "num": 418
+          "num": 175
         },
         {
           "question": "Khi Switch nhận một khung (Frame) Unicast mà địa chỉ MAC ĐÍCH **chưa có** trong bảng MAC Table, Switch sẽ xử lý thế nào?",
@@ -22925,7 +22931,7 @@
             2
           ],
           "id": "ct112-html-419",
-          "num": 419
+          "num": 176
         },
         {
           "question": "Khi máy A và máy B cùng kết nối vào nhánh cổng `eth0` (cùng 1 vùng đụng độ) của Switch/Bridge, nếu máy A gửi khung Unicast tới máy B (và Bridge đã học được cả A và B đều ở `eth0`), Bridge sẽ làm gì?",
@@ -22944,7 +22950,7 @@
             1
           ],
           "id": "ct112-html-420",
-          "num": 420
+          "num": 177
         },
         {
           "question": "So sánh miền đụng độ (Collision Domain) và miền quảng bá (Broadcast Domain) của Hub, Switch (không chia VLAN) và Router:",
@@ -22961,7 +22967,7 @@
             1
           ],
           "id": "ct112-html-421",
-          "num": 421
+          "num": 178
         },
         {
           "question": "Giao thức STP (Spanning Tree Protocol – IEEE 802.1D) chạy trên Switch/Linux Bridge có công dụng chính là gì?",
@@ -22978,7 +22984,7 @@
             1
           ],
           "id": "ct112-html-422",
-          "num": 422
+          "num": 179
         },
         {
           "question": "Công nghệ VLAN (Virtual LAN) trên Switch mang lại lợi ích cốt lõi nào sau đây?",
@@ -22995,7 +23001,7 @@
             1
           ],
           "id": "ct112-html-423",
-          "num": 423
+          "num": 180
         },
         {
           "question": "Trong thực hành Linux Bridge trên Kathará (Bài tập 8 & 9 CTU), tại sao các giao diện `eth0, eth1...` trên máy ảo Switch KHÔNG cần gán địa chỉ IP?",
@@ -23012,7 +23018,7 @@
             1
           ],
           "id": "ct112-html-424",
-          "num": 424
+          "num": 181
         },
         {
           "question": "Tập hợp các lệnh Linux Bridge (`brctl`) đúng để tạo Switch ảo `br0`, gắn cổng `eth0` vào `br0`, bật STP và xem bảng địa chỉ MAC đã học là:",
@@ -23029,7 +23035,7 @@
             0
           ],
           "id": "ct112-html-425",
-          "num": 425
+          "num": 182
         },
         {
           "question": "Trong Bài tập 8 (Kathará), lệnh `ifconfig eth0 hw ether 00:00:00:00:00:10` dùng để làm gì?",
@@ -23046,7 +23052,7 @@
             1
           ],
           "id": "ct112-html-426",
-          "num": 426
+          "num": 183
         },
         {
           "question": "So sánh Switch tầng 2 với Router tầng 3 (theo tài liệu `LyThuyetBridgeSwitch.pdf`), ưu điểm nổi bật về hiệu năng của Switch so với Router là gì?",
@@ -23063,7 +23069,7 @@
             1
           ],
           "id": "ct112-html-427",
-          "num": 427
+          "num": 184
         },
         {
           "question": "Trong hệ thống mô phỏng mạng Kathará (Thực hành CTU), 3 lệnh `kathara lstart`, `kathara lclean` (hoặc `lwipe`) và file `lab.conf` tương ứng với chức năng nào?",
@@ -23080,7 +23086,7 @@
             0
           ],
           "id": "ct112-html-428",
-          "num": 428
+          "num": 185
         },
         {
           "question": "Trong thực hành bắt gói tin bằng `tcpdump`, lệnh `tcpdump -i any -w /hosthome/bai12.pcap` thực hiện việc gì?",
@@ -23097,7 +23103,7 @@
             1
           ],
           "id": "ct112-html-429",
-          "num": 429
+          "num": 186
         },
         {
           "question": "Ngoài Linux Bridge, tài liệu thực hành CTU có nhắc đến một công nghệ Switch phần mềm (Soft Switch) phổ biến khác chạy trên Linux/Kathará là gì?",
@@ -23114,7 +23120,7 @@
             0
           ],
           "id": "ct112-html-430",
-          "num": 430
+          "num": 187
         },
         {
           "question": "Trong mã hóa tín hiệu số (Tuần 5), kỹ thuật mã hóa **Manchester** (dùng trong Ethernet 10BASE-T) có ưu điểm nổi bật nào so với **NRZ-L**?",
@@ -23133,7 +23139,7 @@
             1
           ],
           "id": "ct112-html-431",
-          "num": 431
+          "num": 188
         },
         {
           "question": "Trong các phương pháp điều chế tín hiệu số sang tín hiệu tương tự (Tuần 5): **ASK, FSK và PSK** lần lượt thay đổi đặc trưng nào của sóng mang hình sin?",
@@ -23152,7 +23158,7 @@
             0
           ],
           "id": "ct112-html-432",
-          "num": 432
+          "num": 189
         },
         {
           "question": "Định lý **Nyquist** tính tốc độ truyền tối đa trên kênh truyền **KHÔNG NHIỄU** (băng thông B, số mức tín hiệu M) có công thức nào?",
@@ -23169,7 +23175,7 @@
             1
           ],
           "id": "ct112-html-433",
-          "num": 433
+          "num": 190
         },
         {
           "question": "Định lý **Shannon** tính dung lượng kênh tối đa trên kênh truyền **CÓ NHIỄU** (băng thông B, tỷ số tín hiệu trên nhiễu S/N) có công thức là:",
@@ -23186,7 +23192,7 @@
             1
           ],
           "id": "ct112-html-434",
-          "num": 434
+          "num": 191
         },
         {
           "question": "Trong bài tập Kênh truyền không dây (Tuần 5), mạng **Wi-Fi (IEEE 802.11)** dân dụng phổ biến hoạt động chủ yếu ở hai dải tần số nào?",
@@ -23203,7 +23209,7 @@
             1
           ],
           "id": "ct112-html-435",
-          "num": 435
+          "num": 192
         },
         {
           "question": "Công nghệ giao tiếp tầm gần **NFC** (chạm thẻ thanh toán, căn cước gắn chip) hoạt động ở tần số chuẩn nào?",
@@ -23220,7 +23226,7 @@
             0
           ],
           "id": "ct112-html-436",
-          "num": 436
+          "num": 193
         },
         {
           "question": "Công nghệ **Bluetooth** và **Zigbee** (dùng trong nhà thông minh IoT) đều hoạt động phổ biến ở băng tần ISM nào?",
@@ -23237,7 +23243,7 @@
             1
           ],
           "id": "ct112-html-437",
-          "num": 437
+          "num": 194
         },
         {
           "question": "Hệ thống thẻ thu phí không dừng / kiểm kho **UHF RFID** hoạt động trong dải tần số nào?",
@@ -23254,7 +23260,7 @@
             2
           ],
           "id": "ct112-html-438",
-          "num": 438
+          "num": 195
         },
         {
           "question": "Khi sử dụng mạng không dây **Wi-Fi (CSMA/CA)**, vì sao Wi-Fi không dùng được cơ chế phát hiện va chạm trực tiếp **CSMA/CD** như Ethernet có dây?",
@@ -23271,7 +23277,7 @@
             1
           ],
           "id": "ct112-html-439",
-          "num": 439
+          "num": 196
         },
         {
           "question": "Một khung Ethernet chuẩn (IEEE 802.3) có kích thước tải dữ liệu (Payload) tối thiểu và tối đa (MTU) là bao nhiêu byte?",
@@ -23288,7 +23294,7 @@
             1
           ],
           "id": "ct112-html-440",
-          "num": 440
+          "num": 197
         },
         {
           "question": "Khi dùng lệnh `ping 10.0.1.101` giữa hai máy ảo trong bài thực hành Wireshark (Tuần 5), gói tin Ping thuộc giao thức nào và gồm cặp bản tin gì?",
@@ -23305,7 +23311,7 @@
             1
           ],
           "id": "ct112-html-441",
-          "num": 441
+          "num": 198
         },
         {
           "question": "[Subnet] Địa chỉ IP của một máy tính là `192.100.200.95/25`. Mặt nạ mạng con (Subnet Mask) ở dạng nhị phân và thập phân lần lượt là:",
@@ -23322,7 +23328,7 @@
             0
           ],
           "id": "ct112-html-442",
-          "num": 442
+          "num": 199
         },
         {
           "question": "[Subnet] Cho địa chỉ IP `192.168.10.140/26`. Số địa chỉ IP dùng được tối đa và dải IP dùng được của mạng con chứa máy này là:",
@@ -23339,7 +23345,7 @@
             1
           ],
           "id": "ct112-html-443",
-          "num": 443
+          "num": 200
         },
         {
           "question": "[Subnet] Cho máy tính có IP `192.168.5.40/27`. Địa chỉ Mạng (Network Address) và Địa chỉ Quảng bá (Broadcast Address) của mạng con này lần lượt là:",
@@ -23356,7 +23362,7 @@
             1
           ],
           "id": "ct112-html-444",
-          "num": 444
+          "num": 201
         },
         {
           "question": "[Subnet] Mặt nạ mạng con dạng thập phân của mạng `10.20.30.15/28` là gì, và mạng này chứa tối đa bao nhiêu máy trạm (Host)?",
@@ -23373,7 +23379,7 @@
             1
           ],
           "id": "ct112-html-445",
-          "num": 445
+          "num": 202
         },
         {
           "question": "[Subnet] Hai máy tính có IP lần lượt là `192.168.1.60/26` và `192.168.1.70/26` nối chung vào một Switch. Hai máy này có ping trực tiếp được cho nhau KHÔNG (không có Router)?",
@@ -23390,7 +23396,7 @@
             1
           ],
           "id": "ct112-html-446",
-          "num": 446
+          "num": 203
         },
         {
           "question": "[VLSM] Một phòng thực hành tin học cần cấp địa chỉ IP cho **50 máy tính** (và 1 cổng Gateway của Router, tổng 51 IP). Mặt nạ mạng con (CIDR) nào nhỏ gọn và tiết kiệm IP nhất đáp ứng đủ nhu cầu này?",
@@ -23407,7 +23413,7 @@
             1
           ],
           "id": "ct112-html-447",
-          "num": 447
+          "num": 204
         },
         {
           "question": "[Subnet] Mặt nạ mạng con dạng thập phân của địa chỉ lớp B được chia mạng con `172.16.45.10/19` là:",
@@ -23424,7 +23430,7 @@
             1
           ],
           "id": "ct112-html-448",
-          "num": 448
+          "num": 205
         },
         {
           "question": "[Subnet] Cho địa chỉ mạng `192.168.100.0/24`. Nếu muốn chia thành **4 mạng con đều nhau**, mặt nạ mới và địa chỉ mạng của mạng con thứ 3 (tính từ 1) là:",
@@ -23441,7 +23447,7 @@
             1
           ],
           "id": "ct112-html-449",
-          "num": 449
+          "num": 206
         },
         {
           "question": "[CRC – Câu 64 đề cương] Dùng phương pháp kiểm tra phần dư tuần hoàn (CRC): Cho chuỗi dữ liệu `M = 1101011`, đa thức sinh `P = 110101`. Chuỗi bit truyền đi `T = MF` là:",
@@ -23458,7 +23464,7 @@
             0
           ],
           "id": "ct112-html-450",
-          "num": 450
+          "num": 207
         },
         {
           "question": "[CRC – Câu 65 đề cương] Dùng phương pháp CRC: Cho `M = 1001001`, đa thức sinh `P = 100111`. Chuỗi bit truyền đi `T = MF` là:",
@@ -23475,7 +23481,7 @@
             1
           ],
           "id": "ct112-html-451",
-          "num": 451
+          "num": 208
         },
         {
           "question": "[CRC – Bẫy số 0 đầu F] Cho dữ liệu gốc `M = 1100101` và đa thức sinh `P = 101101`. Phần dư `F` (5 bit) và chuỗi truyền đi `T = MF` là:",
@@ -23492,7 +23498,7 @@
             1
           ],
           "id": "ct112-html-452",
-          "num": 452
+          "num": 209
         },
         {
           "question": "[CRC – Khởi động] Cho dữ liệu gốc `M = 10110` và đa thức sinh `P = 1101`. Chuỗi truyền đi `T = MF` là:",
@@ -23509,7 +23515,7 @@
             2
           ],
           "id": "ct112-html-453",
-          "num": 453
+          "num": 210
         },
         {
           "question": "[CRC – Kiểm tra phía nhận] Với đa thức sinh `P = 1101`, máy nhận thu được khung bit `T' = 10100101`. Thực hiện phép chia XOR `T'` cho `P`, máy nhận kết luận thế nào?",
@@ -23526,7 +23532,7 @@
             1
           ],
           "id": "ct112-html-454",
-          "num": 454
+          "num": 211
         },
         {
           "question": "[HDLC – Câu 66 đề cương] Trong kịch bản trao đổi dữ liệu hai chiều dùng giao thức HDLC như hình dưới đây, hãy cho biết giá trị của `X, Y, Z, T, U, V`?",
@@ -23545,7 +23551,7 @@
             0
           ],
           "id": "ct112-html-455",
-          "num": 455
+          "num": 212
         },
         {
           "question": "[HDLC – Đếm mũi tên I] Cho kịch bản trao đổi dữ liệu hai chiều dùng giao thức HDLC như hình dưới đây (không mất khung), hãy tìm `X, Y, Z, T, U, V`?",
@@ -23564,7 +23570,7 @@
             1
           ],
           "id": "ct112-html-456",
-          "num": 456
+          "num": 213
         },
         {
           "question": "[HDLC – Bẫy RNR/RR] Cho kịch bản trao đổi HDLC có tiếp tục truyền sau `RR` như hình dưới đây, hãy tìm `X, Y, Z, T, U, V`?",
@@ -23583,7 +23589,7 @@
             0
           ],
           "id": "ct112-html-457",
-          "num": 457
+          "num": 214
         },
         {
           "question": "[HDLC – B gửi trước] Cho kịch bản trao đổi HDLC bắt đầu từ phía B gửi trước như hình dưới đây, hãy tìm `X, Y, Z, T, U, V`?",
@@ -23602,7 +23608,7 @@
             1
           ],
           "id": "ct112-html-458",
-          "num": 458
+          "num": 215
         },
         {
           "question": "[TCP – Câu 67 đề cương] Trong kịch bản trao đổi dữ liệu dùng TCP như hình dưới đây, hãy cho biết giá trị của `X, Y, Z`?",
@@ -23621,7 +23627,7 @@
             1
           ],
           "id": "ct112-html-459",
-          "num": 459
+          "num": 216
         },
         {
           "question": "[TCP – Tính nhanh Seq/ACK] Trong kịch bản trao đổi dữ liệu TCP như hình dưới đây (máy A gửi 25 byte từ `Seq = 200`, sau đó gửi tiếp 15 byte theo `Window = 15`), hãy xác định giá trị `(X, Y, Z)`?",
@@ -23640,7 +23646,7 @@
             0
           ],
           "id": "ct112-html-460",
-          "num": 460
+          "num": 217
         },
         {
           "question": "[TCP – Kiểm soát tắc nghẽn] Trong cơ chế Slow Start (Khởi động chậm) của TCP, nếu kích thước cửa sổ tắc nghẽn ban đầu `cwnd = 1 MSS` và ngưỡng `ssthresh = 8 MSS` (chưa xảy ra mất gói), thì sau **3 vòng RTT** liên tiếp không lỗi, `cwnd` tăng lên bao nhiêu?",
@@ -23659,7 +23665,7 @@
             1
           ],
           "id": "ct112-html-461",
-          "num": 461
+          "num": 218
         },
         {
           "question": "[TCP – Trễ truyền] Cần gửi một gói tin có kích thước `L = 1000 byte` (8000 bit) qua một đường truyền có tốc độ băng thông `R = 8 Mbps` (8 × 10⁶ bps). Thời gian truyền gói tin lên đường dây (Transmission Delay = L/R) là bao nhiêu?",
@@ -23676,7 +23682,7 @@
             0
           ],
           "id": "ct112-html-462",
-          "num": 462
+          "num": 219
         },
         {
           "question": "[TCP – Giảm tốc khi Timeout] Khi kết nối TCP đang có `cwnd = 16 MSS` mà xảy ra sự cố hết giờ chờ (**Timeout** – nghi ngờ mạng tắc nghẽn nặng), TCP Reno xử lý `ssthresh` và `cwnd` như thế nào?",
@@ -23693,7 +23699,7 @@
             1
           ],
           "id": "ct112-html-463",
-          "num": 463
+          "num": 220
         },
         {
           "question": "[Kênh truyền – Shannon] Một kênh truyền có băng thông `B = 3000 Hz` và tỷ số tín hiệu trên nhiễu `S/N = 1023` (tương đương ~30 dB). Theo định lý Shannon, dung lượng truyền cực đại C của kênh là:",
@@ -23710,7 +23716,7 @@
             1
           ],
           "id": "ct112-html-464",
-          "num": 464
+          "num": 221
         },
         {
           "question": "[Kênh truyền – Nyquist] Một kênh truyền không nhiễu có băng thông `B = 4000 Hz` sử dụng tín hiệu có `M = 8` mức điện áp. Theo định lý Nyquist, tốc độ bit tối đa là:",
@@ -23727,7 +23733,7 @@
             1
           ],
           "id": "ct112-html-465",
-          "num": 465
+          "num": 222
         },
         {
           "question": "[IPv6] Địa chỉ IPv6 viết rút gọn `2001:db8::1:0:0:5` khi bung đầy đủ 8 nhóm (mỗi nhóm 4 ký tự Hex) có dạng nào?",
@@ -23744,7 +23750,7 @@
             0
           ],
           "id": "ct112-html-466",
-          "num": 466
+          "num": 223
         },
         {
           "question": "[Tình huống] Một laptop chỉ có 1 card mạng duy nhất nhưng đang mở song song Chrome (xem Web), Zalo và Outlook (gửi Mail). Thành phần nào giúp hệ điều hành phân phát đúng gói tin vào từng ứng dụng mà không bị lẫn lộn?",
@@ -23761,7 +23767,7 @@
             2
           ],
           "id": "ct112-html-467",
-          "num": 467
+          "num": 224
         },
         {
           "question": "[Tình huống] Khi một gói tin IP đi từ máy tính của bạn ở Cần Thơ tới máy chủ YouTube ở nước ngoài qua 10 bộ định tuyến (Router), địa chỉ nào thay đổi ở TỪNG chặng nhảy và địa chỉ nào giữ nguyên từ đầu đến cuối (giả sử không có NAT)?",
@@ -23780,7 +23786,7 @@
             1
           ],
           "id": "ct112-html-468",
-          "num": 468
+          "num": 225
         },
         {
           "question": "[Tình huống] Trong một sơ đồ mạng có **1 Router** nối 2 cổng tới **2 Switch**; mỗi Switch cắm **4 máy tính** và **1 Hub** (mỗi Hub cắm thêm 3 máy tính). Tổng số **Miền quảng bá (Broadcast Domain)** và **Miền đụng độ (Collision Domain)** của mạng này là bao nhiêu?",
@@ -23799,7 +23805,7 @@
             1
           ],
           "id": "ct112-html-469",
-          "num": 469
+          "num": 226
         },
         {
           "question": "[Tình huống] Khi máy A gửi yêu cầu **ARP Request** để tìm MAC của máy B trong mạng LAN, gói ARP Request và gói ARP Reply trả về lần lượt được gửi theo phương thức nào?",
@@ -23816,7 +23822,7 @@
             0
           ],
           "id": "ct112-html-470",
-          "num": 470
+          "num": 227
         },
         {
           "question": "[Bẫy NAT/PAT] Trong nhà bạn có 5 thiết bị (IP Private `192.168.1.2` đến `.6`) cùng truy cập đồng thời vào trang `google.com` thông qua duy nhất **1 địa chỉ IP Public** trên Router. Router dùng cơ chế gì để biết gói phản hồi từ Google thuộc về máy nào?",
@@ -23833,7 +23839,7 @@
             1
           ],
           "id": "ct112-html-471",
-          "num": 471
+          "num": 228
         },
         {
           "question": "[Tình huống HTTP] Mã trạng thái phản hồi HTTP (HTTP Status Code) nào sau đây ghép **SAI** ý nghĩa?",
@@ -23850,7 +23856,7 @@
             3
           ],
           "id": "ct112-html-472",
-          "num": 472
+          "num": 229
         },
         {
           "question": "[Tình huống HTTP] So sánh **Non-persistent HTTP** (HTTP/1.0) và **Persistent HTTP** (HTTP/1.1 mặc định) khi tải 1 trang web chứa 1 file HTML và 10 hình ảnh từ cùng 1 Server:",
@@ -23867,7 +23873,7 @@
             1
           ],
           "id": "ct112-html-473",
-          "num": 473
+          "num": 230
         },
         {
           "question": "[Tình huống Email] Bạn dùng điện thoại và laptop để cùng đọc hộp thư Gmail và muốn khi xóa/đọc 1 email trên điện thoại thì trên laptop cũng **đồng bộ trạng thái y hệt** trên máy chủ. Bạn nên dùng giao thức nhận mail nào (và cổng mặc định nào)?",
@@ -23884,7 +23890,7 @@
             2
           ],
           "id": "ct112-html-474",
-          "num": 474
+          "num": 231
         },
         {
           "question": "[Bẫy DNS] Bản ghi DNS (Resource Record) nào sau đây dùng để chỉ định **máy chủ nhận thư điện tử (Mail Server)** cho một tên miền, và bản ghi nào ánh xạ **tên miền → địa chỉ IPv6**?",
@@ -23901,7 +23907,7 @@
             0
           ],
           "id": "ct112-html-475",
-          "num": 475
+          "num": 232
         },
         {
           "question": "[Tình huống Traceroute] Công cụ `traceroute` (hoặc `tracert` trên Windows) phát hiện được danh sách các Router dọc đường đến máy chủ đích nhờ khai thác trường nào trong IPv4 Header?",
@@ -23918,7 +23924,7 @@
             1
           ],
           "id": "ct112-html-476",
-          "num": 476
+          "num": 233
         },
         {
           "question": "[Tình huống DHCP] Tiến trình 4 bước kinh điển (DORA) để một máy tính mới cắm dây vào mạng LAN tự động xin cấp địa chỉ IP từ máy chủ DHCP là:",
@@ -23935,7 +23941,7 @@
             0
           ],
           "id": "ct112-html-477",
-          "num": 477
+          "num": 234
         },
         {
           "question": "[Tình huống TCP vs UDP] Ứng dụng nào sau đây phù hợp sử dụng giao thức **UDP** nhất thay vì TCP?",
@@ -23952,7 +23958,7 @@
             2
           ],
           "id": "ct112-html-478",
-          "num": 478
+          "num": 235
         },
         {
           "question": "[Bẫy FTP] Giao thức truyền tập tin FTP sử dụng **2 kết nối TCP song song** với hai cổng mặc định nổi tiếng là `21` và `20`. Vai trò của cổng `21` và cổng `20` lần lượt là:",
@@ -23969,7 +23975,7 @@
             1
           ],
           "id": "ct112-html-479",
-          "num": 479
+          "num": 236
         },
         {
           "question": "[Bẫy OSI] Một lập trình viên muốn **mã hóa dữ liệu bằng SSL/TLS** và **nén hình ảnh sang chuẩn JPEG** trước khi truyền đi. Hai tác vụ này thuộc chức năng đặc trưng của tầng nào trong mô hình OSI?",
@@ -23986,7 +23992,7 @@
             1
           ],
           "id": "ct112-html-480",
-          "num": 480
+          "num": 237
         },
         {
           "question": "[Tình huống Đóng gói] Khi máy tính A gửi dữ liệu đi (Encapsulation) qua mô hình OSI, thứ tự gắn các thông tin địa chỉ theo chiều **từ tầng trên xuống tầng dưới** là:",
@@ -24003,7 +24009,7 @@
             1
           ],
           "id": "ct112-html-481",
-          "num": 481
+          "num": 238
         },
         {
           "question": "[Bẫy IPv4] Địa chỉ IP nào sau đây **KHÔNG HỢP LỆ** để gán làm địa chỉ cho một máy trạm (Host) trong mạng `192.168.1.0/26`?",
@@ -24020,7 +24026,7 @@
             3
           ],
           "id": "ct112-html-482",
-          "num": 482
+          "num": 239
         },
         {
           "question": "[Tình huống Độ trễ mạng] Trong mạng chuyển gói, **4 thành phần độ trễ nút** (*nodal delay*) mà một gói tin phải chịu tại mỗi Router gồm những thành phần nào?",
@@ -24037,7 +24043,7 @@
             0
           ],
           "id": "ct112-html-483",
-          "num": 483
+          "num": 240
         },
         {
           "question": "[Bẫy Phân mảnh IPv4] Nếu một gói tin IPv4 kích thước lớn hơn MTU (1500 byte) của chặng đường phía trước và phải bị phân mảnh (Fragmentation) tại một Router trung gian, thì việc **lắp ráp lại (Reassembly)** các mảnh thành gói hoàn chỉnh diễn ra ở đâu?",
@@ -24054,7 +24060,7 @@
             1
           ],
           "id": "ct112-html-484",
-          "num": 484
+          "num": 241
         },
         {
           "question": "[Tình huống Mạng LAN] Một máy tính cài IP tĩnh `192.168.1.50/24` có thể `ping 192.168.1.1` (Router nội bộ) thành công, `ping 8.8.8.8` thành công, nhưng mở trình duyệt gõ `google.com` lại báo lỗi không tải được trang. Nguyên nhân có khả năng cao nhất là gì?",
@@ -24071,7 +24077,7 @@
             2
           ],
           "id": "ct112-html-485",
-          "num": 485
+          "num": 242
         },
         {
           "question": "[Tình huống Mạng LAN] Một máy tính ping được `127.0.0.1` và ping được các máy khác trong cùng phòng (`192.168.1.x`), nhưng **KHÔNG ping được `8.8.8.8`** (mạng ngoài), trong khi các máy khác trong phòng vẫn ra Internet bình thường. Nguyên nhân có khả năng cao nhất là gì?",
@@ -24088,7 +24094,7 @@
             1
           ],
           "id": "ct112-html-486",
-          "num": 486
+          "num": 243
         }
       ]
     }

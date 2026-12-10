@@ -21,6 +21,8 @@
     de10: 'Đề 10',
     ThapCam: 'Thập cẩm',
     'CT112-HTML': 'CT112-HTML',
+    'CT112-HTML-P1': 'CT112-HTML P1',
+    'CT112-HTML-P2': 'CT112-HTML P2',
   };
 
   const state = {

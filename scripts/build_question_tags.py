@@ -337,7 +337,8 @@ DECK_SHORT_BY_ID = {
     "De09": "Đề 09",
     "de10": "Đề 10",
     "ThapCam": "Thập cẩm",
-    "CT112-HTML": "CT112-HTML",
+    "CT112-HTML-P1": "CT112-HTML P1",
+    "CT112-HTML-P2": "CT112-HTML P2",
 }
 
 
